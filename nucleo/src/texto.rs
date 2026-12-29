@@ -15,6 +15,7 @@ use crate::fuerza::Entorno;
 use crate::idiomas::{self, Arranque, Idioma, Puesta, Vecinas};
 use crate::romanos;
 use crate::siglas;
+use crate::tildes;
 use crate::tipografia;
 use crate::unidades;
 use crate::voces::{lectura, param, Ajustes};
@@ -85,6 +86,14 @@ const ANTE_LETRA: &[&str] = &[
     "piano", "clase", "classe", "tipo", "tipus", "type", "columna", "coluna", "colonna", "colonne", "unidad", "unidade", "unitat", "unità",
     "unité", "sección", "secció", "seção", "secção", "sezione", "section", "anexo", "annex", "allegato", "annexe", "bloque", "bloc",
     "bloco", "blocco", "apartado", "apartat", "serie", "sèrie", "série",
+];
+
+/// Otras palabras tras las que una mayúscula suelta es la letra aunque también sea
+/// una conjunción: «pulse Y», «el eje Y».
+const ANTE_MAYUSCULA: &[&str] = &[
+    "pulsa", "pulse", "pulsar", "pulsando", "presiona", "presione", "presionar", "teclea", "teclee", "escribe", "escriba", "prem", "premeu", "premi", "premere",
+    "pressione", "preme", "prema", "digita", "digite", "eje", "ejes", "eix", "eixo", "asse", "generación", "generació", "generazione", "xeración", "geração",
+    "coordenada", "coordinata", "cromosoma", "cromossomo", "hepatitis", "categoría", "nivel",
 ];
 
 /// Teclas que se combinan con otra: «control más a».
@@ -177,6 +186,12 @@ fn es_nombre_de_letra(c: &[char], i: usize, idioma: &str) -> bool {
         return despues.is_empty() && (ANTE_LETRA.contains(&nombre.as_str()) || MODIFICADORAS.contains(&nombre.as_str()));
     }
     let gritada = |w: &str| w.chars().count() > 1 && w.chars().all(|x| x.is_uppercase() || x.is_numeric());
+    // «Punto Y así»: NVDA dice «punto» donde hay uno suelto, y lo que sigue es la
+    // conjunción. La letra solo es si lo dice lo de al lado: «Pulse Y para seguir», «X Y Z».
+    let anuncia = ANTE_LETRA.contains(&nombre.as_str()) || MODIFICADORAS.contains(&nombre.as_str()) || ANTE_MAYUSCULA.contains(&nombre.as_str());
+    if c[i].is_uppercase() && (une && !anuncia && !suelta(&antes) && !suelta(&despues) || nombre == "dot" && !despues.is_empty()) {
+        return false;
+    }
     if c[i].is_uppercase() {
         // En mitad de la frase; «IR A INICIO» y «Make A Cake» no valen.
         return !(gritada(&antes) || despues.chars().next().is_some_and(|x| x.is_uppercase()) && !suelta(&despues));
@@ -2943,7 +2958,10 @@ impl<'a> Analizador<'a> {
                     continue;
                 }
                 self.mayuscula = tok[0].is_uppercase() && (!todo_mayus || tok.len() == 1);
-                self.palabra(&min);
+                // «Angel», «ULTIMO», «l'Etat»: la tilde que se omite en las mayúsculas.
+                let con_mayuscula = tok.iter().rposition(|x| matches!(x, '\'' | '’')).map_or(tok[0], |k| *tok.get(k + 1).unwrap_or(&tok[0])).is_uppercase();
+                let con_tilde = tildes::devolver(self.idioma.codigo(), &min, con_mayuscula);
+                self.palabra(con_tilde.as_deref().unwrap_or(&min));
                 self.mayuscula = false;
                 i = j;
                 continue;

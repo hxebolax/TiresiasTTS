@@ -1,6 +1,6 @@
 # Idiomas y variantes
 
-Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.0: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
+Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.1: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
 
 English version: [docs/en/idiomas.md](../en/idiomas.md).
 
@@ -129,7 +129,7 @@ El catalán central se ha medido igual que los demás. Su lectura es propia, por
 
 El gallego, el euskera y el portugués de Portugal no tienen modelo, y al valenciano y al balear les falta en parte. Para ellos:
 
-- Cada sonido parte del más parecido de las lenguas medidas. Por ejemplo, la «x» gallega, de la «sci» italiana y la «ch» francesa.
+- Cada sonido parte del más parecido de las lenguas medidas. Por ejemplo, la «x» gallega y la vasca, de la «sh» inglesa.
 - Los formantes de las vocales y las consonantes propias se han llevado a lo medido en grabaciones libres de hablantes nativos, del proyecto [OpenSLR](https://openslr.org): 69 para el catalán, 77 para el gallego y 76 para el euskera.
 - La melodía es la aprendida de la lengua más próxima, con las terminaciones de las preguntas ajustadas a esas grabaciones y a los estudios de entonación publicados. En gallego y en euskera, además, el tono sube en la sílaba acentuada, como en las grabaciones, y no en la siguiente, como en español.
 
@@ -486,7 +486,7 @@ Sigue la normativa de la Real Academia Galega. La división en sílabas y la ace
 - Siete vocales tónicas: la «e» y la «o» pueden ser abiertas o cerradas, cosa que la ortografía no distingue. Se decide con las reglas de la gramática para los verbos y con unos árboles aprendidos del [Galizionario](https://gl.wiktionary.org) y del diccionario de pronunciación del [Instituto da Lingua Galega](https://ilg.usc.gal/pronuncia/).
 - La equis suena como la «sh» inglesa, salvo en los cultismos: «exame» suena con [ks].
 - El dígrafo «nh» y la ene final son velares: «ten unha» suena [tˈɛŋ uŋa].
-- La elle es lateral: se ha elegido la pronunciación tradicional y no la yeísta.
+- La elle suena como en el español de España, con yeísmo: es lo que pidió un hablante que la probó. Hasta la versión 1.3.0 era lateral.
 - Diptongos decrecientes propios, como en «partiu» y «moito».
 - No hay gheada ni seseo.
 
@@ -495,7 +495,7 @@ Números y monedas: coma decimal y punto de millares. «15,50 €» se lee «qui
 ### Limitaciones conocidas del gallego
 
 - El timbre de «e» y «o» tónicas puede ser el equivocado en palabras que no estén en esas listas.
-- No hay variantes dialectales. No se ha comprobado con hablantes.
+- No hay variantes dialectales. La elle y la equis se corrigieron con lo que contó un hablante; lo demás no se ha comprobado.
 
 ## Euskera
 

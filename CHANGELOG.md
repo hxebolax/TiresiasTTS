@@ -6,6 +6,50 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.1 - 2026-12-29
+
+Correcciones pedidas por quienes han probado la 1.3.0. Cambia cómo se leen algunas palabras en español, gallego, euskera, catalán, francés y portugués.
+
+### Lectura y pronunciación
+
+- Palabras con mayúscula y sin su tilde: «Angel» se lee como «Ángel», igual que en Reloq-C, y también «Ultimo», «Africa» o «Area». Además, como nombres, «Martinez», «Jose» o «Maria». Lo mismo en francés («Etre», «Eglise», «Etude»), portugués («Ultimo»), catalán («Avia») y gallego. Solo se corrigen palabras que sin la tilde no son otra: «Este» sigue igual. «angel», «angela» y «angeles» se corrigen también en minúscula.
+- Español: la «Y» y las demás conjunciones con mayúscula en medio de un texto se leen como conjunción y no como letra, como en Reloq-C: «Y así. . Y este es un ejemplo». «Pulse Y» y «la letra Y» siguen diciendo el nombre de la letra. En inglés pasa lo mismo con «A» tras un punto suelto.
+- Gallego: la elle suena como en castellano, con yeísmo, y no lateral. La equis de «xente» o «traxe» suena como la «sh» inglesa; antes era tan corta que parecía una che.
+- Euskera: la equis suena también como la «sh» inglesa.
+- Palabras cortas en mayúsculas que se deletreaban y ahora se leen: casi trescientas en catalán («TOTS», «DELS», «ULLS») y algunas en español («TEST», «GOLF», «SHOW»), francés («FILM»), italiano, portugués («LHES») y gallego («LLES»).
+
+### Complemento de NVDA
+
+- Pestaña nueva, «Anillo de opciones», en la categoría «Tiresias TTS»: se elige qué ajustes de la voz se recorren con NVDA+Control+flechas.
+
+### Limitaciones conocidas
+
+- Son las mismas que en la 1.3.0. Los cambios se han comprobado con pruebas automáticas y con medidas, no de oído.
+
+---
+
+## 1.3.1 - 2026-12-29 (English)
+
+Fixes requested by those who have tried 1.3.0. Some words are read differently in Spanish, Galician, Basque, Catalan, French and Portuguese.
+
+### Reading and pronunciation
+
+- Words with a capital and without their accent: "Angel" is read as "Ángel", as in Reloq-C, and also "Ultimo", "Africa" or "Area". Names too: "Martinez", "Jose" or "Maria". The same in French ("Etre", "Eglise", "Etude"), Portuguese ("Ultimo"), Catalan ("Avia") and Galician. Only words that are not another word without the accent are corrected: "Este" does not change. "angel", "angela" and "angeles" are also corrected in lower case.
+- Spanish: "Y" and the other conjunctions with a capital in the middle of a text are read as a conjunction and not as a letter, as in Reloq-C: "Y así. . Y este es un ejemplo". "Pulse Y" and "la letra Y" still say the name of the letter. In English the same happens with "A" after a lone dot.
+- Galician: "ll" sounds as in Spanish, with yeísmo, and not lateral. The "x" of "xente" or "traxe" sounds like the English "sh"; before, it was so short that it resembled "ch".
+- Basque: "x" also sounds like the English "sh".
+- Short words in capitals that were spelled and are now read: almost three hundred in Catalan ("TOTS", "DELS", "ULLS") and some in Spanish ("TEST", "GOLF", "SHOW"), French ("FILM"), Italian, Portuguese ("LHES") and Galician ("LLES").
+
+### NVDA add-on
+
+- New tab, "Settings ring", in the "Tiresias TTS" category: choose which settings of the voice you go through with NVDA+Control+arrows.
+
+### Known limitations
+
+- They are the same as in 1.3.0. The changes have been checked with automatic tests and measurements, not by ear.
+
+---
+
 ## 1.3.0 - 2026-12-29
 
 La melodía se acerca más a la de Reloq-C en los idiomas que más se apartaban, y cambian las letras sueltas, varias voces, el gallego y el euskera. Los ajustes son los mismos que en la 1.2.0. Es la primera versión que se publica y la primera con voces para todo Windows, para Linux y para Mac.

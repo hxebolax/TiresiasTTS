@@ -14,7 +14,14 @@ las dos listas, o que también se leen en español, portugués o catalán. Una l
 import glob, os, re, subprocess, sys, tempfile
 import comparar_fonemas as CF
 
-COD = {"es": "0x20000", "fr": "0x30000", "de": "0x40000", "it": "0x50000", "pt": "0x70000", "fi": "0x90000"}
+COD = {"es": "0x20000", "fr": "0x30000", "de": "0x40000", "it": "0x50000", "pt": "0x70000", "fi": "0x90000", "ca": "0x140000"}
+# La referencia nunca deletrea en catalán: estas de sus listas sí son siglas o abreviaturas.
+FUERA = {"ca": "adn algy app bafs cnri ctor ctu dra ert fbi hacs ibm ksi nyu spa sra srta swat urc uss zaxx"}
+# Palabras corrientes que la referencia deletrea, o de idiomas que no habla, y que no son siglas.
+ANADIDAS = {
+    "es": "fans golf rock show test", "fr": "film", "it": "band gang golf rock", "pt": "lhes rock",
+    "ca": "by fry my", "gl": "cre cren cres golf lles rock test",
+}
 VOCALES = set("aeiouáéíóúàèìòùâêîôûäëïöüãõåæœø")
 
 
@@ -50,7 +57,9 @@ def main():
         out.append((l, sorted(w for w, x in zip(W, r) if len(re.findall(r"\[", x)) == 1 and (w in D or w in F[:12000]))))
     with open(salida, "w", encoding="utf-8", newline="\n") as h:
         h.write("# Palabras cortas que se leen aunque vayan en mayúsculas. Lo genera pruebas/referencia/palabras_cortas.py.\n")
-        for l, L in out: h.write(f"{l}\t{' '.join(L)}\n"); print(l, len(L), " ".join(L[:400:4]))
+        for l, L in out:
+            L = sorted(set(L) - set(FUERA.get(l, "").split()) | set(ANADIDAS.get(l, "").split()))
+            h.write(f"{l}\t{' '.join(L)}\n"); print(l, len(L), " ".join(L[:400:4]))
 
 
 if __name__ == "__main__":

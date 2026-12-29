@@ -38,6 +38,7 @@ pub mod romanos;
 pub mod siglas;
 pub mod sintetizador;
 pub mod texto;
+pub mod tildes;
 pub mod timbre;
 pub mod tipografia;
 pub mod tonos;

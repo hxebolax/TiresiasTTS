@@ -12,7 +12,7 @@ Tiresias TTS is a formant speech synthesizer designed for blind people who use a
 - The "Tiresias TTS" synthesizer, which appears in the NVDA synthesizer list.
 - Several voices and several languages and dialects, with automatic language switching. Any voice speaks any language.
 - The usual voice settings of Eloquence-style synthesizers, with their same scales, in the Speech category of the settings and in the synth settings ring.
-- A "Tiresias TTS" category in the NVDA settings, organised in tabs: pronunciation dictionary, voice profiles, settings for the sound, for intonation and pauses, and for reading, updates, and the version information with the help.
+- A "Tiresias TTS" category in the NVDA settings, organised in tabs: pronunciation dictionary, voice profiles, settings for the sound, for intonation and pauses, and for reading, settings ring, updates, and the version information with the help.
 - An updater that tells you about new versions of the add-on, and another one that brings new translations and user guides.
 
 ## Requirements
@@ -23,7 +23,7 @@ Tiresias TTS is a formant speech synthesizer designed for blind people who use a
 
 ## Installation
 
-1. Open the file `tiresiasTTS-1.3.0.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
+1. Open the file `tiresiasTTS-1.3.1.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
 2. NVDA asks whether you want to install the add-on. Answer yes.
 3. Restart NVDA when asked.
 
@@ -144,11 +144,12 @@ In the NVDA menu, Preferences, Settings, there is a category called "Tiresias TT
 
 In secure mode (sign-in screen and User Account Control prompts) this category does not appear.
 
-The category is organised in seven tabs. With the focus on the row of tabs, the left and right arrows change tab; from any control, Control+Page Down goes to the next one and Control+Page Up to the previous one. Control+Tab belongs to NVDA and changes category.
+The category is organised in eight tabs. With the focus on the row of tabs, the left and right arrows change tab; from any control, Control+Page Down goes to the next one and Control+Page Up to the previous one. Control+Tab belongs to NVDA and changes category.
 
 - "Dictionary": the pronunciation dictionary.
 - "Profiles": the voice profiles and the button that resets the voice.
 - "Sound", "Intonation and pauses" and "Reading": what you choose once and leave alone.
+- "Settings ring": which settings of the voice you go through with NVDA+Control+arrows.
 - "Updates": new versions of the add-on, new translations and what is removed on uninstall.
 - "About": the versions, the author, the license and the button that opens this guide.
 
@@ -236,6 +237,12 @@ Pauses are measured at normal rate and shorten as it goes up. When you change ei
 - **Spelling rate, as a percentage of the reading rate**: from 25 to 200; initially, 100. It applies to single letters, also when you move by characters. With 50, letters take twice as long.
 - **Phonetic spelling (alfa, bravo, charlie)**: when spelling, says those words instead of the names of the letters.
 
+### Settings ring
+
+The ring is the group of settings you go through without opening any window: NVDA+Control+left and right arrows move from one to another, and the up and down arrows change it (on laptops, NVDA+Shift+Control+arrows).
+
+The "Settings ring" tab has the list "Settings that appear in the ring", with a check box in each one. Space checks or unchecks it, and the change takes effect when you press OK or Apply. You can remove the ones you do not use, such as "Sample rate", and add others that are only in the tabs, such as "Emphasis" or "Bass". Those chosen from a list in those tabs, such as "Emojis", are not offered, because NVDA would say a number instead of the option. The order cannot be changed and, if you uncheck them all, "Rate" stays.
+
 ### Updates
 
 The "Updates" tab has these controls:
@@ -294,6 +301,15 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Emoji names come from Unicode CLDR, under the Unicode License v3 (Unicode-3.0).
 
 ## History
+
+### Version 1.3.1
+
+- New tab, "Settings ring": choose which settings you go through with NVDA+Control+arrows.
+- Words written with a capital and without their accent are read properly: "Angel", "Ultimo", "Martinez" and, in French, "Etre" or "Eglise".
+- "Y", "O" and the other Spanish conjunctions with a capital in the middle of a text are no longer read as letters: "Y así. . Y este".
+- Galician: "ll" sounds as in Spanish, and the "x" of "xente", like the English "sh".
+- Basque: "x" also sounds like the English "sh".
+- More words written entirely in capitals are read instead of spelled, above all in Catalan: "TOTS", "DELS", "TEST".
 
 ### Version 1.3.0
 

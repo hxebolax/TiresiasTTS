@@ -1,6 +1,6 @@
 # Languages and variants
 
-This document describes the languages and variants of Tiresias TTS, version 1.3.0: their codes, their pronunciation traits, how they read numbers, dates, money and abbreviations, and their known limitations.
+This document describes the languages and variants of Tiresias TTS, version 1.3.1: their codes, their pronunciation traits, how they read numbers, dates, money and abbreviations, and their known limitations.
 
 Versión en español: [docs/es/idiomas.md](../es/idiomas.md).
 
@@ -129,7 +129,7 @@ Central Catalan has been measured like the others. Its reading is in-house, by r
 
 Galician, Basque and European Portuguese have no model, and Valencian and Balearic lack part of it. For them:
 
-- Each sound starts from the closest one in the measured languages. For example, the Galician "x", from the Italian "sci" and the French "ch".
+- Each sound starts from the closest one in the measured languages. For example, the Galician and Basque "x", from the English "sh".
 - The formants of the vowels and the consonants of their own have been moved to what was measured in free recordings of native speakers, from the [OpenSLR](https://openslr.org) project: 69 for Catalan, 77 for Galician and 76 for Basque.
 - The melody is that learned from the closest language, with the question endings adjusted to those recordings and to published studies of intonation. In Galician and Basque, moreover, the pitch rises in the stressed syllable, as in the recordings, and not in the next one, as in Spanish.
 
@@ -486,7 +486,7 @@ It follows the standard of the Real Academia Galega. Syllable division and stres
 - Seven stressed vowels: "e" and "o" can be open or closed, which the spelling does not distinguish. It is decided with the rules of grammar for verbs and with trees learned from the [Galizionario](https://gl.wiktionary.org) and from the pronunciation dictionary of the [Instituto da Lingua Galega](https://ilg.usc.gal/pronuncia/).
 - "x" sounds like the English "sh", except in learned words: "exame" sounds with [ks].
 - The digraph "nh" and the final "n" are velar: "ten unha" sounds [tˈɛŋ uŋa].
-- "ll" is lateral: the traditional pronunciation has been chosen, not the yeísta one.
+- "ll" sounds as in the Spanish of Spain, with yeísmo: it is what a speaker who tried it asked for. Up to version 1.3.0 it was lateral.
 - Falling diphthongs of its own, as in "partiu" and "moito".
 - There is no gheada or seseo.
 
@@ -495,7 +495,7 @@ Numbers and currencies: decimal comma and thousands point. "15,50 €" is read "
 ### Known limitations of Galician
 
 - The timbre of stressed "e" and "o" may be wrong in words that are not in those lists.
-- There are no dialect variants. It has not been checked with speakers.
+- There are no dialect variants. "ll" and "x" were corrected with what one speaker reported; the rest has not been checked.
 
 ## Basque
 

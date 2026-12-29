@@ -109,7 +109,8 @@ De dónde sale cada tabla (nucleo/datos)
   lingua galega», del Instituto da Lingua Galega (https://ilg.usc.gal/pronuncia/).
   Portugués de Portugal: WikiPron (https://github.com/CUNY-CL/wikipron), que
   recoge las del Wikcionario. Los textos del Wikcionario tienen licencia CC BY-SA.
-- cortas.tsv, palabras cortas que no son siglas: listas de frecuencias
+- cortas.tsv, palabras cortas que no son siglas, y tildes.txt, palabras que se
+  escriben con mayúscula y sin su tilde: listas de frecuencias
   FrequencyWords (https://github.com/hermitdave/FrequencyWords, CC BY-SA 4.0) y
   WikiPron. Con esas listas se eligieron también las palabras que se
   preguntaron a la voz de referencia.

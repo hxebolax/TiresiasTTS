@@ -5,6 +5,7 @@ Si wxPython no está instalado en el Python de las pruebas, se omiten.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 
@@ -54,10 +55,10 @@ def test_panel_muestra_el_diccionario_ordenado(entorno):
 	assert panel.botonEditar.IsEnabled() and panel.botonEliminar.IsEnabled() and panel.botonProbar.IsEnabled()
 
 
-CLAVES_DE_PESTANA = ["diccionario", "perfiles", "sonido", "entonacion", "lectura", "actualizaciones", "acerca"]
+CLAVES_DE_PESTANA = ["diccionario", "perfiles", "sonido", "entonacion", "lectura", "anillo", "actualizaciones", "acerca"]
 NOMBRES_DE_PESTANA = {
-	"en": ["Dictionary", "Profiles", "Sound", "Intonation and pauses", "Reading", "Updates", "About"],
-	"es": ["Diccionario", "Perfiles", "Sonido", "Entonación y pausas", "Lectura", "Actualizaciones", "Acerca de"],
+	"en": ["Dictionary", "Profiles", "Sound", "Intonation and pauses", "Reading", "Settings ring", "Updates", "About"],
+	"es": ["Diccionario", "Perfiles", "Sonido", "Entonación y pausas", "Lectura", "Anillo de opciones", "Actualizaciones", "Acerca de"],
 }
 
 
@@ -133,12 +134,12 @@ def test_cada_pestana_tiene_etiquetas_y_letras_de_acceso_sin_choques(entorno):
 	]
 	assert list(panel.paginas["acerca"].GetChildren())[1:] == [panel.acercaDe, panel.botonAyuda]
 	# Sin Tiresias activo, las tres pestañas de ajustes lo explican en un campo que se puede leer.
-	assert panel.controlesAvanzados == {} and set(panel.notasAvanzadas) == {"sonido", "entonacion", "lectura"}
+	assert panel.controlesAvanzados == {} and set(panel.notasAvanzadas) == {"sonido", "entonacion", "lectura", "anillo"}
 	for clave, nota in panel.notasAvanzadas.items():
 		assert nota.GetParent() is panel.paginas[clave] and nota.GetWindowStyle() & wx.TE_READONLY and "Tiresias" in nota.GetValue()
 	assert panel.acercaDe.GetWindowStyle() & wx.TE_READONLY
 	texto = panel.acercaDe.GetValue()
-	assert "1.3.0" in texto and texto.count("1.3.0") == 2, "versión del complemento y del motor"
+	assert "1.3.1" in texto and texto.count("1.3.1") == 2, "versión del complemento y del motor"
 	assert "GNU" in texto and "tiresias.dll" in texto and "Unicode" in texto
 	assert "Héctor J. Benítez Corredera" in texto and "Tiresias TTS" in texto
 	assert not re.search(r"propiet|proprietary|All rights reserved|derechos reservados", texto, re.I)
@@ -176,7 +177,7 @@ def test_cambiar_de_pestana_con_control_avance_de_pagina(entorno):
 	assert navegar(panel.listaPerfiles, True) and panel.pestanas.GetSelection() == 2
 	assert navegar(panel.listaPerfiles, False) and panel.pestanas.GetSelection() == 1
 	assert navegar(panel.lista, False) and panel.pestanas.GetSelection() == 0
-	assert navegar(panel.lista, False) and panel.pestanas.GetSelection() == 6, "da la vuelta"
+	assert navegar(panel.lista, False) and panel.pestanas.GetSelection() == 7, "da la vuelta"
 
 
 def test_anadir_editar_eliminar_y_guardar(entorno, monkeypatch):
@@ -539,6 +540,40 @@ def con_tiresias(request, monkeypatch, tmp_path, aplicacion):
 	if estado.sintetizador is not None:
 		estado.sintetizador.terminate()
 	sintetizador.terminate()
+
+
+def test_anillo_de_opciones_se_elige_y_nvda_se_entera(con_tiresias):
+	estado, complemento, panel, sintetizador = con_tiresias
+	variables = sys.modules["globalVars"]
+	clase = sys.modules["synthSettingsRing"].SynthSettingsRing
+	variables.settingsRing = anillo = clase(sintetizador)
+	lista = panel.listaAnillo
+	idents = panel._idsAnillo
+	assert lista.GetItems() == [a.displayName for a in sintetizador.ajustesDelAnillo()]
+	assert "_soundStyle" not in idents and "_bass" in idents and "_settingsVersion" not in idents
+	de_fabrica = [a.id for a in sintetizador.supportedSettings if a.availableInSettingsRing]
+	assert [i for n, i in enumerate(idents) if lista.IsChecked(n)] == de_fabrica
+	fichero = os.path.join(os.path.dirname(sys.modules["synthDrivers._tiresias_diccionario"].ruta_por_defecto()), "anillo.json")
+	panel.onSave()
+	assert not os.path.exists(fichero), "sin cambios no se escribe nada"
+	try:
+		for ident in ("voice", "variant", "roughness", "_bass"):
+			lista.Check(idents.index(ident), ident == "_bass")
+		panel.onSave()
+		assert [s.setting.id for s in anillo.settings] == [i for i in de_fabrica if i not in ("voice", "variant", "roughness")] + ["_bass"]
+		assert anillo.currentSettingName is not None and sintetizador.initialSettingsRingSetting == 0
+		# Otra sesión: el controlador lo recuerda, y su anillo empieza en la velocidad.
+		sintetizador._aplicar_anillo(sys.modules["synthDrivers._tiresias_anillo"].leer())
+		nuevo = clase(sintetizador)
+		assert nuevo.settings[nuevo._current].setting.id == "rate" and nuevo.settings[-1].setting.id == "_bass"
+		# Con todo sin marcar queda la velocidad: NVDA falla con el anillo vacío.
+		for indice in range(len(idents)):
+			lista.Check(indice, False)
+		panel.onSave()
+		assert [s.setting.id for s in anillo.settings] == ["rate"]
+	finally:
+		sintetizador._aplicar_anillo({})
+		variables.settingsRing = None
 
 
 def test_ajustes_avanzados_un_control_por_ajuste_con_su_etiqueta(con_tiresias):

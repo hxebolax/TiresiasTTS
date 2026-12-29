@@ -3,8 +3,8 @@
 //! El silabeo y la acentuación son casi los del español, con estas
 //! diferencias: siete vocales tónicas (e y o abiertas o cerradas, que la
 //! ortografía no distingue), «x» = [ʃ] salvo en cultismos con [ks], «nh» =
-//! [ŋ] («unha»), ene final velar, «ll» lateral palatal [ʎ] (se ha elegido la
-//! pronunciación tradicional y no la yeísta), diptongos decrecientes «iu» y
+//! [ŋ] («unha»), ene final velar, «ll» como la «y» del castellano (la
+//! pronunciación yeísta, que es la de casi todos los hablantes de hoy), diptongos decrecientes «iu» y
 //! «ui» («partiu», «moito») y palabras agudas terminadas en diptongo sin
 //! tilde («falou», «papeis»). La gheada y el seseo existen como opciones
 //! ([`GHEADA`], [`SESEO`]) y están desactivadas: la voz usa el estándar.
@@ -98,14 +98,16 @@ struct Uni {
     cal: u8,
     /// Posición de la letra en la palabra.
     pos: usize,
+    /// Consonante reforzada: la «ll», como en el español de España.
+    fuerte: bool,
 }
 
 fn cons(fon: Fon, pos: usize) -> Uni {
-    Uni { fon, voc: 0, tilde: false, hiato: false, base: '\0', cal: 0, pos }
+    Uni { fon, voc: 0, tilde: false, hiato: false, base: '\0', cal: 0, pos, fuerte: false }
 }
 
 fn vocal(fon: Fon, voc: u8, base: char, tilde: bool, cal: u8, pos: usize) -> Uni {
-    Uni { fon, voc, tilde, hiato: false, base, cal, pos }
+    Uni { fon, voc, tilde, hiato: false, base, cal, pos, fuerte: false }
 }
 
 /// Raíces cultas en las que la «x» suena [ks] y no [ʃ]. La «x» afectada es
@@ -290,7 +292,8 @@ fn unidades(w: &[char]) -> Vec<Uni> {
             'j' => u.push(cons(Fon::X, i)),
             'l' => {
                 if sig == Some('l') {
-                    u.push(cons(Fon::Ly, i));
+                    // «Elle», «millo», «allo»: igual que en castellano.
+                    u.push(Uni { fuerte: true, ..cons(Fon::Jj, i) });
                     i += 1;
                 } else {
                     u.push(cons(Fon::L, i));
@@ -624,6 +627,7 @@ fn convertir_con(w: &[char], atona: bool, out: &mut Vec<Seg>) {
 
     for (i, x) in u.iter().enumerate() {
         let mut s = Seg::nuevo(x.fon);
+        s.largo = x.fuerte;
         if Some(i) == tonica {
             s.acento = 1;
         }
@@ -1441,7 +1445,7 @@ mod pruebas {
         assert_eq!(tr("cidade"), "TiD'aDe");
         assert_eq!(tr("zapato"), "Tap'ato");
         assert_eq!(tr("moito"), "m'ojto");
-        assert_eq!(tr("filla"), "f'iLa");
+        assert_eq!(tr("filla"), "f'iya");
         assert_eq!(tr("España"), "esp'aJa");
         assert_eq!(tr("guerra"), "g'ERa");
         assert_eq!(tr("lingua"), "l'iNgwa");
@@ -1488,7 +1492,7 @@ mod pruebas {
         assert_eq!(tr("sete"), "s'Ete");
         assert_eq!(tr("oito"), "'ojto");
         assert_eq!(tr("primeiro"), "prim'ejro");
-        assert_eq!(tr("mulleres"), "muL'Eres");
+        assert_eq!(tr("mulleres"), "muy'Eres");
     }
 
     #[test]

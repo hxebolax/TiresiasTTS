@@ -290,7 +290,7 @@ def test_ida_y_vuelta_entre_sintetizadores_con_las_opciones_abiertas(opciones):
 		dialogo = nvda_falso.abrir_opciones()
 		_habla, voz = _panel_de_voz(dialogo)
 		panel = dialogo.cambiar_a(complemento.PanelTiresias)
-		assert panel.controlesAvanzados == {} and len(panel.notasAvanzadas) == 3, "con otro sintetizador, solo la explicación"
+		assert panel.controlesAvanzados == {} and len(panel.notasAvanzadas) == 4, "con otro sintetizador, solo la explicación"
 
 		assert nvda_falso.elegir_sintetizador(dialogo, "tiresias")
 		nvda_falso.procesar_eventos()
@@ -298,7 +298,7 @@ def test_ida_y_vuelta_entre_sintetizadores_con_las_opciones_abiertas(opciones):
 		assert voz._currentSettingsRef() is tiresias
 		assert len(panel.controlesAvanzados) == 15 and panel.notasAvanzadas == {}, "los ajustes avanzados aparecen sin cerrar las opciones"
 		assert all(_vivo(control) for control in panel.controlesAvanzados.values())
-		assert panel.pestanas.GetPageCount() == 7
+		assert panel.pestanas.GetPageCount() == 8
 
 		assert nvda_falso.elegir_sintetizador(dialogo, "anterior")
 		nvda_falso.procesar_eventos()
@@ -308,7 +308,7 @@ def test_ida_y_vuelta_entre_sintetizadores_con_las_opciones_abiertas(opciones):
 		_deslizar(voz.rateSlider, 70)
 		_elegir(voz.dialectoList, 1)
 		assert (otro.rate, otro.dialecto) == (70, "b") and otro.ordenes_perdidas == []
-		assert panel.controlesAvanzados == {} and len(panel.notasAvanzadas) == 3
+		assert panel.controlesAvanzados == {} and len(panel.notasAvanzadas) == 4
 		dialogo.onCancel()
 
 		assert nvda_falso.elegir_sintetizador(dialogo, "tiresias")

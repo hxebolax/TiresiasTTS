@@ -41,6 +41,7 @@ Otras herramientas, para casos concretos (cada una explica su uso en la cabecera
 - `hibridos.py`: qué parte de la voz (melodía, formantes, ruido, ritmo) se entiende peor que en la referencia.
 - `unidades_leidas.py`: qué abreviaturas de medidas dice enteras la referencia y cuáles deletrea.
 - `comunidad.py` y `palabras_cortas.py`: las lecturas corregidas por los usuarios de Eloquence y las palabras que parecen siglas.
+- `tildes_mayusculas.py`: las palabras que se escriben con mayúscula y sin su tilde («Angel», «Etude»), en `nucleo/datos/tildes.txt`.
 
 Todos los guiones leen tres variables: `IDIOMA=<código de la referencia>,<código de Tiresias>` (por ejemplo `0x20000,es-ES`), `TIRESIAS_CLI` con la ruta de `tiresias-cli.exe` y `PROCESOS` con cuántos trabajos lanzar a la vez. Cada uno explica su uso en la cabecera.
 

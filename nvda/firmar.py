@@ -17,7 +17,7 @@ Qué se sube a GitHub en cada caso:
   ``tiresiasTTS-X.Y.Z.nvda-addon`` y su manifiesto
   ``tiresiasTTS-actualizacion.json``::
 
-      python firmar.py manifiesto dist/tiresiasTTS-1.3.0.nvda-addon \
+      python firmar.py manifiesto dist/tiresiasTTS-1.3.1.nvda-addon \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 - Traducciones o manuales nuevos sin publicar otra versión (etiqueta
@@ -25,7 +25,7 @@ Qué se sube a GitHub en cada caso:
   paquete ``tiresiasTTS_recursos.zip`` (lo genera ``construir.py --recursos N``)
   y su manifiesto ``tiresiasTTS-recursos.json``::
 
-      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.0
+      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.1
 
 La clave privada NO está en el repositorio ni debe estarlo. Por defecto se lee
 de ``~/.limpianvda/clave_firma.json``, la misma del complemento Limpia NVDA del
@@ -283,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
 	recursos = ordenes.add_parser("recursos", help="Firma un paquete de traducciones y manuales.")
 	recursos.add_argument("paquete", type=Path)
 	recursos.add_argument("salida", type=Path, nargs="?", help=f"Por defecto, {MANIFIESTO_RECURSOS} junto al paquete.")
-	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.0 → serie 1.3).")
+	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.1 → serie 1.3).")
 	recursos.add_argument("--clave", type=Path, default=CLAVE_POR_DEFECTO)
 
 	verificar = ordenes.add_parser("verificar", help="Comprueba que el complemento aceptaría un manifiesto firmado.")

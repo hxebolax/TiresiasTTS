@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiresias TTS 1.3.0\n"
+"Project-Id-Version: Tiresias TTS 1.3.1\n"
 "Last-Translator: Héctor J. Benítez Corredera\n"
 "Language-Team: Español\n"
 "Language: es\n"
@@ -1079,3 +1079,18 @@ msgstr "Suben todas"
 #. German, and the other languages ask as in everyday speech.
 msgid "As the classic voice"
 msgstr "Como la voz clásica"
+
+msgid "Settings ring"
+msgstr "Anillo de opciones"
+
+msgid "Which settings of the voice you go through with NVDA+Control+arrows (NVDA+Shift+Control+arrows on laptops)."
+msgstr "Qué ajustes de la voz se recorren con NVDA+Control+flechas (NVDA+Mayúsculas+Control+flechas en portátiles)."
+
+msgid "Settings that appear in the ring:"
+msgstr "Ajustes que salen en el anillo:"
+
+msgid "Press Space to check or uncheck each setting. Those checked appear when you go through the settings of the voice with NVDA+Control+left and right arrows, and are changed with the up and down arrows. If you uncheck them all, Rate stays. The order cannot be changed."
+msgstr "Con la barra espaciadora se marca o se desmarca cada ajuste. Los marcados salen al recorrer los ajustes de la voz con NVDA+Control+flecha izquierda y derecha, y se cambian con las flechas arriba y abajo. Si se desmarcan todos, queda Velocidad. El orden no se puede cambiar."
+
+msgid "The settings of the ring could not be saved. See the NVDA log for details."
+msgstr "No se pudieron guardar los ajustes del anillo. El registro de NVDA tiene los detalles."

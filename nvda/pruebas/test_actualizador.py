@@ -415,7 +415,7 @@ def test_busqueda_manual_sin_nada_nuevo_lo_dice(entorno):
 	assert esperar(lambda: not buscador._ocupado)
 	assert len(entorno.estado.mensajes) == 1 and entorno.github.pedidas == [ULTIMA]
 	texto, titulo, _estilo = entorno.estado.mensajes[0]
-	assert texto == "You have the latest version of Tiresias TTS (1.3.0)." and titulo == "Tiresias TTS updates"
+	assert texto == "You have the latest version of Tiresias TTS (1.3.1)." and titulo == "Tiresias TTS updates"
 	assert entorno.github.hilos == {"tiresias.actualizador"}, "la red no se toca nunca desde el hilo principal"
 	assert entorno.opciones.estado()["ultimaComprobacion"] == pytest.approx(time.time(), abs=30)
 	assert entorno.mostrados == [] and entorno.estado.temporizadores == []
@@ -425,9 +425,9 @@ def test_busqueda_manual_con_version_nueva_la_ofrece(entorno, clave):
 	firmado = publicar_version(entorno.github, clave, "9.9.9", paquete_falso("9.9.9"))
 	buscador = entorno.actualizador.obtener()
 	_busqueda_manual(buscador)
-	assert entorno.mostrados == [(firmado, "1.3.0")] and entorno.estado.mensajes == []
+	assert entorno.mostrados == [(firmado, "1.3.1")] and entorno.estado.mensajes == []
 	# La misma versión, o una anterior, no se ofrece.
-	for publicada in ("1.3.0", "1.0.9", "1.3"):
+	for publicada in ("1.3.1", "1.0.9", "1.3"):
 		entorno.mostrados.clear()
 		entorno.estado.mensajes.clear()
 		publicar_version(entorno.github, clave, publicada, paquete_falso(publicada))
@@ -473,7 +473,7 @@ def test_busqueda_automatica_ofrece_la_version_nueva_salvo_la_omitida(entorno, c
 	buscador = act.obtener()
 	firmado = publicar_version(entorno.github, clave, "9.9.9", paquete_falso("9.9.9"))
 	_busqueda_automatica(entorno, buscador)
-	assert entorno.mostrados == [(firmado, "1.3.0")] and estado.dichos == [] and estado.mensajes == []
+	assert entorno.mostrados == [(firmado, "1.3.1")] and estado.dichos == [] and estado.mensajes == []
 	assert estado.temporizadores[-1].retraso == pytest.approx(act.INTERVALO_S * 1000, abs=5000), "la siguiente, al día siguiente"
 	# Si el temporizador salta antes de tiempo (el equipo estuvo suspendido), no se vuelve a preguntar a GitHub.
 	pedidas = len(entorno.github.pedidas)
@@ -562,7 +562,7 @@ def _control_h(ventana):
 def _dialogo(entorno, info):
 	clase = entorno.actualizador.DialogoNuevaVersion
 	clase._abierto = None
-	dialogo = clase(entorno.marco, entorno.actualizador.obtener(), info, "1.3.0")
+	dialogo = clase(entorno.marco, entorno.actualizador.obtener(), info, "1.3.1")
 	entorno.estado.ventanas.append(dialogo)
 	return dialogo
 
@@ -581,7 +581,7 @@ def test_dialogo_de_version_nueva_etiquetas_teclas_y_ayuda(entorno, clave, monke
 	letras = [_letra(h.GetLabel()) for h in hijos if isinstance(h, (wx.StaticText, wx.Button)) and h is not dialogo.etiquetaBarra]
 	assert None not in letras and len(set(letras)) == len(letras) == 6
 	assert not dialogo.barra.AcceptsFocusFromKeyboard(), "el avance se lee en el campo Estado, no en la barra"
-	assert dialogo.campoVersion.GetValue() == f"Tiresias TTS 9.9.9 is available. You have 1.3.0. Download size: {info['tamano'] / 1048576:.1f} MB."
+	assert dialogo.campoVersion.GetValue() == f"Tiresias TTS 9.9.9 is available. You have 1.3.1. Download size: {info['tamano'] / 1048576:.1f} MB."
 	assert dialogo.campoNovedades.GetValue() == "Voz más clara." and dialogo.campoEstado.GetValue() == "Ready to download."
 	for campo in (dialogo.campoVersion, dialogo.campoNovedades, dialogo.campoEstado):
 		assert campo.GetWindowStyle() & wx.TE_READONLY
@@ -740,7 +740,7 @@ def _arbol(carpeta) -> dict[str, bytes]:
 def test_recursos_solo_admite_traducciones_y_manuales(entorno):
 	rec = entorno.recursos
 	assert (rec.serie("1.3.3"), rec.etiqueta("1.3.3"), rec.etiqueta("2.0")) == ("1.3", "recursos_1.3", "recursos_2.0")
-	assert rec.direccion_del_paquete("1.3.0") == f"{WEB}/releases/download/recursos_1.3/{NOMBRE}_recursos.zip"
+	assert rec.direccion_del_paquete("1.3.1") == f"{WEB}/releases/download/recursos_1.3/{NOMBRE}_recursos.zip"
 	for nombre, idioma in (
 		("locale/es/LC_MESSAGES/nvda.mo", "es"), ("locale/pt_BR/LC_MESSAGES/nvda.mo", "pt_BR"), ("locale/fr/manifest.ini", "fr"),
 		("doc/de/readme.html", "de"), ("doc/zh_CN/readme.html", "zh_CN"), ("doc/style.css", ""),
@@ -929,13 +929,13 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	estado, act = entorno.estado, entorno.actualizador
 	salida = tmp_path / "dist"
 	paquete = construir.construir(destino=salida).ruta
-	assert paquete.name == f"{NOMBRE}-1.3.0.nvda-addon"
+	assert paquete.name == f"{NOMBRE}-1.3.1.nvda-addon"
 	ruta_clave = _fichero_de_clave(tmp_path, clave)
 	assert firmar.main(["manifiesto", str(paquete), "--novedades-es", "Pestañas y actualizador.", "--novedades-en", "Tabs and updater.", "--clave", str(ruta_clave)]) == 0
 	manifiesto = salida / f"{NOMBRE}-actualizacion.json"
 	info = json.loads(manifiesto.read_text(encoding="utf-8"))
 	assert sorted(info) == ["addon", "firma", "novedades", "nvdaMinimo", "sha256", "tamano", "url", "version"]
-	assert info["url"] == f"{WEB}/releases/download/v1.3.0/{NOMBRE}-1.3.0.nvda-addon" and info["nvdaMinimo"] == "2026.1"
+	assert info["url"] == f"{WEB}/releases/download/v1.3.1/{NOMBRE}-1.3.1.nvda-addon" and info["nvdaMinimo"] == "2026.1"
 	assert "AVISO" in capsys.readouterr().out, "avisa de que esa clave no es la que lleva el complemento"
 	assert firmar.main(["verificar", str(manifiesto)]) == 1, "con la clave de pruebas, el complemento de verdad no lo aceptaría"
 	assert firmar.main(["manifiesto", str(paquete), "--clave", str(tmp_path / "no_hay_clave.json")]) == 1
@@ -946,10 +946,10 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	# Publicado tal cual en GitHub, una instalación con la versión anterior lo encuentra.
 	entorno.github.contenidos.update({
 		ULTIMA: json.dumps({
-			"tag_name": "v1.3.0",
-			"assets": [{"name": manifiesto.name, "browser_download_url": f"{WEB}/releases/download/v1.3.0/{manifiesto.name}"}],
+			"tag_name": "v1.3.1",
+			"assets": [{"name": manifiesto.name, "browser_download_url": f"{WEB}/releases/download/v1.3.1/{manifiesto.name}"}],
 		}).encode("utf-8"),
-		f"{WEB}/releases/download/v1.3.0/{manifiesto.name}": manifiesto.read_bytes(),
+		f"{WEB}/releases/download/v1.3.1/{manifiesto.name}": manifiesto.read_bytes(),
 		info["url"]: paquete.read_bytes(),
 	})
 	estado.version_complemento = "1.0.0"
@@ -959,7 +959,7 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	dialogo = _dialogo(entorno, info)
 	dialogo._alInstalar(None)
 	assert esperar(lambda: estado.reinicios_pedidos == 1, 30)
-	assert [(i.name, i.manifest["version"]) for i in estado.instalaciones] == [(NOMBRE, "1.3.0")]
+	assert [(i.name, i.manifest["version"]) for i in estado.instalaciones] == [(NOMBRE, "1.3.1")]
 	assert estado.registro.de_nivel("error") == []
 
 
@@ -980,7 +980,7 @@ def test_de_construir_y_firmar_a_instalar_traducciones_nuevas(entorno, clave, tm
 	], "solo traducciones y manuales: ni código ni el motor"
 	assert all(rec.idioma_de(nombre) is not None for nombre in nombres if nombre != "recursos_info.json")
 	ruta_clave = _fichero_de_clave(tmp_path, clave)
-	assert firmar.main(["recursos", str(paquete), "--version", "1.3.0", "--clave", str(ruta_clave)]) == 0
+	assert firmar.main(["recursos", str(paquete), "--version", "1.3.1", "--clave", str(ruta_clave)]) == 0
 	manifiesto = salida / f"{NOMBRE}-recursos.json"
 	info = json.loads(manifiesto.read_text(encoding="utf-8"))
 	assert sorted(info) == ["addon", "firma", "revision", "serie", "sha256", "tamano", "tipo", "url"]
@@ -1218,7 +1218,7 @@ def test_la_pestana_actualizaciones_guarda_y_actua_al_momento(entorno):
 		panel._alBuscarVersion(None)
 		assert estado.dichos == ["Checking for updates..."]
 		assert esperar(lambda: estado.mensajes)
-		assert estado.mensajes[0][0] == "You have the latest version of Tiresias TTS (1.3.0)."
+		assert estado.mensajes[0][0] == "You have the latest version of Tiresias TTS (1.3.1)."
 		panel._alBuscarRecursos(None)
 		assert estado.dichos[-1] == "Checking for new languages and documentation..."
 		assert esperar(lambda: len(estado.mensajes) == 2)

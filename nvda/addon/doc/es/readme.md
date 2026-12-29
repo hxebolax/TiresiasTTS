@@ -12,7 +12,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 - El sintetizador «Tiresias TTS», que aparece en la lista de sintetizadores de NVDA.
 - Varias voces y varios idiomas y dialectos, con cambio automático de idioma. Cualquier voz habla cualquier idioma.
 - Los ajustes de voz habituales de los sintetizadores de tipo Eloquence, con sus mismas escalas, en la categoría Voz de las opciones y en el anillo de ajustes de voz.
-- Una categoría «Tiresias TTS» en las opciones de NVDA, repartida en pestañas: diccionario de pronunciación, perfiles de voz, ajustes de sonido, de entonación y pausas, y de lectura, actualizaciones y la información de versiones con la ayuda.
+- Una categoría «Tiresias TTS» en las opciones de NVDA, repartida en pestañas: diccionario de pronunciación, perfiles de voz, ajustes de sonido, de entonación y pausas, y de lectura, anillo de opciones, actualizaciones y la información de versiones con la ayuda.
 - Un actualizador que avisa de las versiones nuevas del complemento y otro que trae las traducciones y los manuales nuevos.
 
 ## Requisitos
@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.0.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.1.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -144,11 +144,12 @@ En el menú de NVDA, Preferencias, Opciones, hay una categoría llamada «Tiresi
 
 En modo seguro (pantalla de inicio de sesión y avisos de control de cuentas) esta categoría no aparece.
 
-La categoría está repartida en siete pestañas. Con el foco en la fila de pestañas, las flechas izquierda y derecha cambian de pestaña; desde cualquier control, Control+Avance de página pasa a la siguiente y Control+Retroceso de página a la anterior. Control+Tabulador es de NVDA y cambia de categoría.
+La categoría está repartida en ocho pestañas. Con el foco en la fila de pestañas, las flechas izquierda y derecha cambian de pestaña; desde cualquier control, Control+Avance de página pasa a la siguiente y Control+Retroceso de página a la anterior. Control+Tabulador es de NVDA y cambia de categoría.
 
 - «Diccionario»: el diccionario de pronunciación.
 - «Perfiles»: los perfiles de voz y el botón que restablece la voz.
 - «Sonido», «Entonación y pausas» y «Lectura»: lo que se elige una vez y se deja.
+- «Anillo de opciones»: qué ajustes de la voz se recorren con NVDA+Control+flechas.
 - «Actualizaciones»: las versiones nuevas del complemento, las traducciones nuevas y lo que se borra al desinstalar.
 - «Acerca de»: las versiones, el autor, la licencia y el botón que abre este manual.
 
@@ -236,6 +237,12 @@ Pestaña «Lectura»:
 - **Velocidad del deletreo, en porcentaje de la de lectura**: de 25 a 200; al empezar, 100. Vale para las letras sueltas, también al moverse por caracteres. Con 50, las letras duran el doble.
 - **Deletreo fonético (alfa, bravo, charlie)**: al deletrear, dice esas palabras en lugar del nombre de las letras.
 
+### Anillo de opciones
+
+El anillo son los ajustes que se recorren sin abrir ninguna ventana: con NVDA+Control+flecha izquierda y derecha se pasa de uno a otro, y con las flechas arriba y abajo se cambia (en portátiles, NVDA+Mayúsculas+Control+flechas).
+
+La pestaña «Anillo de opciones» tiene la lista «Ajustes que salen en el anillo», con una casilla en cada uno. La barra espaciadora la marca o la desmarca, y el cambio vale al pulsar Aceptar o Aplicar. Puede quitar los que no usa, como «Frecuencia de muestreo», y añadir otros que solo están en las pestañas, como «Énfasis» o «Graves». Los que se eligen de una lista en esas pestañas, como «Emojis», no se ofrecen, porque NVDA diría un número en lugar de la opción. El orden no se puede cambiar y, si los desmarca todos, queda «Velocidad».
+
 ### Actualizaciones
 
 La pestaña «Actualizaciones» tiene estos controles:
@@ -294,6 +301,15 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.1
+
+- Pestaña nueva, «Anillo de opciones»: elija qué ajustes se recorren con NVDA+Control+flechas.
+- Las palabras escritas con mayúscula y sin su tilde se leen bien: «Angel», «Ultimo», «Martinez», y en francés, «Etre» o «Eglise».
+- «Y», «O» y las demás conjunciones con mayúscula en medio de un texto ya no se leen como letras: «Y así. . Y este».
+- Gallego: la elle suena como en castellano y la equis de «xente», como la «sh» inglesa.
+- Euskera: la equis suena también como la «sh» inglesa.
+- Más palabras escritas enteras en mayúsculas se leen y no se deletrean, sobre todo en catalán: «TOTS», «DELS», «TEST».
 
 ### Versión 1.3.0
 

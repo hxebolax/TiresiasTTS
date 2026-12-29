@@ -56,18 +56,18 @@ compilar.bat nucleo
 
 ## Tags
 
-Each published version has a Git tag with the letter v and the version number, for example `v1.3.0`. The tag points to the exact commit from which the published files were built.
+Each published version has a Git tag with the letter v and the version number, for example `v1.3.1`. The tag points to the exact commit from which the published files were built.
 
-Create the tag for version 1.3.0:
+Create the tag for version 1.3.1:
 
 ```
-git tag -a v1.3.0 -m "Tiresias TTS 1.3.0"
+git tag -a v1.3.1 -m "Tiresias TTS 1.3.1"
 ```
 
 Push it:
 
 ```
-git push origin v1.3.0
+git push origin v1.3.1
 ```
 
 A published tag is not changed. If something has to be fixed, a new version is published.
@@ -156,13 +156,13 @@ gh run download --dir dist\ci
 Sign the manifest of the add-on updater. Without it, users do not receive the update:
 
 ```
-python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.0.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.1.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 Attach all the files to a "release" of the tag, with the section of the changelog for the version in `notas.txt`:
 
 ```
-gh release create v1.3.0 --title "Tiresias TTS 1.3.0" --notes-file notas.txt FILES
+gh release create v1.3.1 --title "Tiresias TTS 1.3.1" --notes-file notas.txt FILES
 ```
 
 The files are: the add-on, `tiresiasTTS-actualizacion.json`, the APK, the SAPI 5 installer, the two .deb, the two .tar.gz and the Mac .zip. The names are not changed: the updater and the README files depend on them.

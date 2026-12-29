@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: tiresiasTTS 1.3.0\n"
+"Project-Id-Version: tiresiasTTS 1.3.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -336,506 +336,532 @@ msgstr ""
 
 #. Translators: Label of an edit field in the dialog to add or edit an entry of the Tiresias
 #. pronunciation dictionary: the word as it is written.
-#: globalPlugins/tiresias/panel.py:133
+#: globalPlugins/tiresias/panel.py:134
 msgid "&Word:"
 msgstr ""
 
 #. Translators: Label of an edit field in the dialog to add or edit an entry of the Tiresias
 #. pronunciation dictionary: the text that will be spoken instead of the word.
-#: globalPlugins/tiresias/panel.py:137
+#: globalPlugins/tiresias/panel.py:138
 msgid "&Spoken as:"
 msgstr ""
 
 #. Translators: Help (Control+H) of the Word field of the pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:144
+#: globalPlugins/tiresias/panel.py:145
 msgid "Type the word exactly as it is written in the text. Capital and small letters are the same."
 msgstr ""
 
 #. Translators: Help (Control+H) of the Spoken as field of the pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:146
+#: globalPlugins/tiresias/panel.py:147
 msgid "Type how you want it to sound, with ordinary letters. You can use several words."
 msgstr ""
 
 #. Translators: Help (Control+H) of the OK button of a Tiresias dialog.
-#: globalPlugins/tiresias/panel.py:150
+#: globalPlugins/tiresias/panel.py:151
 msgid "Accepts the entry and returns to the list. The dictionary is saved when you accept the settings."
 msgstr ""
 
 #. Translators: Help (Control+H) of the Cancel button of a Tiresias dialog.
-#: globalPlugins/tiresias/panel.py:152
+#: globalPlugins/tiresias/panel.py:153
 msgid "Closes without changing anything."
 msgstr ""
 
 #. Translators: Help (Control+H) of the row of tabs of the Tiresias settings panel. It is said after
 #. the help of the selected tab.
-#: globalPlugins/tiresias/panel.py:236
+#: globalPlugins/tiresias/panel.py:239
 msgid "Change tab with the left and right arrows here, or with Control+Page Down and Control+Page Up from any control."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:245
+#: globalPlugins/tiresias/panel.py:248
 msgid "Dictionary"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:247
+#: globalPlugins/tiresias/panel.py:250
 msgid "Words that Tiresias must say in a different way from how they are written."
 msgstr ""
 
 #. Translators: Label of the list of entries of the pronunciation dictionary in the
 #. Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:256
+#: globalPlugins/tiresias/panel.py:259
 msgid "&Pronunciation dictionary:"
 msgstr ""
 
 #. Translators: Header of a column of the pronunciation dictionary in the Tiresias settings
 #. panel: the word as it is written.
-#: globalPlugins/tiresias/panel.py:263
+#: globalPlugins/tiresias/panel.py:266
 msgid "Word"
 msgstr ""
 
 #. Translators: Header of a column of the pronunciation dictionary in the Tiresias settings
 #. panel: the text that is spoken instead of the word.
-#: globalPlugins/tiresias/panel.py:266
+#: globalPlugins/tiresias/panel.py:269
 msgid "Spoken as"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: adds an entry to the
 #. pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:274
+#: globalPlugins/tiresias/panel.py:277
 msgid "A&dd..."
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: edits the selected entry of
 #. the pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:278
+#: globalPlugins/tiresias/panel.py:281
 msgid "&Edit..."
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: removes the selected entry
 #. of the pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:282
+#: globalPlugins/tiresias/panel.py:285
 msgid "&Remove"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: speaks the selected entry
 #. of the pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:286
+#: globalPlugins/tiresias/panel.py:289
 msgid "&Test"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: adds to the pronunciation
 #. dictionary the entries of a text file.
-#: globalPlugins/tiresias/panel.py:293
+#: globalPlugins/tiresias/panel.py:296
 msgid "&Import..."
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: saves the pronunciation
 #. dictionary to a text file.
-#: globalPlugins/tiresias/panel.py:297
+#: globalPlugins/tiresias/panel.py:300
 msgid "E&xport..."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:302
+#: globalPlugins/tiresias/panel.py:305
 msgid "Words that Tiresias says in a different way from how they are written. Press Enter on an entry to edit it."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:304
+#: globalPlugins/tiresias/panel.py:307
 msgid "Adds a word to the dictionary and asks how it should sound."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:306
+#: globalPlugins/tiresias/panel.py:309
 msgid "Changes the selected entry."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:308
+#: globalPlugins/tiresias/panel.py:311
 msgid "Removes the selected entry from the list. It is not saved until you accept or apply."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:310
+#: globalPlugins/tiresias/panel.py:313
 msgid "Speaks the selected word with the dictionary as it is in the list, even if it is not saved yet."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:312
+#: globalPlugins/tiresias/panel.py:315
 msgid "Adds the entries of a text file with one word=pronunciation per line. If a word already exists, it is replaced."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:314
+#: globalPlugins/tiresias/panel.py:317
 msgid "Saves a copy of the dictionary in a text file, to share it or to use it on another computer."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:324
+#: globalPlugins/tiresias/panel.py:327
 msgid "Profiles"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:326
+#: globalPlugins/tiresias/panel.py:329
 msgid "Saved combinations of all the voice settings, and the button that returns the voice to its factory values."
 msgstr ""
 
 #. Translators: Label of the list of saved voice profiles in the Tiresias settings panel.
 #. A voice profile is a named snapshot of every setting of the synthesizer.
-#: globalPlugins/tiresias/panel.py:335
+#: globalPlugins/tiresias/panel.py:338
 msgid "Voice pro&files:"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: saves every current setting
 #. of the synthesizer as a named voice profile.
-#: globalPlugins/tiresias/panel.py:343
+#: globalPlugins/tiresias/panel.py:346
 msgid "&Save current voice as a profile..."
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: applies the selected voice
 #. profile to the synthesizer.
-#: globalPlugins/tiresias/panel.py:347
+#: globalPlugins/tiresias/panel.py:350
 msgid "&Load profile"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: deletes the selected voice
 #. profile.
-#: globalPlugins/tiresias/panel.py:351
+#: globalPlugins/tiresias/panel.py:354
 msgid "Delete pr&ofile"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:355
+#: globalPlugins/tiresias/panel.py:358
 msgid "Reset voice to factor&y defaults"
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:359
+#: globalPlugins/tiresias/panel.py:362
 msgid "Saved combinations of all the voice settings. Choose one and press Load profile."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:361
+#: globalPlugins/tiresias/panel.py:364
 msgid "Asks for a name and saves all the current voice settings with it, so that you can return to them later."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:363
+#: globalPlugins/tiresias/panel.py:366
 msgid "Applies the chosen profile right away and saves the settings."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:365
+#: globalPlugins/tiresias/panel.py:368
 msgid "Deletes the chosen profile after asking. The current voice does not change."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:367
+#: globalPlugins/tiresias/panel.py:370
 msgid "Returns all the voice settings to their factory values after asking. The language, the dictionary and the profiles do not change."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel: the colour of the voice.
-#: globalPlugins/tiresias/panel.py:383
+#: globalPlugins/tiresias/panel.py:386
 msgid "Sound"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:385
+#: globalPlugins/tiresias/panel.py:388
 msgid "How the voice sounds: its character, treble, bass, clarity of the consonants and tension."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel: melody and pauses of speech.
-#: globalPlugins/tiresias/panel.py:390
+#: globalPlugins/tiresias/panel.py:393
 msgid "Intonation and pauses"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:392
+#: globalPlugins/tiresias/panel.py:395
 msgid "The melody of questions, the emphasis and the length of the pauses."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel: how text is read.
-#: globalPlugins/tiresias/panel.py:397
+#: globalPlugins/tiresias/panel.py:400
 msgid "Reading"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:399
+#: globalPlugins/tiresias/panel.py:402
 msgid "Long numbers, emojis, English words and spelling. How much is said in full is chosen with Text reading, in the Speech category."
+msgstr ""
+
+#. Translators: Title of a tab of the Tiresias settings panel: which settings appear in the
+#. synth settings ring of NVDA (NVDA+Control+arrows).
+#: globalPlugins/tiresias/panel.py:408
+msgid "Settings ring"
+msgstr ""
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+#: globalPlugins/tiresias/panel.py:410
+msgid "Which settings of the voice you go through with NVDA+Control+arrows (NVDA+Shift+Control+arrows on laptops)."
+msgstr ""
+
+#. Translators: Label of a list of checkboxes in the Settings ring tab of the Tiresias settings panel.
+#: globalPlugins/tiresias/panel.py:465
+msgid "Settings that appear in the ring:"
+msgstr ""
+
+#. Translators: Help (Control+H) of the list of the Settings ring tab of the Tiresias settings panel.
+#: globalPlugins/tiresias/panel.py:478
+msgid "Press Space to check or uncheck each setting. Those checked appear when you go through the settings of the voice with NVDA+Control+left and right arrows, and are changed with the up and down arrows. If you uncheck them all, Rate stays. The order cannot be changed."
+msgstr ""
+
+#. Translators: Error shown when the choice of the Settings ring tab of Tiresias cannot be saved.
+#: globalPlugins/tiresias/panel.py:502
+msgid "The settings of the ring could not be saved. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Label of a read-only field shown in the Sound, Intonation and pauses and Reading tabs of the
 #. Tiresias settings panel while NVDA is using another synthesizer.
-#: globalPlugins/tiresias/panel.py:463
+#: globalPlugins/tiresias/panel.py:529
 msgid "Information:"
 msgstr ""
 
 #. Translators: Shown in the Sound, Intonation and pauses and Reading tabs of the Tiresias settings panel
 #. while NVDA is using another synthesizer.
-#: globalPlugins/tiresias/panel.py:469
+#: globalPlugins/tiresias/panel.py:535
 msgid "Choose Tiresias as the synthesizer in the Speech category to change these settings."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:474
+#: globalPlugins/tiresias/panel.py:540
 msgid "These settings belong to the Tiresias synthesizer. They appear here as soon as Tiresias is the synthesizer of NVDA."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:574
+#: globalPlugins/tiresias/panel.py:640
 msgid "Updates"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:576
+#: globalPlugins/tiresias/panel.py:642
 msgid "New versions of the add-on, new translations and what is removed when the add-on is uninstalled."
 msgstr ""
 
 #. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:582
+#: globalPlugins/tiresias/panel.py:648
 msgid "Check for new versions of Tiresias TTS a&utomatically"
 msgstr ""
 
 #. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:587
+#: globalPlugins/tiresias/panel.py:653
 msgid "Update the &languages and the user guide automatically"
 msgstr ""
 
 #. Translators: Label of a button in the Updates tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:592
+#: globalPlugins/tiresias/panel.py:658
 msgid "Check for a new &version now"
 msgstr ""
 
 #. Translators: Label of a button in the Updates tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:595
+#: globalPlugins/tiresias/panel.py:661
 msgid "Check for new languages and &documentation now"
 msgstr ""
 
 #. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:600
+#: globalPlugins/tiresias/panel.py:666
 msgid "&Remove every trace of Tiresias TTS when the add-on is uninstalled"
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:605
+#: globalPlugins/tiresias/panel.py:671
 msgid "Once a day, Tiresias asks GitHub whether there is a newer version of the add-on and offers to install it. Nothing about you or your computer is sent. Only versions signed by the author are accepted."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:607
+#: globalPlugins/tiresias/panel.py:673
 msgid "Once a day, Tiresias downloads new translations of the add-on and of its user guide when there are any, without waiting for a new version. They are seen after restarting NVDA. The languages in which the voice speaks are part of the speech engine and only change with a new version of the add-on."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:609
+#: globalPlugins/tiresias/panel.py:675
 msgid "Checks right now whether there is a newer version of the add-on and tells you the result."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:611
+#: globalPlugins/tiresias/panel.py:677
 msgid "Checks right now whether there are newer translations or a newer user guide, installs them and tells you the result."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:613
+#: globalPlugins/tiresias/panel.py:679
 msgid "If it is checked, uninstalling the add-on also deletes everything it has left in NVDA: the voice settings of Tiresias in every configuration profile, the NVDA voice dictionaries of its voices, the pronunciation dictionary, the voice profiles, these options and the gestures assigned to its commands. If it is not checked, all that is kept for a later installation. Updating the add-on never deletes anything."
 msgstr ""
 
 #. Translators: Error shown when the options of the Updates tab of Tiresias cannot be saved.
-#: globalPlugins/tiresias/panel.py:636
+#: globalPlugins/tiresias/panel.py:702
 msgid "The update options could not be saved. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Title of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:651
+#: globalPlugins/tiresias/panel.py:717
 msgid "About"
 msgstr ""
 
 #. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:653
+#: globalPlugins/tiresias/panel.py:719
 msgid "Author, versions, licenses and the user guide."
 msgstr ""
 
 #. Translators: Label of a read-only text box in the Tiresias settings panel with the
 #. versions and the licenses of the add-on.
-#: globalPlugins/tiresias/panel.py:658
+#: globalPlugins/tiresias/panel.py:724
 msgid "A&bout:"
 msgstr ""
 
 #. Translators: Label of a button in the Tiresias settings panel: opens the user guide of
 #. the add-on.
-#: globalPlugins/tiresias/panel.py:666
+#: globalPlugins/tiresias/panel.py:732
 msgid "&Help"
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:669
+#: globalPlugins/tiresias/panel.py:735
 msgid "Author, versions and licenses. Read it with the arrow keys."
 msgstr ""
 
 #. Translators: Help (Control+H) of a control in the Tiresias settings panel.
-#: globalPlugins/tiresias/panel.py:671
+#: globalPlugins/tiresias/panel.py:737
 msgid "Opens the complete user guide. For the help of a single control, press Control+H on it."
 msgstr ""
 
 #. Translators: Title of the dialog to add an entry to the Tiresias pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:720
+#: globalPlugins/tiresias/panel.py:786
 msgid "Add dictionary entry"
 msgstr ""
 
 #. Translators: Question shown when the word typed in the Tiresias pronunciation
 #. dictionary already has an entry. {word} is that word.
-#: globalPlugins/tiresias/panel.py:727
+#: globalPlugins/tiresias/panel.py:793
 msgid "The dictionary already has an entry for {word}. Do you want to replace it?"
 msgstr ""
 
 #. Translators: Title of the dialog to edit an entry of the Tiresias pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:744
+#: globalPlugins/tiresias/panel.py:810
 msgid "Edit dictionary entry"
 msgstr ""
 
 #. Translators: Shown when the Test button of the Tiresias pronunciation dictionary is
 #. pressed while NVDA is using another synthesizer.
-#: globalPlugins/tiresias/panel.py:768
+#: globalPlugins/tiresias/panel.py:834
 msgid "To test an entry, first choose Tiresias as the synthesizer in the Speech category."
 msgstr ""
 
 #. Translators: File type shown in the dialogs to import or export the Tiresias
 #. pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:786
+#: globalPlugins/tiresias/panel.py:852
 msgid "Text files (*.txt)"
 msgstr ""
 
 #. Translators: File type shown in the dialogs to import or export the Tiresias
 #. pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:789
+#: globalPlugins/tiresias/panel.py:855
 msgid "All files (*.*)"
 msgstr ""
 
 #. Translators: Title of the dialog to choose a pronunciation dictionary file to import
 #. into Tiresias.
-#: globalPlugins/tiresias/panel.py:797
+#: globalPlugins/tiresias/panel.py:863
 msgid "Import pronunciation dictionary"
 msgstr ""
 
 #. Translators: Error shown when a pronunciation dictionary file cannot be read.
-#: globalPlugins/tiresias/panel.py:809
+#: globalPlugins/tiresias/panel.py:875
 msgid "The file could not be read."
 msgstr ""
 
 #. Translators: Shown when the file chosen to import into the Tiresias pronunciation
 #. dictionary has no valid entries. Each line must look like word=text.
-#: globalPlugins/tiresias/panel.py:816
+#: globalPlugins/tiresias/panel.py:882
 msgid "The file has no valid entries. Each line must have the form word=text."
 msgstr ""
 
 #. Translators: Shown after importing a file into the Tiresias pronunciation dictionary.
 #. {count} is the number of entries read from the file.
-#: globalPlugins/tiresias/panel.py:827
+#: globalPlugins/tiresias/panel.py:893
 msgid "Entries imported: {count}."
 msgstr ""
 
 #. Translators: Title of the dialog to choose where to save a copy of the Tiresias
 #. pronunciation dictionary.
-#: globalPlugins/tiresias/panel.py:836
+#: globalPlugins/tiresias/panel.py:902
 msgid "Export pronunciation dictionary"
 msgstr ""
 
 #. Translators: Error shown when a pronunciation dictionary file cannot be written.
-#: globalPlugins/tiresias/panel.py:849
+#: globalPlugins/tiresias/panel.py:915
 msgid "The file could not be saved."
 msgstr ""
 
 #. Translators: Shown after exporting the Tiresias pronunciation dictionary to a file.
 #. {count} is the number of entries written.
-#: globalPlugins/tiresias/panel.py:855
+#: globalPlugins/tiresias/panel.py:921
 msgid "Entries exported: {count}."
 msgstr ""
 
 #. Translators: Error shown when the Tiresias voice profiles cannot be saved.
-#: globalPlugins/tiresias/panel.py:892
+#: globalPlugins/tiresias/panel.py:958
 msgid "The voice profiles could not be saved. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Label of the edit field of the dialog that asks for the name of a Tiresias
 #. voice profile.
-#: globalPlugins/tiresias/panel.py:901
+#: globalPlugins/tiresias/panel.py:967
 msgid "Profile name:"
 msgstr ""
 
 #. Translators: Title of the dialog that asks for the name of a Tiresias voice profile.
-#: globalPlugins/tiresias/panel.py:903
+#: globalPlugins/tiresias/panel.py:969
 msgid "Save voice profile"
 msgstr ""
 
 #. Translators: Shown when a voice profile button of the Tiresias settings panel is pressed
 #. while NVDA is using another synthesizer.
-#: globalPlugins/tiresias/panel.py:915
+#: globalPlugins/tiresias/panel.py:981
 msgid "To use voice profiles, first choose Tiresias as the synthesizer in the Speech category."
 msgstr ""
 
 #. Translators: Question shown when saving a Tiresias voice profile with a name that
 #. already exists. {name} is that name.
-#: globalPlugins/tiresias/panel.py:936
+#: globalPlugins/tiresias/panel.py:1002
 msgid "There is already a profile called {name}. Do you want to replace it?"
 msgstr ""
 
 #. Translators: Error shown when a Tiresias voice profile cannot be created.
-#: globalPlugins/tiresias/panel.py:948
+#: globalPlugins/tiresias/panel.py:1014
 msgid "The profile could not be saved. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Shown after saving a Tiresias voice profile. {name} is the name of the profile.
-#: globalPlugins/tiresias/panel.py:959
+#: globalPlugins/tiresias/panel.py:1025
 msgid "Profile {name} saved."
 msgstr ""
 
 #. Translators: Error shown when a Tiresias voice profile cannot be applied.
-#: globalPlugins/tiresias/panel.py:975
+#: globalPlugins/tiresias/panel.py:1041
 msgid "The profile could not be loaded. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Shown after loading a Tiresias voice profile that has settings this version
 #. does not know. {name} is the name of the profile and {count} a number of settings.
-#: globalPlugins/tiresias/panel.py:983
+#: globalPlugins/tiresias/panel.py:1049
 msgid "Profile {name} loaded. Settings that could not be applied: {count}."
 msgstr ""
 
 #. Translators: Shown after loading a Tiresias voice profile. {name} is the name of the profile.
-#: globalPlugins/tiresias/panel.py:991
+#: globalPlugins/tiresias/panel.py:1057
 msgid "Profile {name} loaded."
 msgstr ""
 
 #. Translators: Confirmation question before deleting a Tiresias voice profile.
 #. {name} is the name of the profile.
-#: globalPlugins/tiresias/panel.py:1001
+#: globalPlugins/tiresias/panel.py:1067
 msgid "Do you want to delete the profile {name}? This cannot be undone."
 msgstr ""
 
 #. Translators: Shown when the button to reset the voice is pressed in the Tiresias
 #. settings panel while NVDA is using another synthesizer.
-#: globalPlugins/tiresias/panel.py:1047
+#: globalPlugins/tiresias/panel.py:1113
 msgid "To reset the voice, first choose Tiresias as the synthesizer in the Speech category."
 msgstr ""
 
 #. Translators: Confirmation question of the button that resets the Tiresias voice.
-#: globalPlugins/tiresias/panel.py:1052
+#: globalPlugins/tiresias/panel.py:1118
 msgid "All the voice settings of Tiresias (voice, rate, pitch, timbre, pauses and reading options) will return to their factory values. The language, the pronunciation dictionary and the saved profiles will not change. Do you want to continue?"
 msgstr ""
 
 #. Translators: Error shown when the Tiresias voice cannot be reset.
-#: globalPlugins/tiresias/panel.py:1068
+#: globalPlugins/tiresias/panel.py:1134
 msgid "The voice could not be reset. See the NVDA log for details."
 msgstr ""
 
 #. Translators: Shown after resetting the Tiresias voice to its factory values.
-#: globalPlugins/tiresias/panel.py:1072
+#: globalPlugins/tiresias/panel.py:1138
 msgid "The voice has been reset to its factory values."
 msgstr ""
 
 #. Translators: Error shown when the Tiresias pronunciation dictionary cannot be saved.
-#: globalPlugins/tiresias/panel.py:1088
+#: globalPlugins/tiresias/panel.py:1155
 msgid "The pronunciation dictionary could not be saved. See the NVDA log for details."
 msgstr ""
 
@@ -1065,256 +1091,256 @@ msgstr ""
 
 #. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
 #. A bigger head makes the voice sound deeper and larger; a smaller one, thinner.
-#: synthDrivers/tiresias.py:563
+#: synthDrivers/tiresias.py:565
 msgid "Head size"
 msgstr ""
 
 #. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
 #. Roughness makes the voice sound hoarse or creaky.
-#: synthDrivers/tiresias.py:571
+#: synthDrivers/tiresias.py:573
 msgid "Roughness"
 msgstr ""
 
 #. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
 #. Breathiness adds air to the voice; at the maximum the voice whispers.
-#: synthDrivers/tiresias.py:579
+#: synthDrivers/tiresias.py:581
 msgid "Breathiness"
 msgstr ""
 
 #. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
 #. It chooses whether the pauses of punctuation are shortened.
-#: synthDrivers/tiresias.py:587
+#: synthDrivers/tiresias.py:589
 msgid "Pauses"
 msgstr ""
 
 #. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
 #. It chooses how much of what is written in short form is expanded.
-#: synthDrivers/tiresias.py:595
+#: synthDrivers/tiresias.py:597
 msgid "Text reading"
 msgstr ""
 
 #. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
 #. It chooses how numbers are read: as quantities, digit by digit or in pairs.
-#: synthDrivers/tiresias.py:603
+#: synthDrivers/tiresias.py:605
 msgid "Number reading"
 msgstr ""
 
 #. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
 #. The sample rate of the audio, in hertz.
-#: synthDrivers/tiresias.py:611
+#: synthDrivers/tiresias.py:613
 msgid "Sample rate"
 msgstr ""
 
 #. Translators: Label of a list in the Sound tab of the Tiresias settings panel.
-#: synthDrivers/tiresias.py:622
+#: synthDrivers/tiresias.py:624
 msgid "Sound character"
 msgstr ""
 
 #. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
 #. It boosts or softens the high frequencies of the voice.
-#: synthDrivers/tiresias.py:631
+#: synthDrivers/tiresias.py:633
 msgid "Treble (50: neutral)"
 msgstr ""
 
 #. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
 #. It strengthens or weakens the low frequencies of the voice.
-#: synthDrivers/tiresias.py:638
+#: synthDrivers/tiresias.py:640
 msgid "Bass (50: neutral)"
 msgstr ""
 
 #. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
 #. It reinforces the consonants so that speech stays clear at high rates.
-#: synthDrivers/tiresias.py:645
+#: synthDrivers/tiresias.py:647
 msgid "Consonant clarity (50: neutral)"
 msgstr ""
 
 #. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
 #. Tension goes from a relaxed voice to a pressed, tense one.
-#: synthDrivers/tiresias.py:652
+#: synthDrivers/tiresias.py:654
 msgid "Voice tension (50: neutral)"
 msgstr ""
 
 #. Translators: Label of a list in the Intonation tab of the Tiresias settings panel.
 #. It chooses whether the voice goes up or down at the end of questions.
-#: synthDrivers/tiresias.py:659
+#: synthDrivers/tiresias.py:661
 msgid "Question intonation"
 msgstr ""
 
 #. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
 #. It controls how much the stressed syllables stand out.
-#: synthDrivers/tiresias.py:668
+#: synthDrivers/tiresias.py:670
 msgid "Emphasis (50: neutral)"
 msgstr ""
 
 #. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
 #. Length, in milliseconds, of the pause at the end of a sentence.
-#: synthDrivers/tiresias.py:675
+#: synthDrivers/tiresias.py:677
 msgid "Pause at the end of a sentence, in milliseconds"
 msgstr ""
 
 #. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
 #. Length, in milliseconds, of the pause after a comma.
-#: synthDrivers/tiresias.py:684
+#: synthDrivers/tiresias.py:686
 msgid "Pause after a comma, in milliseconds"
 msgstr ""
 
 #. Translators: Label of a number field in the Reading tab of the Tiresias settings panel.
 #. Numbers with this many digits or more are long and can be read digit by digit.
-#: synthDrivers/tiresias.py:693
+#: synthDrivers/tiresias.py:695
 msgid "A number is long from this many digits"
 msgstr ""
 
 #. Translators: Label of a list in the Reading tab of the Tiresias settings panel.
-#: synthDrivers/tiresias.py:701
+#: synthDrivers/tiresias.py:703
 msgid "Emojis"
 msgstr ""
 
 #. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
 #. When checked, a row of the same emoji is read once and followed by how many there are.
-#: synthDrivers/tiresias.py:710
+#: synthDrivers/tiresias.py:712
 msgid "Count repeated emojis"
 msgstr ""
 
 #. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
 #. When checked, English words and brands such as "YouTube" or "software" are read as
 #. people say them in the language of the voice.
-#: synthDrivers/tiresias.py:718
+#: synthDrivers/tiresias.py:720
 msgid "Read English words and brands as people say them"
 msgstr ""
 
 #. Translators: Label of a number field in the Reading tab of the Tiresias settings panel.
 #. The rate of single letters and of spelling, compared with the reading rate.
-#: synthDrivers/tiresias.py:725
+#: synthDrivers/tiresias.py:727
 msgid "Spelling rate, as a percentage of the reading rate"
 msgstr ""
 
 #. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
 #. When checked, letters are spelled with words such as "alfa, bravo".
-#: synthDrivers/tiresias.py:734
+#: synthDrivers/tiresias.py:736
 msgid "Phonetic spelling (alfa, bravo, charlie)"
 msgstr ""
 
 #. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
 #. synthesizer: every pause keeps its natural length.
-#: synthDrivers/tiresias.py:967
+#: synthDrivers/tiresias.py:970
 msgid "Do not shorten"
 msgstr ""
 
 #. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
 #. synthesizer: only the pause at the end of each text is removed.
-#: synthDrivers/tiresias.py:970
+#: synthDrivers/tiresias.py:973
 msgid "Shorten at end of text only"
 msgstr ""
 
 #. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
 #. synthesizer: the pauses of punctuation are very short and there is none at the end.
-#: synthDrivers/tiresias.py:973
+#: synthDrivers/tiresias.py:976
 msgid "Shorten all pauses"
 msgstr ""
 
 #. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
 #. synthesizer: the pauses last what is chosen in the Tiresias TTS category.
-#: synthDrivers/tiresias.py:976
+#: synthDrivers/tiresias.py:979
 msgid "Custom (in the Tiresias TTS category)"
 msgstr ""
 
 #. Translators: A sample rate in the voice settings of the Tiresias synthesizer.
 #. {rate} is a number such as 22050; Hz means hertz.
-#: synthDrivers/tiresias.py:1056
+#: synthDrivers/tiresias.py:1059
 msgid "{rate} Hz"
 msgstr ""
 
 #. Translators: An option of the "Number reading" list in the voice settings of the
 #. Tiresias synthesizer: 1234 is read "one thousand two hundred thirty-four".
-#: synthDrivers/tiresias.py:1074
+#: synthDrivers/tiresias.py:1077
 msgid "As quantities"
 msgstr ""
 
 #. Translators: An option of the "Number reading" list in the voice settings of the
 #. Tiresias synthesizer: 1234 is read "one two three four".
-#: synthDrivers/tiresias.py:1077
+#: synthDrivers/tiresias.py:1080
 msgid "Digit by digit"
 msgstr ""
 
 #. Translators: An option of the "Number reading" list in the voice settings of the
 #. Tiresias synthesizer: 1234 is read "twelve thirty-four".
-#: synthDrivers/tiresias.py:1080
+#: synthDrivers/tiresias.py:1083
 msgid "In pairs"
 msgstr ""
 
 #. Translators: An option of the "Number reading" list in the voice settings of the
 #. Tiresias synthesizer: 2026 is a quantity, but the digits of 5551234 are read one by one.
-#: synthDrivers/tiresias.py:1083
+#: synthDrivers/tiresias.py:1086
 msgid "Long numbers digit by digit"
 msgstr ""
 
 #. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
 #. synthesizer: nothing is expanded; "5 km" is read "five k m".
-#: synthDrivers/tiresias.py:1116
+#: synthDrivers/tiresias.py:1119
 msgid "Exactly as written"
 msgstr ""
 
 #. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
 #. synthesizer: everyday abbreviations are expanded ("5 km" is "five kilometers"), but
 #. technical ones are spelled ("1 GB" is "one g b").
-#: synthDrivers/tiresias.py:1120 synthDrivers/tiresias.py:1138
+#: synthDrivers/tiresias.py:1123 synthDrivers/tiresias.py:1141
 msgid "Like Eloquence"
 msgstr ""
 
 #. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
 #. synthesizer: technical abbreviations are expanded too; "1 GB" is "one gigabyte".
-#: synthDrivers/tiresias.py:1123
+#: synthDrivers/tiresias.py:1126
 msgid "Everything in full"
 msgstr ""
 
 #. Translators: An option of the "Sound character" list in the Tiresias settings panel:
 #. brighter and grainier treble, as in the synthesizers of the 1990s.
-#: synthDrivers/tiresias.py:1141
+#: synthDrivers/tiresias.py:1144
 msgid "Grainy, as in the 1990s"
 msgstr ""
 
 #. Translators: An option of the "Sound character" list in the Tiresias settings panel:
 #. each sound glides into the next one.
-#: synthDrivers/tiresias.py:1144
+#: synthDrivers/tiresias.py:1147
 msgid "Soft"
 msgstr ""
 
 #. Translators: An option of the "Sound character" list in the Tiresias settings panel:
 #. more high frequencies than the classic synthesizers had.
-#: synthDrivers/tiresias.py:1147
+#: synthDrivers/tiresias.py:1150
 msgid "Crisp, with extra treble"
 msgstr ""
 
 #. Translators: An option of the "Emojis" list in the Tiresias settings panel.
-#: synthDrivers/tiresias.py:1170
+#: synthDrivers/tiresias.py:1173
 msgid "Do not read"
 msgstr ""
 
 #. Translators: An option of the "Emojis" list in the Tiresias settings panel.
-#: synthDrivers/tiresias.py:1172
+#: synthDrivers/tiresias.py:1175
 msgid "Read without the skin tone"
 msgstr ""
 
 #. Translators: An option of the "Emojis" list in the Tiresias settings panel.
-#: synthDrivers/tiresias.py:1174
+#: synthDrivers/tiresias.py:1177
 msgid "Read in full"
 msgstr ""
 
 #. Translators: An option of the "Question intonation" list in the advanced settings of the
 #. Tiresias synthesizer: questions answered with yes or no go up and the others go down.
-#: synthDrivers/tiresias.py:1197
+#: synthDrivers/tiresias.py:1200
 msgid "As in everyday speech"
 msgstr ""
 
 #. Translators: An option of the "Question intonation" list in the advanced settings of the
 #. Tiresias synthesizer: the voice goes up at the end of every question, in every language.
-#: synthDrivers/tiresias.py:1200
+#: synthDrivers/tiresias.py:1203
 msgid "Every question goes up"
 msgstr ""
 
 #. Translators: An option of the "Question intonation" list in the advanced settings of the
 #. Tiresias synthesizer: as classic synthesizers do, every question goes up in American English and
 #. German, and the other languages ask as in everyday speech.
-#: synthDrivers/tiresias.py:1204
+#: synthDrivers/tiresias.py:1207
 msgid "As the classic voice"
 msgstr ""

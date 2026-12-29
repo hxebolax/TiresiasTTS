@@ -3,7 +3,7 @@ resolver = "2"
 members = ["nucleo", "cli", "comun", "sapi", "linux", "apple/motor"]
 
 [workspace.package]
-version = "1.3.0"
+version = "1.3.1"
 edition = "2021"
 authors = ["Héctor J. Benítez Corredera"]
 license = "GPL-2.0-or-later"

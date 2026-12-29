@@ -42,7 +42,7 @@ import gui
 import speech
 import wx
 from autoSettingsUtils.driverSetting import BooleanDriverSetting, NumericDriverSetting
-from gui import guiHelper
+from gui import guiHelper, nvdaControls
 from gui.settingsDialogs import NVDASettingsDialog, SettingsPanel
 from logHandler import log
 from synthDrivers import _tiresias_ayuda as _ayuda
@@ -62,6 +62,7 @@ AJUSTES_POR_PESTANA: dict[str, tuple[str, ...]] = {
 	"lectura": ("_longNumberDigits", "_emojiMode", "_repetitions", "_foreignWords", "_spellingRate", "_phoneticSpelling"),
 }
 PESTANA_POR_DEFECTO = "lectura"
+PESTANA_ANILLO = "anillo"
 
 #: Ajustes que solo valen con una opción concreta de una lista de la categoría
 #: Voz: cambiarlos elige esa opción, para que nunca parezca que no hacen nada.
@@ -194,6 +195,8 @@ class PanelTiresias(SettingsPanel):
 		self.paginas: dict[str, wx.Panel] = {}
 		self._ayudasDePestana: dict[str, str] = {}
 		self._avanzadasConTiresias: bool | None = None
+		#: Lista de casillas del anillo de opciones (sin ella si Tiresias no es el sintetizador).
+		self.listaAnillo: nvdaControls.CustomCheckListBox | None = None
 
 		self.pestanas = wx.Notebook(self)
 		settingsSizer.Add(self.pestanas, flag=wx.EXPAND)
@@ -398,12 +401,20 @@ class PanelTiresias(SettingsPanel):
 				# Translators: Help (Control+H) of a tab of the Tiresias settings panel.
 				_("Long numbers, emojis, English words and spelling. How much is said in full is chosen with Text reading, in the Speech category."),
 			),
+			(
+				PESTANA_ANILLO,
+				# Translators: Title of a tab of the Tiresias settings panel: which settings appear in the
+				# synth settings ring of NVDA (NVDA+Control+arrows).
+				_("Settings ring"),
+				# Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+				_("Which settings of the voice you go through with NVDA+Control+arrows (NVDA+Shift+Control+arrows on laptops)."),
+			),
 		):
 			self._nuevaPagina(clave, titulo, ayuda)
 		self._llenarAvanzadas()
 
 	def _llenarAvanzadas(self) -> None:  # noqa: N802 - estilo de NVDA
-		"""Crea los controles de las tres pestañas según haya o no Tiresias como sintetizador."""
+		"""Crea los controles de las cuatro pestañas según haya o no Tiresias como sintetizador."""
 		self.controlesAvanzados = {}
 		self._avanzadosCargados = {}
 		self.notasAvanzadas = {}
@@ -435,7 +446,62 @@ class PanelTiresias(SettingsPanel):
 					self.controlesAvanzados[ident] = control
 			except Exception:
 				log.error(f"Tiresias: no se pudieron crear los ajustes de la pestaña {clave!r}", exc_info=True)
+		self._llenarAnillo(actual, reservadas)
 		self._rellenarAvanzados()
+
+	def _llenarAnillo(self, actual, reservadas) -> None:  # noqa: N802 - estilo de NVDA
+		"""Crea la lista de casillas de los ajustes que salen en el anillo de opciones."""
+		self.listaAnillo = None
+		self._idsAnillo: list[str] = []
+		pagina = self.paginas[PESTANA_ANILLO]
+		ayudante = self._ayudanteDe(pagina)
+		if actual is None:
+			self._crearNota(PESTANA_ANILLO, pagina, ayudante, reservadas)
+			return
+		try:
+			ajustes = actual.ajustesDelAnillo()
+			self._idsAnillo = [ajuste.id for ajuste in ajustes]
+			# Translators: Label of a list of checkboxes in the Settings ring tab of the Tiresias settings panel.
+			etiqueta = repartir_aceleradores([_("Settings that appear in the ring:")], reservadas)[0]
+			self.listaAnillo = ayudante.addLabeledControl(
+				etiqueta,
+				nvdaControls.CustomCheckListBox,
+				choices=[ajuste.displayName for ajuste in ajustes],
+			)
+			for indice, ajuste in enumerate(ajustes):
+				self.listaAnillo.Check(indice, bool(ajuste.availableInSettingsRing))
+			self.listaAnillo.SetSelection(0)
+			self._anilloCargado = self._valorDelAnillo()
+			_ayuda.poner(
+				self.listaAnillo,
+				# Translators: Help (Control+H) of the list of the Settings ring tab of the Tiresias settings panel.
+				_("Press Space to check or uncheck each setting. Those checked appear when you go through the settings of the voice with NVDA+Control+left and right arrows, and are changed with the up and down arrows. If you uncheck them all, Rate stays. The order cannot be changed."),
+			)
+		except Exception:
+			log.error("Tiresias: no se pudo crear la lista del anillo de opciones", exc_info=True)
+
+	def _valorDelAnillo(self) -> dict[str, bool]:  # noqa: N802 - estilo de NVDA
+		return {ident: bool(self.listaAnillo.IsChecked(indice)) for indice, ident in enumerate(self._idsAnillo)}
+
+	def _guardarAnillo(self) -> None:  # noqa: N802 - estilo de NVDA
+		actual = sintetizador()
+		if actual is None or self.listaAnillo is None:
+			return
+		elegidos = self._valorDelAnillo()
+		if elegidos == self._anilloCargado:
+			return
+		try:
+			actual.elegirAnillo(elegidos)
+			self._anilloCargado = elegidos
+		except Exception:
+			log.error("Tiresias: no se pudo guardar la elección del anillo de opciones", exc_info=True)
+			wx.CallAfter(
+				aviso,
+				None,
+				# Translators: Error shown when the choice of the Settings ring tab of Tiresias cannot be saved.
+				_("The settings of the ring could not be saved. See the NVDA log for details."),
+				wx.ICON_ERROR,
+			)
 
 	@staticmethod
 	def _etiquetaDe(actual, ajuste) -> str:  # noqa: N802 - estilo de NVDA
@@ -532,13 +598,13 @@ class PanelTiresias(SettingsPanel):
 			self._refrescarPanelDeVoz()
 
 	def alCambiarSintetizador(self) -> None:  # noqa: N802 - estilo de NVDA
-		"""NVDA ha cambiado de sintetizador con el panel abierto: las tres pestañas se ponen al día."""
+		"""NVDA ha cambiado de sintetizador con el panel abierto: las pestañas de ajustes se ponen al día."""
 		if (sintetizador() is not None) == self._avanzadasConTiresias:
 			# Mismos controles (o las mismas notas): solo cambian los valores.
 			self._rellenarAvanzados()
 			return
 		foco = wx.Window.FindFocus()
-		paginas = [self.paginas[clave] for clave in AJUSTES_POR_PESTANA]
+		paginas = [self.paginas[clave] for clave in (*AJUSTES_POR_PESTANA, PESTANA_ANILLO)]
 		tenia_el_foco = False
 		while foco is not None and not tenia_el_foco:
 			tenia_el_foco = foco in paginas
@@ -1075,6 +1141,7 @@ class PanelTiresias(SettingsPanel):
 
 	def onSave(self):  # noqa: N802 - firma de NVDA
 		self._guardarAvanzados()
+		self._guardarAnillo()
 		self._guardarOpciones()
 		if self._cambiado:
 			try:

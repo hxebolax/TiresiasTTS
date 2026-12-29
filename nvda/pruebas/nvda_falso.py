@@ -784,7 +784,7 @@ class Estado:
 		self.temporizadores: list[TemporizadorFalso] = []
 		#: Carpeta que devuelve addonHandler.getCodeAddon().path.
 		self.carpeta_complemento = str(CARPETA_COMPLEMENTO)
-		self.version_complemento = "1.3.0"
+		self.version_complemento = "1.3.1"
 		#: Complementos instalados (addonHandler.getAvailableAddons) y paquetes instalados en la prueba.
 		self.complementos: list = []
 		self.instalaciones: list = []
@@ -2351,7 +2351,7 @@ def instalar_gui(monkeypatch, estado: Estado):
 		BORDER_FOR_DIALOGS=10,
 		SPACE_BETWEEN_VERTICAL_DIALOG_ITEMS=10,
 	)
-	interfaz.nvdaControls = modulo("gui.nvdaControls", EnhancedInputSlider=EnhancedInputSlider)
+	interfaz.nvdaControls = modulo("gui.nvdaControls", EnhancedInputSlider=EnhancedInputSlider, CustomCheckListBox=wx.CheckListBox)
 	interfaz.settingsDialogs = modulo(
 		"gui.settingsDialogs",
 		SettingsPanel=SettingsPanel,

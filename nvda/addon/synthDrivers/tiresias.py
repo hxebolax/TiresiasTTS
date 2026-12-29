@@ -52,6 +52,7 @@ from collections import OrderedDict
 
 import addonHandler
 import config
+import globalVars
 import languageHandler
 import nvwave
 from autoSettingsUtils.driverSetting import BooleanDriverSetting, DriverSetting, NumericDriverSetting
@@ -70,6 +71,7 @@ from speech.commands import (
 from synthDriverHandler import SynthDriver as _SynthDriverBase
 from synthDriverHandler import VoiceInfo, changeVoice, synthDoneSpeaking, synthIndexReached
 
+from . import _tiresias_anillo as _anillo
 from . import _tiresias_diccionario as _diccionarios
 from . import _tiresias_motor as _motor
 
@@ -779,6 +781,7 @@ class SynthDriver(_SynthDriverBase):
 		self._velocidad = 50
 		self._potenciador = False
 		self._version_ajustes = 0
+		self._aplicar_anillo(_anillo.leer())
 		#: Tras ``terminate`` el motor ya no existe: nada de lo que se lea de él vale.
 		self._terminado = False
 		self._absolutos: dict[str, int] = {}
@@ -1303,6 +1306,50 @@ class SynthDriver(_SynthDriverBase):
 			for ajuste in self.supportedSettings
 			if ajuste.id.startswith("_") and ajuste.id != "_settingsVersion"
 		]
+
+	# ── Anillo de opciones de voz ──────────────────────────────────────────
+
+	#: Lo que trae Tiresias en el anillo si no se elige otra cosa.
+	_ANILLO_DE_FABRICA = {ajuste.id: ajuste.availableInSettingsRing for ajuste in supportedSettings}
+
+	def _get_initialSettingsRingSetting(self) -> int | None:  # noqa: N802 - estilo de NVDA
+		"""Por dónde empieza el anillo: la velocidad o, si no está, el primero.
+
+		NVDA da la posición en la lista de todos los ajustes, que solo coincide
+		con la del anillo si no se ha quitado ninguno de los anteriores.
+		"""
+		idents = [ajuste.id for ajuste in self.supportedSettings if ajuste.availableInSettingsRing]
+		return idents.index("rate") if "rate" in idents else 0 if idents else None
+
+	def ajustesDelAnillo(self) -> list:  # noqa: N802 - estilo de NVDA
+		"""Ajustes que pueden ir en el anillo.
+
+		Los del panel que son una lista se quedan fuera: NVDA los tiene por números
+		y diría «2» en lugar del nombre de la opción.
+		"""
+		return [
+			ajuste
+			for ajuste in self.supportedSettings
+			if ajuste.id != "_settingsVersion" and not (isinstance(ajuste, NumericDriverSetting) and self.tieneOpciones(ajuste.id))
+		]
+
+	def _aplicar_anillo(self, elegidos: dict[str, bool]) -> None:
+		posibles = {ajuste.id for ajuste in self.ajustesDelAnillo()}
+		for ajuste in self.supportedSettings:
+			de_fabrica = self._ANILLO_DE_FABRICA[ajuste.id]
+			ajuste.availableInSettingsRing = elegidos.get(ajuste.id, de_fabrica) if ajuste.id in posibles else de_fabrica
+		if not any(ajuste.availableInSettingsRing for ajuste in self.supportedSettings):
+			# NVDA falla con el anillo vacío.
+			next(ajuste for ajuste in self.supportedSettings if ajuste.id == "rate").availableInSettingsRing = True
+
+	def elegirAnillo(self, elegidos: dict[str, bool]) -> None:  # noqa: N802 - estilo de NVDA
+		"""Cambia qué ajustes salen en el anillo, lo guarda y se lo dice a NVDA."""
+		distintos = {ident: sale for ident, sale in elegidos.items() if sale != self._ANILLO_DE_FABRICA.get(ident, sale)}
+		_anillo.guardar(distintos)
+		self._aplicar_anillo(distintos)
+		anillo = globalVars.settingsRing
+		if anillo is not None:
+			anillo.updateSupportedSettings(self)
 
 	def tieneOpciones(self, ident: str) -> bool:  # noqa: N802 - estilo de NVDA
 		"""Indica si un ajuste se elige de una lista de opciones."""

@@ -178,7 +178,7 @@ class Receta:
 
 def comun(n, c):
     """Lo que no tiene el español de España, para todos los idiomas."""
-    R = {"Sh": Receta("fr-FR", "Sh", ("es-ES", "S", 1.1)), "Zh": Receta("fr-FR", "Zh", ("fr-FR", "Zh", 0.9)),
+    R = {"Sh": Receta("en-US", "Sh", ("en-US", "Sh", 0.95)), "Zh": Receta("fr-FR", "Zh", ("fr-FR", "Zh", 0.9)),
          "Z": Receta("fr-FR", "Z", ("fr-FR", "Z", 0.95), roce=("es-ES", "Z", -5)), "V": Receta("it-IT", "V", ("it-IT", "V", 0.9)),
          "Jh": Receta("it-IT", "Jh", ("es-ES", "Ch", 0.95)), "Dz": Receta("it-IT", "Dz", ("es-ES", "Ch", 0.95), roce=("es-ES", "Z", -5)),
          "Ts": Receta("it-IT", "Ts", ("es-ES", "Ch", 1.05), roce=("es-ES", "S", 0)), "Ly": Receta("it-IT", "Ly", ("es-ES", "Ny", 0.85)),

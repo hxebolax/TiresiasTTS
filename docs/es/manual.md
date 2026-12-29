@@ -1,6 +1,6 @@
 # Manual de usuario de Tiresias TTS
 
-Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.0, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
+Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.1, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
 
 English version: [docs/en/manual.md](../en/manual.md).
 
@@ -50,7 +50,7 @@ Está hecho para poder sustituir a Eloquence. Su timbre, su ritmo y su melodía 
 
 Requisitos: NVDA 2026.1 o posterior, hasta la 2027.1, en Windows de 64 bits. Las versiones anteriores de NVDA son de 32 bits y no pueden cargar el motor.
 
-1. Localice el fichero `tiresiasTTS-1.3.0.nvda-addon` en el Explorador de archivos.
+1. Localice el fichero `tiresiasTTS-1.3.1.nvda-addon` en el Explorador de archivos.
 2. Pulse Intro sobre él.
 3. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 4. Reinicie NVDA cuando lo pida.
@@ -69,7 +69,7 @@ Requisitos: Android 7.0 o posterior. La aplicación no pide ningún permiso.
 
 Aviso importante: la aplicación se ha compilado y tiene pruebas unitarias, pero no tiene pruebas instrumentadas, y su documentación da como pendientes todas las comprobaciones en un dispositivo con TalkBack. Si depende de TalkBack, haga la primera prueba en un dispositivo secundario o con otra persona cerca, porque si algo fallara podría quedarse sin voz hasta volver al motor anterior.
 
-1. Copie el fichero `TiresiasTTS-1.3.0.apk` al teléfono.
+1. Copie el fichero `TiresiasTTS-1.3.1.apk` al teléfono.
 2. Ábralo desde el gestor de archivos. Android puede pedirle que permita instalar aplicaciones desde ese origen.
 3. Abra la aplicación Tiresias TTS.
 4. Pulse el botón «Establecer Tiresias como voz del sistema». Se abren los ajustes de Android de «Salida de texto a voz».
@@ -86,7 +86,7 @@ La documentación de la aplicación, con los pasos de comprobación con TalkBack
 
 ## Instalación en Windows para otros programas
 
-Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.0-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
+Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.1-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
 
 Para NVDA no hacen falta estas voces: use el complemento.
 
@@ -141,7 +141,7 @@ Cada ajuste aparece aquí con su clave interna (la que se usa en la línea de ó
 
 ### Dónde está cada ajuste
 
-- En NVDA, a la vista quedan 14 ajustes, en las opciones, categoría Voz, y en el anillo de ajustes de voz: voz, variante, velocidad, potenciador de velocidad, tono, entonación, volumen, tamaño de cabeza, rugosidad, soplo, pausas, lectura del texto, lectura de números y frecuencia de muestreo. Los otros 15 están en la categoría «Tiresias TTS» de las opciones, en las pestañas «Sonido», «Entonación y pausas» y «Lectura».
+- En NVDA, a la vista quedan 14 ajustes, en las opciones, categoría Voz, y en el anillo de ajustes de voz, que puede cambiar en la pestaña «Anillo de opciones» de la categoría «Tiresias TTS»: voz, variante, velocidad, potenciador de velocidad, tono, entonación, volumen, tamaño de cabeza, rugosidad, soplo, pausas, lectura del texto, lectura de números y frecuencia de muestreo. Los otros 15 están en la categoría «Tiresias TTS» de las opciones, en las pestañas «Sonido», «Entonación y pausas» y «Lectura».
 - En Android, los principales están en la pantalla principal de la aplicación, en la zona «Voz»: idioma, voz, velocidad, potenciador de velocidad, tono, entonación, volumen, tamaño de cabeza, rugosidad, soplo y pausas. En «Más ajustes», el apartado «Ajustes avanzados de la voz» tiene todos los ajustes de la voz, por grupos, y «Lectura de símbolos, números y emojis», solo los de la lectura y el deletreo. Los nombres y las opciones son casi todos los mismos que en NVDA. La aplicación añade el nivel de puntuación.
 - En Windows, con SAPI 5, y en macOS, los ajustes tienen los mismos nombres que en NVDA y están en las pestañas «Voz», «Sonido» y «Lectura»: en Windows, del programa «Ajustes de las voces de Tiresias»; en macOS, de la aplicación «Tiresias TTS». Hay dos diferencias: la velocidad se llama «Velocidad normal», y en lugar del potenciador hay, en Windows, una «Velocidad máxima».
 - En Linux no hay ventana de ajustes. Se escriben por su clave del motor, uno por línea, como `tono=60`, en el fichero `~/.config/tiresias/ajustes.txt`. Los de todo el equipo están en `/etc/tiresias/ajustes.txt`.

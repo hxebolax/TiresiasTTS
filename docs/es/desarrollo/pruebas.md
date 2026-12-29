@@ -1,6 +1,6 @@
 # Pruebas
 
-Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.0 y qué no se ha probado todavía.
+Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.1 y qué no se ha probado todavía.
 
 English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md).
 
@@ -9,7 +9,7 @@ English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md)
 - Motor: tiene pruebas unitarias y de robustez automáticas. El resultado de la última ejecución está en [Resultado de la última ejecución](#resultado-de-la-última-ejecución).
 - Inteligibilidad: se mide con un reconocedor de voz. Es una medida de ingeniería que no sustituye a la escucha de personas. Las cifras disponibles están en [Reconocedor de voz y desviación respecto a la referencia](#reconocedor-de-voz-y-desviación-respecto-a-la-referencia).
 - Parecido con la voz de referencia: se mide con las herramientas de `pruebas/referencia`, que comparan lectura, duraciones, pausas y melodía frase a frase. Las cifras están en el mismo apartado.
-- Complemento de NVDA: tiene 232 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
+- Complemento de NVDA: tiene 234 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
 - Aplicación de Android: tiene 47 pruebas unitarias de la lógica. No tiene pruebas instrumentadas, y las comprobaciones en un dispositivo con TalkBack están pendientes.
 - Voces para Windows, Linux y macOS: tienen 28 pruebas unitarias, y guiones que hablan con SAPI 5 y con Speech Dispatcher de verdad. Véase [Pruebas de las voces para Windows, Linux y macOS](#pruebas-de-las-voces-para-windows-linux-y-macos).
 - No se han hecho pruebas con usuarios.
@@ -83,7 +83,7 @@ Ejecución del 29 de diciembre de 2026, en Windows 11, con Rust 1.92.0, con esta
 cargo test --release -p tiresias --no-fail-fast
 ```
 
-Resultado: 279 pruebas en total: 277 superadas, ninguna fallida y 2 omitidas a propósito.
+Resultado: 281 pruebas en total: 279 superadas, ninguna fallida y 2 omitidas a propósito.
 
 - Pruebas unitarias de la biblioteca: 166 superadas y 2 omitidas.
 - `tests/abreviaturas.rs`: 10 superadas.
@@ -259,7 +259,7 @@ compilar_nvda.bat pruebas
 
 Ejecuta con `pytest` las pruebas de la carpeta `nvda/pruebas`: el controlador del sintetizador, el envoltorio del motor, el panel de preferencias y el paquete generado. Se ejecutan fuera de NVDA, con un NVDA simulado (`nvda/pruebas/nvda_falso.py`) y la DLL real. Las pruebas del panel necesitan `wxPython`.
 
-Resultado de la ejecución hecha para este documento, el 29 de diciembre de 2026: 232 pruebas, de las que 231 pasan y 1 se omite porque en el entorno de pruebas no está instalado el módulo `configobj`.
+Resultado de la ejecución hecha para este documento, el 29 de diciembre de 2026: 234 pruebas, de las que 233 pasan y 1 se omite porque en el entorno de pruebas no está instalado el módulo `configobj`.
 
 Estas pruebas no sustituyen a la prueba dentro de NVDA. Quienes han preparado esta documentación no han probado el complemento dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena. La comprobación sistemática pendiente consiste en recorrer el uso normal: leer con flechas, deletrear, leer todo, cambiar de voz y de idioma, usar el anillo de ajustes, cambiar de sintetizador con las opciones abiertas, recorrer las pestañas de la categoría, y abrir el diccionario y los perfiles.
 

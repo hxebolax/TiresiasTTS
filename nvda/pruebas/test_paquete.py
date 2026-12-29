@@ -376,6 +376,7 @@ def test_construir_genera_un_paquete_completo(tmp_path, medidas):
 			"synthDrivers/_tiresias_motor.py",
 			"synthDrivers/_tiresias_diccionario.py",
 			"synthDrivers/_tiresias_perfiles.py",
+			"synthDrivers/_tiresias_anillo.py",
 			"synthDrivers/_tiresias_ayuda.py",
 			"synthDrivers/tiresias/tiresias.dll",
 			"globalPlugins/tiresias/__init__.py",

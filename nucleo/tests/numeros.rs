@@ -156,6 +156,14 @@ fn letras_sueltas() {
             ("Ctrl+Y", "control más i griega"),
             ("pulsa A, y B", "pulsa a, y be"),
             ("ejes x, y, z", "ejes x, i griega, zeta"),
+            // NVDA dice «punto» donde hay uno suelto: la «Y» que sigue es la conjunción.
+            ("Punto Y este es un ejemplo", "punto y este es un ejemplo"),
+            ("Tú Y yo", "tú y yo"),
+            ("Pulse Y para seguir", "pulse i griega para seguir"),
+            ("El eje Y es vertical", "el eje i griega es vertical"),
+            // La tilde que se omite en las mayúsculas.
+            ("Angel y Los Angeles", "ángel y los ángeles"),
+            ("EL ULTIMO", "el último"),
         ],
     );
     comprobar("de-DE", &[("Strg+Entf", "steuerung plus entfernen")]);

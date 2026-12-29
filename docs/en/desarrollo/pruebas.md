@@ -1,6 +1,6 @@
 # Tests
 
-This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.0 and what has not been tested yet.
+This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.1 and what has not been tested yet.
 
 Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/pruebas.md).
 
@@ -9,7 +9,7 @@ Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/prueba
 - Engine: it has automatic unit tests and robustness tests. The result of the last run is in [Result of the last run](#result-of-the-last-run).
 - Intelligibility: it is measured with a speech recognizer. It is an engineering measure that does not replace listening by people. The available figures are in [Speech recognizer and deviation from the reference](#speech-recognizer-and-deviation-from-the-reference).
 - Likeness to the reference voice: it is measured with the tools in `pruebas/referencia`, which compare reading, durations, pauses and melody sentence by sentence. The figures are in the same section.
-- NVDA add-on: it has 232 automatic tests that run outside NVDA, against a simulated NVDA and the real DLL. Those who prepared this documentation have not tested it inside a real NVDA. The author has installed it in his NVDA and says he likes how it sounds.
+- NVDA add-on: it has 234 automatic tests that run outside NVDA, against a simulated NVDA and the real DLL. Those who prepared this documentation have not tested it inside a real NVDA. The author has installed it in his NVDA and says he likes how it sounds.
 - Android app: it has 47 unit tests of the logic. It has no instrumented tests, and the checks on a device with TalkBack are pending.
 - Voices for Windows, Linux and macOS: they have 28 unit tests, and scripts that speak through the real SAPI 5 and Speech Dispatcher. See [Tests of the voices for Windows, Linux and macOS](#tests-of-the-voices-for-windows-linux-and-macos).
 - No tests with users have been done.
@@ -83,7 +83,7 @@ Run of December 29, 2026, on Windows 11, with Rust 1.92.0, with this command:
 cargo test --release -p tiresias --no-fail-fast
 ```
 
-Result: 279 tests in total: 277 passed, none failed and 2 skipped on purpose.
+Result: 281 tests in total: 279 passed, none failed and 2 skipped on purpose.
 
 - Unit tests of the library: 166 passed and 2 skipped.
 - `tests/abreviaturas.rs`: 10 passed.
@@ -259,7 +259,7 @@ compilar_nvda.bat pruebas
 
 It runs with `pytest` the tests in the `nvda/pruebas` folder: the synthesizer driver, the engine wrapper, the settings panel and the generated package. They run outside NVDA, with a simulated NVDA (`nvda/pruebas/nvda_falso.py`) and the real DLL. The panel tests need `wxPython`.
 
-Result of the run made for this document, on December 29, 2026: 232 tests, of which 231 pass and 1 is skipped because the `configobj` module is not installed in the test environment.
+Result of the run made for this document, on December 29, 2026: 234 tests, of which 233 pass and 1 is skipped because the `configobj` module is not installed in the test environment.
 
 These tests do not replace testing inside NVDA. Those who prepared this documentation have not tested the add-on inside a real NVDA. The author has installed it in his NVDA and says he likes how it sounds. The pending systematic check consists of going through normal use: reading with the arrow keys, spelling, say all, changing the voice and the language, using the synth settings ring, changing the synthesizer with the settings open, going through the tabs of the category, and opening the dictionary and the profiles.
 
