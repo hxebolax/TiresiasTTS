@@ -1,0 +1,299 @@
+# Clases de palabras de la melodía (catalán, valenciano y balear). Se escribe a mano.
+# Cada línea: una palabra española y las catalanas que hacen el mismo papel en la
+# frase; la melodía las trata igual (véase `tonos::Clases`). «-» delante: palabras
+# que acaban así. «¿» delante: la palabra cuando abre una pregunta.
+el el l'
+lo lo ho
+la la sa
+los els los
+las les
+un un
+una una
+unos uns
+unas unes
+a a
+al al als
+del del dels d'
+de de
+en en
+con amb
+por per pel pels
+para envers
+sin sense
+sobre sobre
+entre entre
+hasta fins
+desde des
+contra contra
+durante durant mitjançant
+según segons
+tras rere darrere
+ante davant
+dentro dins dintre
+fuera fora
+encima damunt dalt
+debajo sota davall baix
+cerca prop
+lejos lluny
+alrededor voltant
+excepto excepte tret llevat
+y i
+o o
+pero però
+sino sinó
+que que
+si si
+porque perquè car
+aunque malgrat
+mientras mentre mentrestant
+ni ni
+como com
+cuando quan
+donde on
+quien qui
+cuanto quant quants quanta quantes
+cual qual quals
+¿cómo ¿com
+¿cuándo ¿quan
+¿dónde ¿on
+¿quién ¿qui
+¿cuánto ¿quant ¿quants ¿quanta ¿quantes
+¿cuál ¿quin ¿quina ¿quins ¿quines
+¿qué ¿què
+qué què
+cuál quin quina quins quines
+me em me m'
+te et te t'
+se es se s'
+nos ens nos
+os us vos
+le li
+les los'
+lo n' ne hi
+yo jo
+tú tu
+él ell
+ella ella
+nosotros nosaltres natros nosatres
+vosotros vosaltres vatros vosatres
+ellos ells
+ellas elles
+usted vostè vosté
+ustedes vostès vostés
+mí mi
+mismo meu teu seu meus teus seus mateix mateixos
+misma meva teva seva meves teves seves meua teua seua meues teues seues mateixa mateixes
+nuestro nostre nostra nostres
+vuestro vostre vostra vostres
+este aquest este
+esta aquesta esta
+estos aquests estos
+estas aquestes estes
+ese aqueix eixe
+esa aqueixa eixa
+esos aqueixos eixos
+esas aqueixes eixes
+aquel aquell
+aquella aquella
+aquellos aquells
+aquellas aquelles
+esto això açò
+aquello allò
+todo tot
+toda tota
+todos tots
+todas totes
+mucho molt
+mucha molta
+muchos molts
+muchas moltes
+poco poc
+poca poca
+pocos pocs poques
+algún algun
+alguna alguna
+algunos alguns
+algunas algunes
+ningún cap
+nada res gens
+nadie ningú
+alguien algú
+algo quelcom
+cada cada
+cualquier qualsevol
+cualquiera qualssevol
+otro altre
+otra altra
+otros altres
+tan tan
+tanto tant tants
+tanta tanta tantes
+más més
+menos menys
+bastante força prou bastant
+demasiado massa
+no no
+tampoco tampoc
+también també
+ya ja
+todavía encara
+siempre sempre
+nunca mai
+ahora ara
+entonces llavors aleshores doncs
+aquí aquí ací
+allí allà allí
+así així
+hoy avui hui
+ayer ahir
+mañana demà
+quizás potser
+sólo només sols
+casi gairebé quasi
+bien bé ben
+mal mal malament
+después després
+antes abans
+además endemés
+ha ha va
+han han van
+has has vas vares
+he he vaig
+hemos hem vam vàrem
+habéis heu vau vàreu
+haber haver
+había havia
+habían havien
+habrá haurà
+habrán hauran
+habría hauria
+habrían haurien
+haya hagi haja
+hayan hagin hagen
+hubiera hagués haguera
+es és
+son són
+era era
+eran eren
+eres ets
+eras eres
+soy sóc soc
+somos som
+sois sou
+ser ser ésser
+será serà
+serán seran
+sería seria
+serían serien
+sea sigui siga
+sean siguin siguen
+fue fou fos
+está està
+están estan
+estás estàs
+estoy estic
+estamos estem
+estaba estava
+estaban estaven
+estar estar
+estado estat sigut
+estará estarà
+estaría estaria
+esté estigui estiga
+puede pot
+pueden poden
+puedo puc
+puedes pots
+quiere vol
+quieren volen
+quiero vull
+quieres vols
+tiene té
+tienen tenen
+tengo tinc
+tienes tens
+hace fa
+hacen fan
+hago faig
+haces fas
+debe deu
+deben deuen
+dice diu
+dicen diuen
+sabe sap
+saben saben
+sé sé
+sabes saps
+viene ve
+ve veu
+uno u
+dos dos dues
+tres tres
+cuatro quatre
+cinco cinc
+seis sis
+siete set
+ocho vuit huit
+nueve nou
+diez deu
+once onze
+doce dotze
+trece tretze
+catorce catorze
+quince quinze
+dieciséis setze
+diecisiete disset dèsset desset
+dieciocho divuit díhuit dihuit
+diecinueve dinou dènou denou
+veinte vint
+treinta trenta
+cuarenta quaranta
+cincuenta cinquanta
+sesenta seixanta
+setenta setanta
+ochenta vuitanta huitanta
+noventa noranta
+cien cent
+doscientos cents centes
+mil mil
+millón milió
+millones milions
+señor senyor
+señora senyora
+señorita senyoreta
+amigo amic
+amiga amiga
+hijo fill
+hija filla
+favor plau favor
+-mente -lment -rment -vament -cament -dament -sament -ctament -etament -stament -ntament -nament -blement
+llegar -ar
+vivir -ir
+vender -ndre -ure -ldre -èixer
+llamado -at -ut -it
+llamada -ada -uda -ida
+llamadas -ats -uts -its -ades -udes -ides
+ciudad -tat
+ciudades -tats
+canción -ció -sió
+canciones -cions -sions
+llamaba -ava -aves -aven -àvem -àveu
+llamará -arà -irà -aré -iré -aràs -iràs -aran -iran -arem -irem -areu -ireu
+sirve -eix -ixen -eixo
+llaman -en
+casa -a
+momento -ment -ments funcionament funcionaments
+libros -s
+jardín -
+# Palabras que acaban como un verbo y no lo son.
+libro llibre lloc temps cos peix paper carrer primer darrer
+jardín examen origen volum volumen joven bar mar llar lugar avatar rar vulgar similar regular familiar
+grande gran
+tarde tard
+soldado soldat gat plat blat combat debat format dret efecte
+verdad veritat
+noche nit
+grito crit escrit partit petit profit esperit èxit
+mano mà
+año any
+pan pa

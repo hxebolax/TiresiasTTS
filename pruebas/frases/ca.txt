@@ -1,0 +1,40 @@
+# Frases de prova en català. Format: text | el que s'ha de sentir (opcional; diverses formes separades per ||).
+El gos corre pel parc cada matí.
+La meva germana ha comprat un cotxe vermell.
+Avui fa molt de fred i plou a la ciutat.
+Necessito que m'ajudis a desar aquest fitxer.
+Els nens juguen a la plaça del poble.
+Demà anirem a la platja amb els amics.
+Què vols menjar per sopar aquesta nit?
+Vindràs demà a la festa d'aniversari?
+Barcelona i València són ciutats grans.
+M'agrada molt llegir llibres d'història.
+La finestra s'ha tancat sense desar els canvis.
+Prem el botó d'acceptar per continuar.
+Obre el navegador i cerca la pàgina principal.
+Casella de selecció marcada.
+Fes clic a l'enllaç per obrir el menú de configuració.
+Edita el títol del document i desa els canvis.
+Escriu la contrasenya i el nom d'usuari.
+El metge diu que he de caminar cada dia.
+Aquesta setmana tinc molta feina a l'oficina.
+La xocolata calenta és molt bona a l'hivern.
+El peix i el formatge són a la nevera.
+Vull aprendre a parlar bé el català.
+La noia porta una jaqueta blava i uns pantalons negres.
+El tren arriba a l'estació a les vuit del vespre.
+Gràcies per la teva ajuda, fins aviat.
+Bon dia, com estàs? Jo estic molt bé.
+El meu avi viu en una casa vella prop del mar.
+Hem d'instal·lar el programa a l'ordinador nou.
+El col·legi és a prop de la biblioteca.
+No sé on he deixat les claus del cotxe.
+Tinc 25 anys. | Tinc 25 anys. || Tinc vint-i-cinc anys.
+Costa 15,50 €. | Costa 15 euros amb 50 cèntims. || Costa quinze euros amb cinquanta cèntims.
+Són les 10:30. | Són les 10 i 30. || Són les deu i trenta.
+Hi ha 1.234 persones. | Hi ha 1234 persones. || Hi ha mil dues-centes trenta-quatre persones. || Hi ha mil dos-cents trenta-quatre persones.
+El 12/11/2026 és dijous. | El 12 de novembre de 2026 és dijous. || El dotze de novembre de dos mil vint-i-sis és dijous.
+Viu al 3r pis. | Viu al tercer pis.
+La 2a part dura 45 min. | La segona part dura 45 minuts. || La segona part dura quaranta-cinc minuts.
+Hi ha 200 km fins a Girona. | Hi ha 200 quilòmetres fins a Girona. || Hi ha dos-cents quilòmetres fins a Girona.
+El 50 % dels usuaris. | El 50 per cent dels usuaris. || El cinquanta per cent dels usuaris. || El 50% dels usuaris.

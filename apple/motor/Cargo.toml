@@ -1,0 +1,16 @@
+[package]
+name = "tiresias-apple"
+description = "El motor de Tiresias para la app y la extensión de voz de macOS"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tiresias_apple"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+tiresias = { path = "../../nucleo" }
+tiresias-comun = { path = "../../comun" }

@@ -1,0 +1,72 @@
+# Frasi di prova in italiano. Formato: testo | ciò che si deve sentire (facoltativo).
+# Si ammettono più forme valide separate da «||».
+Il cane corre nel parco tutte le mattine.
+Mia sorella ha comprato una macchina rossa.
+La bambina gioca con un palloncino giallo.
+Ho bisogno che mi aiuti a salvare questo documento.
+Oggi fa molto freddo e piove in città.
+Il direttore vuole parlare con te dopo la riunione.
+Roma, Milano e Napoli sono grandi città italiane.
+Che ore sono in questo momento?
+Vieni domani alla festa di compleanno?
+Dove hai messo le chiavi di casa?
+Perché non mi hai chiamato ieri sera?
+I pinguini vivono in luoghi molto freddi.
+La ferrovia attraversa le montagne del nord.
+Apri il browser e cerca la pagina principale.
+Premi il pulsante per continuare.
+La finestra è stata chiusa senza salvare le modifiche.
+Cioccolato, biscotti e latte caldo per colazione.
+Ieri ha piovuto molto e la strada era piena d'acqua.
+Il gatto dorme tranquillo sopra il letto.
+Devo scrivere una lettera a mio nonno.
+La chitarra suona molto bene.
+Gli gnocchi con il sugo sono buonissimi.
+Lo zio di Giulia abita in una piazza del centro.
+Ho conosciuto la famiglia di mia moglie a giugno.
+Il pesce fresco si compra al mercato la mattina.
+L'amico di Luca arriva tra un'ora all'aeroporto.
+Dell'anno scorso ricordo soprattutto l'estate. | Dell'anno scorso ricordo soprattutto l'estate. || Dell'anno scorso ricordo sopra tutto l'estate.
+La biblioteca apre alle nove di mattina. | La biblioteca apre alle nove di mattina. || La biblioteca apre alle 9 di mattina.
+Salva il file prima di spegnere il computer.
+Il bambino disegna un albero verde con le foglie grandi.
+Domani andremo in spiaggia se non piove.
+Il treno arriva con venti minuti di ritardo. | Il treno arriva con venti minuti di ritardo. || Il treno arriva con 20 minuti di ritardo.
+Lei lavora in un ospedale vicino al centro. | Lei lavora in un ospedale vicino al centro. || Lei lavora in un'ospedale vicino al centro.
+Il menu Start si trova nell'angolo in basso a sinistra.
+Ho tre fratelli e due sorelle. | Ho tre fratelli e due sorelle. || Ho 3 fratelli e 2 sorelle. || Ho tre fratelli e 2 sorelle. || Ho 3 fratelli e due sorelle. || Otre fratelli e due sorelle.
+La zuppa è ancora troppo calda.
+Vorrei un bicchiere d'acqua fredda, per favore.
+Il lettore di schermo legge il testo ad alta voce.
+Collegamento visitato, intestazione di livello due. | Collegamento visitato, intestazione di livello due. || Collegamento visitato, intestazione di livello 2.
+Casella di controllo selezionata.
+Casella combinata compressa, elenco con cinque elementi. | Casella combinata compressa, elenco con cinque elementi. || Casella combinata compressa, elenco con 5 elementi.
+Barra degli strumenti, pulsante Modifica.
+Menu Visualizza, sottomenu Impostazioni.
+Scheda Generale, pulsante di opzione non selezionato.
+Finestra di dialogo: vuoi eliminare questo messaggio?
+Venerdì mangiamo pesce con le verdure.
+Mia nonna cucina un ragù di carne buonissimo.
+L'esame di geografia è stato piuttosto difficile.
+I giocatori hanno festeggiato la vittoria in campo.
+Bisogna girare a destra alla prossima strada.
+Sabato e domenica i negozi sono chiusi.
+Il telefono squilla ma nessuno risponde.
+È possibile scaricare l'ultimo aggiornamento automatico.
+I ragazzi parlano e ridono davanti alla scuola.
+Il medico ha detto che devo riposare di più.
+Quel ragazzo gioca molto bene a calcio.
+Non viaggio all'estero da molti anni.
+Un chilo di arance e mezzo chilo di fragole. | Un chilo di arance e mezzo chilo di fragole. || Un chilo di arance e mezzo kilo di fragole. || Un kilo di arance e mezzo kilo di fragole. || 1 kg di arance e mezzo kg di fragole.
+Ho venticinque anni. | Ho venticinque anni. || Ho 25 anni.
+Ho 25 anni. | Ho 25 anni. || Ho venticinque anni.
+Costa 15,50 €. | Costa 15 euro e 50 centesimi. || Costa quindici euro e cinquanta centesimi. || Costa 15,50 euro. || Costa 15 euro e 50.
+Sono le 10:30. | Sono le 10 e 30. || Sono le 10:30. || Sono le dieci e trenta. || Sono le 10.30.
+Ci sono 1.234 persone. | Ci sono 1234 persone. || Ci sono 1.234 persone. || Ci sono milleduecentotrentaquattro persone. || Ci sono mille duecento trentaquattro persone. || Ci sono mille duecentotrentaquattro persone.
+Il 12/11/2026 è giovedì. | Il 12 novembre 2026 è giovedì. || Il dodici novembre duemilaventisei è giovedì.
+Il biglietto costa 8 $. | Il biglietto costa 8 dollari. || Il biglietto costa otto dollari.
+Abito al 3º piano. | Abito al terzo piano. || Abito al 3º piano. || Abito al 3° piano.
+La temperatura è di 22 °C. | La temperatura è di 22 gradi centigradi. || La temperatura è di ventidue gradi centigradi. || La temperatura è di 22 gradi centi gradi.
+Mancano 5 km all'arrivo. | Mancano 5 chilometri all'arrivo. || Mancano cinque chilometri all'arrivo. || Mancano 5 km all'arrivo.
+Il film dura 2 h e 15 min. | Il film dura 2 ore e 15 minuti. || Il film dura due ore e quindici minuti. || Il film dura due ore e 15 minuti. || Il film dura 2 ore e quindici minuti.
+Il 1/5/2025 è festa. | Il primo maggio 2025 è festa. || Il 1 maggio 2025 è festa. || Il 1° maggio 2025 è festa.

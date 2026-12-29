@@ -1,0 +1,139 @@
+# Compila Tiresias en cada sistema, pasa las pruebas y deja los paquetes de Windows
+# (SAPI 5), Linux y macOS como resultados de la ejecución. No publica nada ni usa
+# secretos: el complemento de NVDA y la app de Android se firman en el equipo del autor.
+name: Compilar y probar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  motor:
+    name: Motor y pruebas
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pasar las pruebas
+        env: # sin optimización entre cajas, cada programa de prueba se enlaza mucho antes
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 16
+        run: cargo test --release --locked -p tiresias -p tiresias-comun -p tiresias-sapi -p tiresias-linux -p tiresias-apple
+      - name: Comprobar la herramienta de línea de órdenes
+        shell: cmd
+        run: |
+          cargo build --release --locked -p tiresias-cli || exit /b 1
+          target\release\tiresias-cli.exe --version || exit /b 1
+          target\release\tiresias-cli.exe --idiomas || exit /b 1
+          target\release\tiresias-cli.exe --normalizar "Son las 10:30 y cuesta 15,50 euros."
+
+  sapi:
+    name: Windows, SAPI 5
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilar para 64 y 32 bits y hacer el instalador
+        shell: cmd
+        run: |
+          rustup target add x86_64-pc-windows-msvc i686-pc-windows-msvc
+          where iscc >nul 2>nul || if not exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" choco install innosetup -y --no-progress
+          call compilar.bat sapi
+      - name: Instalar, hablar y desinstalar
+        run: sapi\pruebas\probar_instalador.ps1 (Get-Item dist\TiresiasTTS-*-SAPI5.exe).FullName
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-sapi5
+          path: dist/TiresiasTTS-*-SAPI5.exe
+          if-no-files-found: error
+
+  linux:
+    name: Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilar para x86_64 y ARM de 64 bits
+        run: |
+          rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+          cargo build --release --locked -p tiresias-linux -p tiresias-cli --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
+      - name: Hacer los paquetes
+        run: |
+          linux/paquete/empaquetar.sh x86_64
+          linux/paquete/empaquetar.sh aarch64
+      - name: Instalar el paquete y hablar con Speech Dispatcher
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ./dist/tiresias-tts_*_amd64.deb speech-dispatcher speech-dispatcher-audio-plugins libasound2-plugins
+          tiresias-cli --version
+          linux/paquete/probar.sh /usr/lib/speech-dispatcher-modules
+          sudo apt-get remove -y -q tiresias-tts
+          test ! -e /usr/lib/speech-dispatcher-modules/sd_tiresias
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: |
+            dist/*.deb
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  linux-arm:
+    name: Linux en ARM
+    needs: linux
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux
+          path: dist
+      - name: Instalar el paquete y hablar con Speech Dispatcher
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ./dist/tiresias-tts_*_arm64.deb speech-dispatcher speech-dispatcher-audio-plugins libasound2-plugins
+          tiresias-cli --version
+          linux/paquete/probar.sh /usr/lib/speech-dispatcher-modules
+
+  macos:
+    name: macOS
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilar
+        run: apple/compilar.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*-macos.zip
+          if-no-files-found: error
+      - name: Comprobar la herramienta de línea de órdenes
+        run: |
+          target/apple/tiresias-cli --version
+          target/apple/tiresias-cli -i en-US -o prueba.wav "Hello from a Mac."
+          afinfo prueba.wav
+      - name: Validar la voz
+        run: |
+          ditto "target/apple/Tiresias TTS.app" "/Applications/Tiresias TTS.app"
+          open -g "/Applications/Tiresias TTS.app"
+          sleep 8
+          pluginkit -mAvvv -i es.tiresias.tts.voz
+          auval -v ausp tire Tres
+      # macOS puede no ofrecer las voces de una app sin certificado de Apple.
+      - name: Hablar a través de macOS
+        if: success() || failure()
+        continue-on-error: true
+        run: '"/Applications/Tiresias TTS.app/Contents/MacOS/TiresiasTTS" --probar'

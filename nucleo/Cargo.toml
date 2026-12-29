@@ -1,0 +1,15 @@
+[package]
+name = "tiresias"
+description = "Tiresias: sintetizador de voz por formantes y reglas, escrito desde cero, para lectores de pantalla"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tiresias"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.21", default-features = false }

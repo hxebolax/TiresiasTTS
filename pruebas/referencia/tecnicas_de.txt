@@ -1,0 +1,86 @@
+# Palabras que la referencia lee mal: cómo se dicen, con palabras corrientes y
+# nombres de letras (en mayúscula). Entre corchetes, la lectura en su notación.
+sprachauswahl sprach auswahl
+suchauswahl such auswahl
+schieberegler schiebe regler
+schiebereglern schiebe [1re0glRn]
+leserichtung lese richtung
+dateigröße datei größe
+dateigrößen datei größen
+symbolleiste symbol leiste
+symbolleisten symbol leisten
+schriftattribut schrift attribut
+schriftattribute schrift attribute
+schriftattributen schrift attributen
+schriftattributs schrift [0A0tri1buts]
+bildlaufleiste bild lauf leiste
+bildlaufleisten bild lauf leisten
+bildschirmtastatur bildschirm tastatur
+pfeiltaste pfeil taste
+pfeiltasten pfeil tasten
+umschalttaste umschalt taste
+umschalttasten umschalt tasten
+verkehrsampel verkehrs ampel
+suchergebnis such ergebnis
+suchergebnisse such ergebnisse
+suchergebnissen such ergebnissen
+spaltenüberschrift spalten überschrift
+spaltenüberschriften spalten überschriften
+fensterende fenster ende
+speisefisch speise fisch
+nachvollziehbar nach [0fOl1Ti0bar]
+nachvollziehe nach [0fOl1Ti0@]
+nachvollziehen nach [0fOl1Ti0@n]
+nachvollziehst nach [0fOl1Tist]
+nachvollzieht nach [0fOl1Tit]
+nachvollzog nach [0fOl1Tok]
+nachvollzogen nach [0fOl1To0g@n]
+nachvollziehbarkeit nach [0fOl1Ti0bar0k'aj't]
+petersilie [2pe0tR1zi0lj@]
+petersilien [2pe0tR1zi0lj@n]
+duisburg [1dys2bUrk]
+duisburger [1dys2bUr0gR]
+soest [1zost]
+voigt [1fokt]
+unicode [1ju0ni2kot]
+plus [1plUs]
+by [1b'aj']
+tom [1tOm]
+tim [1tIm]
+bugfix [1bAk2fIks]
+bugfixes [1bAk2fIk0s@s]
+buttons [1bA0t@ns]
+gechattet [0g@1CE0t@t]
+gedownloadet [0g@1d'aw'n2low0d@t]
+account [0E1k'aw'nt]
+accounts [0E1k'aw'nts]
+finereader [1f'aj'n2ri0dR]
+screenreadern [1skrin2ri0dRn]
+bluetooth [1blu0tus]
+router [1ru0tR]
+homepages [1hom2pej0J@s]
+webseite web seite
+webseiten web seiten
+passkey [1pas2ki]
+passkeys [1pas2kis]
+hotkey [1hOt2ki]
+hotkeys [1hOt2kis]
+checkbox [1CEk2bOks]
+dropdown [1drOp2d'aw'n]
+popup [1pOp2Ap]
+popups [1pOp2Aps]
+tooltip [1tul2tIp]
+tooltips [1tul2tIps]
+browser [1br'aw'0zR]
+browsers [1br'aw'0zRs]
+detlef [1dEt0lEf]
+akkustandsanzeige [1Ak0u2StAnts] anzeige
+akkuladestand [1Ak0u] ladestand
+tastaturlayout tastatur layout
+tastaturlayouts tastatur [1le2j'aw'ts]
+abbyy [1E0bi]
+download [1d'aw'n0lowt]
+downloads [1d'aw'n0lowts]
+downloadordner [1d'aw'n0lowt2Ord0nR]
+upload [1Ap0lowt]
+uploads [1Ap0lowts]

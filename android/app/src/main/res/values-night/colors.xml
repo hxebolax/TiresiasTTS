@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Tema oscuro, con los mismos pares invertidos. -->
+	<color name="primario">#80D4D6</color>
+	<color name="sobre_primario">#003738</color>
+	<color name="contenedor_primario">#004F51</color>
+	<color name="sobre_contenedor_primario">#9CF1F2</color>
+	<color name="contenedor_secundario">#324B4B</color>
+	<color name="sobre_contenedor_secundario">#CCE8E8</color>
+</resources>

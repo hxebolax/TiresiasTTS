@@ -1,0 +1,50 @@
+# Material de terceros y de investigación: no forma parte del proyecto.
+/adjuntos/
+
+# Canciones del autor: no se publican.
+/canciones/
+
+# Entorno de compilación portátil (JDK, SDK de Android, Gradle, Python).
+/entorno/
+
+# Firma de la app: privada, nunca al repositorio.
+/firma/
+
+# Resultados de compilación.
+/target/
+/dist/
+/pruebas/audio/
+*.apk
+*.aab
+*.nvda-addon
+*.wav
+
+# Android y Gradle.
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/app/src/main/jniLibs/
+
+# NVDA: ficheros generados al construir el complemento.
+/nvda/addon/synthDrivers/tiresias/*.dll
+/nvda/addon/locale/*/LC_MESSAGES/*.mo
+/nvda/addon/doc/*/*.html
+/nvda/addon/manifest.ini.generado
+/nvda/build/
+
+# Python.
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Editores y sistema.
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Resultados de las búsquedas de afinación.
+/pruebas/casos/*.resultado.txt

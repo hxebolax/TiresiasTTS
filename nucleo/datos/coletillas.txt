@@ -1,0 +1,349 @@
+# Coletillas: lo que, dicho tras una coma, va casi pegado a lo anterior (una
+# pausa de 48 ms en vez de 147): fórmulas y vocativos («Abre la ventana, por
+# favor», «Gracias, señora») y la frase que dice quién habla («No lo sé, dijo
+# Juan», "I don't know," said John). Lo lee `nucleo/src/coletillas.rs`.
+#
+# [idioma] abre el apartado de cada lengua («es») o de una variante («es-MX»),
+# que si no tiene el suyo usa el de su lengua. Cada línea es una clave y sus
+# valores, en minúscula y separados por «|»; una clave puede repetirse.
+#
+#   siempre:   fórmulas y vocativos que acortan la pausa estén donde estén
+#              («Abre, por favor, la ventana»)
+#   final:     los que solo la acortan si con ellos acaba la frase
+#   vocativos: los del francés, que la dejan más corta aún (33 ms)
+#   decir:     formas de los verbos de decir («dijo», «said»)
+#   decir-vs:  formas que solo valen delante del sujeto («replied John», y no
+#              «John replied», que puede ser una oración corriente)
+#   raices:    raíces de verbos de decir; valen con una de las `terminaciones`
+#   terminaciones: desinencias personales con que se completan las raíces
+#   encliticos: pronombres que pueden ir pegados al infinitivo o al gerundio
+#              («anunciarlo», «preguntándole», «anunciárselo»)
+#   participios, auxiliares: el pasado compuesto del francés («a dit Jean»)
+#   orden:     cómo se arma la frase: v (el verbo solo), sv (sujeto y verbo),
+#              pv (solo un pronombre y el verbo), vs (verbo y sujeto) e inicio
+#              (basta con que la frase empiece por el verbo, y lo que siga no
+#              cuenta: «dit-il en riant», «m'a dit hier ma mère»)
+#   objetos, ser, iniciales, segun: con `inicio`, los pronombres que pueden ir
+#              delante del verbo («lui dit-il»), las formas de «être» que
+#              valen de auxiliar tras uno de ellos («s'est écrié»), lo que
+#              puede abrir la frase («comme disait Jean») y lo que, seguido
+#              de quien lo dice, vale por un verbo («d'après lui»)
+#   sujetos:   pronombres que hacen de sujeto ellos solos
+#   nexos:     palabras que no caben en un sujeto: preposiciones, conjunciones
+#   cliticos:  las que no pueden ir justo delante del verbo («lo dijo»)
+#   adverbios: los que pueden cerrar la frase («he said softly»)
+#   complementos: lo que puede ir detrás del todo («he said softly to her»)
+#   preposiciones, tras-preposicion: en español, el complemento que puede
+#              seguir al verbo de decir: una de las preposiciones y una de
+#              esas palabras o grupos («dijo a todos», «preguntó a los demás»,
+#              «ella dijo con calma»). Son las que se han medido: con un
+#              nombre propio, un pronombre o un verbo («dijo a Juan», «dijo a
+#              ella», «dijo sin dudar») la pausa es la corriente
+#   locuciones: y los complementos que valen enteros («dijo en voz alta»,
+#              «dijo con una sonrisa»; no «dijo en voz baja» ni «dijo a su
+#              madre», que la voz de referencia no pega a lo anterior)
+#   comillas:  qué cierre de cita acorta la pausa aunque no siga un verbo de
+#              decir: dentro («…," she said», la coma antes de la comilla), fuera
+#              («…", dijo», la coma detrás) y pregunta («…?" she said»)
+#   opciones:  decir-siempre (la frase de decir acorta la pausa también en
+#              medio de la oración), sin-pregunta (no la acorta tras «?» o «!»),
+#              tras-raya (una raya, un guion suelto, un paréntesis o unos puntos
+#              suspensivos valen ahí por una coma: «No —insiste lui.»),
+#              como-punto (la frase que precede a la coletilla dura y se
+#              apaga como ante un punto: tras «Merci», cuya «i» tarda entonces
+#              150 ms en callar, la pausa parece no acortarse) y
+#              decir-como-coma (ante la frase de decir no lo hace)
+#
+# Qué palabras y qué orden valen en cada lengua se ha medido en la voz de
+# referencia con `pruebas/referencia/medir_coletillas.py`, palabra por palabra;
+# catalán, gallego y euskera siguen el modelo del español.
+
+[es]
+siempre: ahora | de hecho | de veras | por ejemplo | por supuesto | por favor
+siempre: abuela | abuelo | amiga | amigo | amor | hermana | hermanas | hermano | hermanos | hija | hijas | hijo | hijos
+siempre: madama | madre | padre | preciosa | precioso | señor | señora | señorita | tía | tío
+comillas: fuera
+orden: v | sv
+decir: dijo | dije | dijeron | dijimos | dijisteis | dijera | dijeras | dijeran | dijese | digo | diga | digas | digan | digáis
+decir: diciendo
+decir: diré | dirá | dirás | dirán | diremos | diréis
+raices: admit | afirm | agreg | agregu | aleg | alud | anot | anunci | asum | augur | avis | añad | correg | corrig | corrij
+raices: declar | elogi | jale | narr | pregon | pregunt | profetiz | propon | propondr | propong | propus | quej | reafirm
+raices: realic | realiz | reiter | suger | sugier
+terminaciones: o | as | a | amos | áis | an | es | e | emos | en | imos | ís | ar | er | ir | ando | iendo
+terminaciones: é | aste | ó | asteis | aron | í | iste | ió | isteis | ieron
+terminaciones: aba | abas | ábamos | abais | aban | ía | ías | íamos | íais | ara | aras | ase
+terminaciones: aré | arás | ará | aremos | aréis | arán | aría | arías | eré | erás | erá | eremos | eréis | erán
+terminaciones: iré | irás | irá | iremos | iréis | irán | irían | á | án
+encliticos: me | te | se | lo | la | le | los | las | les | nos | os
+sujetos: yo | tú | él | ella | usted | nosotros | nosotras | vosotros | vosotras | ellos | ellas | ustedes
+sujetos: me | te | nos | os | nadie | alguien | todos | todas | entonces | ya
+nexos: a | al | ante | bajo | con | contra | de | del | desde | en | entre | hacia | hasta | para | por | según | sin | sobre
+nexos: tras | y | e | o | u | ni | pero | que | si | como | cuando | donde | porque | aunque | mientras | pues | sino
+cliticos: se | le | les | lo | la | los | las
+preposiciones: a | al | con | por | de | del | en | sin
+tras-preposicion: el otro | la otra | los otros | las otras | los demás | las demás | los dos | los tres | las dos
+tras-preposicion: todos ellos | todos los demás | los otros dos | todo el mundo | todo el grupo | toda la gente
+tras-preposicion: otra persona | los presentes | otra parte
+tras-preposicion: otro | otra | otros | otras | todo | toda | todos | todas | nadie | nada | este | esta | estos | estas
+tras-preposicion: ese | esa | esos | esas | aquel | aquella | aquellos | aquellas | demás | cualquiera | varios | varias
+tras-preposicion: muchos | muchas | mucha | pocos | pocas | poco | poca | tantos | tantas | tanta | cierto | cierta
+tras-preposicion: ciertos | ciertas | bastantes | demasiados | cada | tales | sendos | propio | dos | tres | primero
+tras-preposicion: último | alegría | amabilidad | amargura | ansiedad | asombro | cariño | cautela | claridad | curiosidad
+tras-preposicion: desdén | desgana | desprecio | dificultad | dulzura | dureza | emoción | energía | entusiasmo | esfuerzo
+tras-preposicion: firmeza | frialdad | fuerza | furia | gravedad | humildad | impaciencia | indiferencia | interés
+tras-preposicion: ironía | ira | lentitud | malicia | miedo | nostalgia | orgullo | paciencia | pena | picardía
+tras-preposicion: preocupación | rabia | resignación | seguridad | seriedad | sinceridad | sorpresa | suavidad | ternura
+tras-preposicion: timidez | tranquilidad | naturalidad | educación | respeto | rapidez | prisa | cuidado | gusto | calma
+tras-preposicion: sorna | tristeza | silencio | broma | serio | susurros | inglés | español | respuesta | cambio | efecto
+tras-preposicion: fin | parte | general | realidad | verdad | confianza | secreto | público | privado | golpe | corazón
+tras-preposicion: memoria | pasada | paso | coro | continuación | propósito | veces | menudo | regañadientes | teléfono
+tras-preposicion: ejemplo | supuesto | favor | desgracia | suerte | señas | cabo | instante | momento | rato | oído
+tras-preposicion: principio | aire | rodeos | ganas | aliento | embargo | duda | fuerzas | ánimo | convicción | pronto
+tras-preposicion: repente | nuevo | inmediato | gritos | final | seguida | el | un | qué | mi | su | aquí | tu | así
+tras-preposicion: bueno | tengo | sé | tiene | puedo | quiero | gracias | vez | tienes | creo | sabes | puede | entonces
+tras-preposicion: solo | casa | sus | tiempo | nunca | oh | quieres | siento | señor | sobre | puedes | hombre | vida
+tras-preposicion: cosas | ahí | años | día | noche | hecho | mis | acuerdo | trabajo | parece | gente | padre | mira
+tras-preposicion: quiere | pasa | después | dinero | mundo | claro | mañana | madre | lugar | seguro | sabe | tus | espera
+tras-preposicion: cosa | hijo | tipo | amigo | gran | nuestro | mujer | mamá | luego | papá | días | dice | buena
+tras-preposicion: necesito | gusta | crees | buen | nombre | mierda | nuestra | mal | debe | mío | visto | importa | razón
+tras-preposicion: idea | eh | tarde | problema | hora | dicho | demasiado | amor | pasado | familia | policía | debería
+tras-preposicion: chica | chicos | cuenta | algún | amigos | hermano | cabeza | hombres | buenas | cualquier | forma
+tras-preposicion: lado | debo | caso | primera | genial | chico | pues | adiós | personas | señora | contra | camino
+tras-preposicion: manera | muerto | persona | rápido | cuál | ayuda | historia | supongo | nueva | puerta | significa
+tras-preposicion: semana | espero | juntos | año | niños | tío | ciudad | siquiera | feliz | hija | minutos | cuánto | hey
+tras-preposicion: muerte | deja | problemas | importante | dijiste | jefe | agua | justo | horas | buenos | esposa | manos
+tras-preposicion: debes | viene | venga | nuestros | ojos | adelante | encontrar | mano | cinco | niño | cara | viejo
+tras-preposicion: noches | bastante | único | escucha | ningún | suficiente | punto | sigue | equipo | grande | necesita
+tras-preposicion: doctor | difícil | primer | coche | clase | cuatro | dices | pequeño | llama | toma | hiciste | última
+tras-preposicion: arriba | tierra | guerra | pueda | igual | loco | sangre | mujeres | vuelta | tenido | juego | deberías
+tras-preposicion: cuerpo | cree | oportunidad | listo | fiesta | vete | auto | posible | hermana | número | meses | culpa
+tras-preposicion: abajo | escuela | fuerte | habla | ello | pregunta | chicas | atrás | malo | capitán | bebé | segundo
+tras-preposicion: mayor | comida | conozco | fácil | vino | lista | necesitas | hijos | padres | habitación | trata | tuve
+tras-preposicion: amo | joven | sola | par | única | dicen | medio | puta | sentido | segura | arma | alto | pequeña
+tras-preposicion: dólares | seis | maldita | preocupes | palabra | queda | oficina | cama | recuerdo | acerca | tenga
+tras-preposicion: luz | correcto | demonios | nuestras | verte | sitio | marido | paz | idiota | plan | dado | peor
+tras-preposicion: murió | pueblo | vivo | venido | john | basta | deberíamos | música | minuto | anoche | piensa | país
+tras-preposicion: rey | perdón | falta | pienso | diablos | perdido | niña | señorita | diez | lleva | hospital | grandes
+tras-preposicion: maldito | llamado | fuego | aqui | tuvo | calle | prueba | increíble | real | libro | orden | semanas
+tras-preposicion: especial | mía | café | duro | afuera | queremos | perro | cielo | jack | puesto | viaje | cuarto
+tras-preposicion: querida | haría | preguntas | piensas | querido | libre | suena | película | millones | llamada | resto
+tras-preposicion: extraño | mala | presidente | ropa | vuelve | agente | palabras | información | raro | entiendes | trato
+tras-preposicion: perfecto | derecho | modo | ayer | conoces | quieras | noticias | asesino | encontrado | control | odio
+tras-preposicion: sexo | divertido | armas | recuerdas | amiga | grupo | asunto | acabo | mensaje | atención | diferente
+tras-preposicion: uh | daño | sucede | siguiente | the | médico | boca | error | jamás | largo | voz | futuro | siente
+tras-preposicion: baño | mil | sam | novia | propia | sueño | haz | supone | encontré | vuelto | dolor | encanta | edad
+tras-preposicion: pie | negro | york | lamento | asesinato | llegado | disculpe | cita | sistema | pobre | negocio | mente
+tras-preposicion: tuyo | campo | mire | situación | hotel | funciona | foto | abogado | loca | próxima | terminado
+tras-preposicion: hablas | llamo | personal | sientes | ocurre | recuerda | mitad | quiera | pelo | oficial | compañía
+tras-preposicion: relación | conoce | pase | montón | mejores | cena | través | accidente | caja | tranquilo | bonito
+tras-preposicion: asi | pudo | vive | vista | estúpido | línea | caballeros | haremos | tienda | entendido | centro
+tras-preposicion: salvo | mes | joe | sol | tonto | hambre | mesa | david | carta | imposible | pruebas | novio | normal
+tras-preposicion: frank | pude | charlie | dirección | siete | placer | tendrá | barco | blanco | tom | profesor
+tras-preposicion: servicio | muchacho | reunión | dejado | ley | george | programa | carrera | cumpleaños | muchachos
+tras-preposicion: culo | canción | hermosa | universidad | boda | tengas | llevo | decisión | espere | don | necesario
+tras-preposicion: sal | entra | carajo | interesante | tendrás | abuela | detective | horrible | fotos | cárcel | acá | io
+tras-preposicion: mike | vámonos | maldición | muerta | capaz | club | temo | gobierno | prometo | cámara | media
+tras-preposicion: terrible | regalo | amable | dulce | muertos | ataque | navidad | negocios | ocho | avión
+tras-preposicion: investigación | juro | ejército | papel | partes | ten | gracioso | diría | teniente | deseo | nave
+tras-preposicion: sale | basura | vine | contacto | esposo | tren | encontramos | verdadero | tuya | alma | disculpa
+tras-preposicion: junto | tendré | matrimonio | locura | oro | permiso | director | peligro | libertad | alegro | baja
+tras-preposicion: tendremos | derecha | encuentra | pies | segunda | maravilloso | espacio | abuelo | salud | triste
+tras-preposicion: pensado | maestro | infierno | tipos | tía | crimen | conocido | consejo | iglesia | intento | mayoría
+tras-preposicion: peter | escena | piso | señal | honor | llamas | abre | cerebro | pone | pregunto | cocina | vestido
+tras-preposicion: inteligente | vieja | caballo | vidas | bar | corte | adentro | drogas | enseguida | busca | agradable
+tras-preposicion: carne | departamento | lindo | mar | edificio | cargo | víctima | luna | frío | hablo | baile | trabaja
+tras-preposicion: misión | listos | izquierda | paul | deje | simple | puedas | puso | llega | cambiado | hermoso
+tras-preposicion: opinión | linda | apenas | segundos | cerveza | oír | tendría | cuántos | hablado | reina | temprano
+tras-preposicion: tema | prisión | porqué | vuelva | partido | bonita | causa | caliente | sargento | compañero | banco
+tras-preposicion: ben | zona | destino | base | cliente | perra | james | encuentro | encontró | pelea | san | norte
+tras-preposicion: quise | coronel | apuesto | peligroso | viva | max | vienes | té | excepto | juicio | llave | equivocado
+tras-preposicion: posición | trasero | espalda | excelente | éxito | modos | ventana | especie | diferencia | formas
+tras-preposicion: últimos | radio | lee | hogar | fondo | humano | henry | tí | unidos | jesús | planeta | respecto
+tras-preposicion: regreso | debido | lleno | estación | alta | pista | estrella | enfermo | duele | sueños | veremos
+tras-preposicion: miles | órdenes | ocupado | sigues | corre | podido | dejes | nivel | experiencia | salida | hermanos
+tras-preposicion: zapatos | color | vistazo | nena | juez | próximo | paciente | bolsa | arte | mary | llevas | alegra
+tras-preposicion: diablo | sepa | sur | banda | precio | completo | santo | culpable | you | libros | ojo | cielos
+tras-preposicion: matado | azul | diferentes | ia | comandante | acción | reglas | obra | esperanza | cuestión | molesta
+tras-preposicion: bill | informe | jimmy | río | bienvenido | bob | sigo | interior | apartamento | estados | preocupa
+tras-preposicion: principal | empieza | londres | jim | ojalá | perdona | vuelvo | acabado | estilo | nueve | cartas
+tras-preposicion: bomba | guardia | pistola | majestad | marcha | pareces | común | vuelo | nota | danny | humanos | valor
+tras-preposicion: suyo | objetivo | rojo | entrada | doble | máquina | cuello | tiempos | tome | nick | animales | alex
+tras-preposicion: acaso | pareja | verano | ama | mentira | tarjeta | steve | traído | llegue | preparado | haberlo | tony
+tras-preposicion: usa | flores | dando | opción | isla | cierra | piel | enemigo | dejo | exacto | imbécil | jóvenes
+tras-preposicion: pedido | larga | entiende | justicia | nuevos | despierta | pido | calor | luces | refiero | batalla
+tras-preposicion: intenta | sarah | fantástico | brazo | llena | bosque | gay | señores | piernas | visita | ganado
+tras-preposicion: movimiento | blanca | rico | inocente | absoluto | vacaciones | um | tomado | planes | cine | toca
+tras-preposicion: brillante | vuestra | nombres | embarazada | pantalones | defensa | salido | jane | presión | testigo
+tras-preposicion: deberían | olvidado | soldados | resulta | tommy | depende | motivo | suya | estudio | sentimientos
+tras-preposicion: llaves | perros | noticia | vuestro | metros | santa | clientes | podrá | cuántas | ridículo | damas
+tras-preposicion: tranquila | operación | come | empresa | laboratorio | elección | beso | copa | conversación | brazos
+tras-preposicion: espíritu | dejas | cansado | interesa | refieres | casado | enorme | asuntos | fe | muestra | trampa
+tras-preposicion: ray | billy | johnny | contrario | soldado | turno | preocupado | restaurante | escrito | bienvenida
+tras-preposicion: leche | estrellas | prefiero | red | viejos | cuentas | taxi | anillo | richard | victoria | héroe
+tras-preposicion: pequeños
+locuciones: en voz alta | con una sonrisa | por su parte | con un suspiro | con un gesto | con una mueca
+locuciones: con un susurro | con voz temblorosa | con voz clara | con tono serio | con cierta tristeza
+locuciones: con la cabeza | con los ojos | con una sonrisa triste | con mala cara | en tono serio | en tono burlón
+locuciones: en un susurro | en un murmullo | de mala gana | de buena gana | de mal humor | de todos modos
+locuciones: de todas formas | a media voz | a toda prisa | por la radio | por primera vez | al despedirse
+locuciones: finalmente | también
+
+[en]
+siempre: however | meanwhile | moreover | now | perhaps | say | then | therefore | though | after all | in fact | by chance
+siempre: for example | for instance | you know | you see | as it were | at any rate | in other words | in my opinion
+siempre: by any chance
+final: babe | buddy | dad | daddy | darling | dear | dearie | gramps | grandfather | grandma | grandmother | grandpa | granny
+final: ma | madam | madame | mama | master | ma'am | miss | mister | mom | momma | mommy | pa | papa | poppa | please | sir
+final: son | sweetie | sweetheart | sweety | my darling | my dear | your grace | your highness | your holiness | your honor
+final: your honour | your majesty
+comillas: dentro | pregunta
+orden: sv | vs
+decir: acknowledge | acknowledges | admit | admits | advise | advised | advises | affirm | allege | alleged | alleges
+decir: announce | announced | announces | ask | asked | asks | assert | asserted | assure | assured | assures | aver | claim
+decir: claimed | claims | comment | commented | comments | confirm | confirmed | confirms | contend | counter | countered
+decir: counters | declare | declared | declares | demand | demanded | demands | enquire | enquired | exclaim | exclaims
+decir: implied | imply | indicate | indicated | indicates | inquire | inquired | insinuate | insinuated | interject
+decir: maintain | maintained | maintains | mention | mentioned | mentions | note | noted | notes | proclaim | proclaimed
+decir: proclaims | profess | professed | questioned | recommend | recommended | recommends | regret | regrets | relate
+decir: related | relates | remark | remarked | remarks | request | requested | requests | reveal | revealed | reveals | said
+decir: say | suggest | suggested | suggests | surmise | surmised | urge | urged | urges | utter | vow | vowed | vows | warn
+decir: warned | warns | wonder | wondered | wonders
+decir-vs: add | adds | agree | agreed | agrees | answered | argue | argued | argues | began | begin | begins | charged
+decir-vs: complain | complained | complains | conclude | concluded | concludes | continue | continued | continues | insist
+decir-vs: insisted | insists | joked | laughed | mumbled | mutter | mutters | observe | observed | observes | ordered | plead
+decir-vs: pleaded | pleads | promised | propose | proposed | proposes | read | reads | reflect | reflected | reflects | remember
+decir-vs: remembered | remembers | replied | reported | respond | responded | responds | roared | screamed | shouted | sighed
+decir-vs: snorted | squealed | started | stated | submit | swear | swears | swore | testified | testify | think | thinks
+decir-vs: thought | whispered | write | writes | wrote | yelled
+sujetos: he | she | they | i | we | you | it | someone | somebody | nobody | everyone | everybody | anyone
+nexos: and | or | but | nor | so | yet | with | without | at | in | on | to | of | for | from | by | as | about | after | before
+nexos: that | which | who | whom | what | when | while | if | because | than | had | has | have | was | were | is | are | did
+nexos: does | do | not | never | will | would | can | could | should | must | may | might
+adverbios: softly | quietly | slowly | quickly | loudly | gently | calmly | sadly | angrily | happily | finally | simply
+adverbios: firmly | coldly | dryly | drily | grimly | flatly | sharply | eagerly | bitterly | nervously | cheerfully
+adverbios: thoughtfully | politely | again | then
+complementos: to her | to him | to them | to me | to us | to you
+
+[de]
+final: augenstern | bitte | herr | herzblatt | herzchen | liebchen | liebling | schätzchen
+comillas: dentro | fuera | pregunta
+opciones: sin-pregunta
+orden: vs
+decir: sage | sagst | sagt | sagen | sagte | sagtest | sagten | frage | fragst | fragt | fragen | fragte | fragtest | fragten
+decir: denke | denkst | denkt | denken | dachte | dachtest | dachten | behaupte | behauptest | behauptet | behaupten
+decir: behauptete | behaupteten | befehle | befiehlt | befehlen | befahl | befahlen | verspreche | verspricht | versprechen
+decir: versprach | versprachen | kommentiere | kommentiert | kommentieren | kommentierte | kommentierten
+sujetos: er | sie | es | ich | du | wir | man | niemand | jemand
+nexos: und | oder | aber | denn | sondern | zu | mit | von | in | im | an | am | auf | aus | bei | nach | für | über | um | vor
+nexos: dass | als | wenn | weil | ob | dann | nicht | nie | noch | nur | auch | leise | laut | ihr | ihm | ihn | mir | dir | uns
+
+[fr]
+siempre: en effet | en somme | par exemple | en quelque sorte | pour ainsi dire | n'est-ce pas
+vocativos: chérie | madame | mademoiselle | maman | mamie | mesdames | messieurs | monsieur | papa | papie | papy | seigneur
+vocativos: tatie | tonton | trésor | ma chère | ma chérie | mon cher | sa majesté
+comillas: dentro | pregunta
+opciones: decir-siempre | como-punto
+orden: inicio
+decir: affirma | affirmait | affirme | ajouta | ajoutait | ajoute | apprend | apprennait | apprit | appréhenda | appréhendait
+decir: appréhende | avertait | avertit | commence | commenta | commentait | commente | commença | commençait | conclua
+decir: concluait | conclut | confirma | confirmait | confirme | constata | constatait | constate | continua | continuait
+decir: continue | cria | criait | crie | disait | disent | dit | déclara | déclarait
+decir: déclare | emporta | emportait | emporte | enquit | enquêtait | enquête | estima | estimait | estime | exclama
+decir: exclamait | exclame | expliqua | expliquait | explique | exprima | exprimait | exprime | fit | félicita | félicitait
+decir: félicite | hurla | hurlait | hurle | indiqua | indiquait | indique | insista | insistait | insiste | jubila | jubilait
+decir: jubile | lance | lança | lançait | menace | menaça | menaçait | murmura | murmurait | murmure | pensa | pensait
+decir: pense | poursuit | poursuivait | poursuivit | proclama | proclamait | proclame | protesta | protestait | proteste
+decir: précisa | précisait | précise | prévient | prévint | raconta | racontait | raconte | reconnaissait | reconnait
+decir: reconnut | renchérait | renchérit | reprend | reprennait | reprit | répliqua | répliquait | réplique | répond
+decir: répondait | répondit | songe | songea | songeait | souligna | soulignait | souligne | souvenait | souvient | souvint
+decir: traduisait | traduit | écria | écrit
+participios: affirmé | ajouté | appris | appréhendé | averti | commencé | commenté | conclu | confirmé | constaté | continué | crié
+participios: dit | déclaré | emporté | enquêté | estimé | exclamé | expliqué | exprimé | félicité | hurlé | indiqué
+participios: insisté | jubilé | lancé | menacé | murmuré | pensé | poursuivi | proclamé | protesté | précisé | prévenu | prévu
+participios: raconté | reconnu | renchéri | reprit | répliqué | répondu | songé | souligné | souvenu | traduit | écrit | écrié
+auxiliares: a | ai | as | avons | avez | ont | avait | avais | avions | aviez | avaient | eut | eus | eurent | eût | aura | aurai | auras
+auxiliares: aurons | aurez | auront | aurait | aurais | aurions | auriez | auraient | ait | aie | aies | ayons | ayez | aient
+ser: est | sont | suis | es | était | étais | étaient | fut | fus | furent | fût | sera | serai | seras | seront | serait | serais | seraient
+objetos: me | m | te | se | s | lui | leur | le | la | l | les
+iniciales: comme
+segun: d'après
+adverbios: ainsi | alors | encore | beaucoup | bien | déjà | néanmoins | peu | presque | souvent | toujours | trop | vite | aussitôt | ensuite
+sujetos: il | elle | on | ils | elles | je | tu | nous | vous
+nexos: et | ou | mais | car | donc | ni | or | à | au | aux | de | du | en | dans | avec | sans | pour | par | sur | sous | chez
+nexos: que | qui | si | comme | quand | puis | alors | ne | pas | lui | leur | me | te | se | y
+
+[fr-CA]
+opciones: decir-como-coma
+
+[it]
+opciones: tras-raya
+final: signora | signore | sua altezza | sua eccellenza | sua maestà | sua santità | sua signoria
+comillas: fuera | pregunta
+orden: vs
+decir: insiste | insistiamo
+sujetos: lui | lei | io | noi | loro | tu | voi
+nexos: e | ed | o | ma | né | di | a | da | in | con | su | per | tra | fra | che | se | come | quando | non
+
+[pt]
+siempre: cadê | certo | claro | hein | hem | né | viu | e daí | não são | não é | por exemplo | por favor
+siempre: amiga | amigo | avó | avô | homem | rapaz | meu carinho | minha carinha
+comillas: fuera | pregunta
+opciones: tras-raya
+orden: pv
+decir: diga | digas | digo | disse | diz
+raices: aconselh | acrescent | adiant | admit | afirm | argument | ensin | esclarec | exemplific | exemplifiqu | explic
+raices: expliqu | coment | compar | conclu | cont | declar | desabaf | descrev | fal | garant | justific | justifiqu | lembr
+raices: pens | reconhec | record | relembr | ressalt | salient | sentenci
+terminaciones: o | a | as | am | amos | ei | ou | aram | ava | avam | e | es | em | emos | i | iu | eu | eram | iram | ia | iam
+terminaciones: imos | aste | este | iste
+sujetos: ele | ela | eu | você | eles | elas | nós | tu | vocês
+
+[fi]
+comillas: pregunta
+opciones: tras-raya
+orden: sv
+decir: ehdottaa | ehdottavat | ehdotti | ehdottivat | ilmoittaa | ilmoittavat | ilmoitti | ilmoittivat | huomauttaa
+decir: huomauttavat | huomautti | huomauttivat | huudahtaa | huudahtavat | huudahti | huudahtivat | kertoi | kertoivat
+decir: kertoo | kertovat | korostaa | korostavat | korosti | korostivat | kysyi | kysyivät | kysyy | kysyvät | sanoi
+decir: sanoivat | sanoo | sanovat | selitti | selittivät | selittävät | selittää | vaati | vaativat | varoittaa | varoittavat
+decir: varoitti | varoittivat | vastaa | vastaavat | vastasi | vastasivat | väitti | väittivät | väittävät | väittää
+sujetos: hän | minä | sinä | he | me | te | joku
+nexos: ja | tai | mutta | vaan | sekä | että | kun | jos | koska | niin | sitten | ei | en | et
+
+[ca]
+siempre: ara | de fet | de debò | per exemple | per descomptat | si us plau | sisplau
+siempre: àvia | avi | amiga | amic | amor | germana | germanes | germà | germans | filla | filles | fill | fills
+siempre: mare | pare | preciosa | preciós | senyor | senyora | senyoreta | tia | oncle
+comillas: fuera
+orden: v | sv
+decir: digué | digueren | diguí | va dir | van dir | vaig dir | preguntà | va preguntar | van preguntar | afegí
+decir: va afegir | van afegir | afirmà | va afirmar | van afirmar | anuncià | va anunciar | declarà | va declarar
+sujetos: jo | tu | ell | ella | vostè | nosaltres | vosaltres | ells | elles | vostès | em | et | ens | us | ningú | algú | tothom
+nexos: a | al | amb | contra | de | del | des | en | entre | fins | cap | per | segons | sense | sobre | i | o | ni | però
+nexos: que | si | com | quan | on | perquè | encara | mentre | doncs | sinó
+cliticos: es | li | els | el | la | ho | les
+
+[gl]
+siempre: agora | de feito | de verdade | por exemplo | por suposto | por favor
+siempre: avoa | avó | amiga | amigo | amor | irmá | irmás | irmán | irmáns | filla | fillas | fillo | fillos
+siempre: nai | pai | preciosa | precioso | señor | señora | señorita | tía | tío
+comillas: fuera
+orden: v | sv
+decir: dixo | dixen | dixeron | dixemos | preguntou | preguntaron | engadiu | engadiron | afirmou | afirmaron
+decir: anunciou | anunciaron | declarou | declararon
+sujetos: eu | ti | el | ela | vostede | nós | vós | eles | elas | vostedes | me | che | nos | vos | ninguén | alguén | todos
+nexos: a | ao | ante | baixo | con | contra | de | do | da | desde | en | entre | cara | ata | para | por | segundo | sen
+nexos: sobre | tras | e | ou | nin | pero | que | se | como | cando | onde | porque | aínda | mentres | pois | senón
+cliticos: se | lle | lles | o | a | os | as | lo | la
+
+[eu]
+siempre: orain | izan ere | adibidez | noski | mesedez
+siempre: amona | aitona | lagun | laguna | maitea | ahizpa | arreba | anaia | neba | alaba | seme | ama | aita
+siempre: jauna | andrea | andereñoa | izeba | osaba
+comillas: fuera
+orden: v | sv
+decir: esan zuen | esan zuten | esan nuen | galdetu zuen | galdetu zuten | gaineratu zuen | baieztatu zuen
+decir: iragarri zuen | adierazi zuen | adierazi zuten
+sujetos: nik | zuk | hark | guk | zuek | haiek | inork | norbaitek | denek
+nexos: eta | edo | baina | ala | ezen | baldin | ez

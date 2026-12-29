@@ -1,0 +1,663 @@
+# Palabras inglesas y marcas, como se dicen en cada idioma (véase `extranjerismos.rs`).
+# palabra	es	de	fr	it	pt
+# es: reescrita con la ortografía española. Las demás, en el alfabeto fonético que usa
+# `transcripcion`. Vacío: se lee con las reglas del idioma. En portugués, «ɨ» es la «i» de
+# apoyo que solo se dice en Brasil («stopi») y «ɫ» la «l» final, que en Brasil es «u».
+about	abáut	əbˈaˌwt	abˈawt	abˈawt	abˈawtʃɨ
+access	ákses	ˈɛksɛs	aksˈɛs	ˈakses	ˈaksɛs
+acer	ácer	ˈɛjsʌ	asˈɛʁ	ˈejseɾ	ˈejseɾ
+addon	ádon	ˈɛdɔn	adˈɔn	edˈɔn	ˈɛdɔ̃
+adele	adél	adˈelə	adˈɛl		adˈɛlɨ
+admin	ádmin	ˈɛtmɪn	admˈin	ˈadmin	adʒɨmˈĩ
+airbag	áirbag	ˈɛʁbɛk	ɛʁbˈag	ˈɛɾbeg	ɛɾbˈɛgɨ
+airbnb	erbienbí	ˌɛʁbiɛnbˈi	ɛʁbiɛnbˈi	eɾbienbˈi	ˌɛɾbienbˈi
+airdrop	érdrop	ˈɛʁdʁɔp	ɛʁdʁˈɔp	ˈɛɾdɾop	ɛɾdɾˈɔpɨ
+airplane	érplein	ˈɛʁplɛjn	ɛʁplˈɛn	ˈɛɾplejn	ɛɾplˈejnɨ
+airpods	érpods	ˈɛʁpɔts	ɛʁpˈɔd	ˈɛɾpods	ɛɾpˈɔdʒɨs
+alexa				alˈɛksa	alˈɛksa
+amazon	ámazon	ˈamazɔn	amazˈɔn	ˈamadzon	ˈɑ̃mazɔ̃
+android	ándroid	ˈandʁɔˌjt	ɑ̃dʁɔˈid	ˈandɾojd	ɑ̃dɾˈɔjdʒɨ
+app		ˈɛp			ˈɛpɨ
+apple	ápel	ˈɛpəl		ˈɛpːol	ˈɛpoɫ
+appstore	apstór	ˈɛpstɔʁ	apstˈɔʁ	apstˈɔɾ	ɛpɨstˈɔɾ
+arsenal			aʁsənˈal	ˈaɾsenal	
+assistant	asístant	asˈɪstənt			
+asus			asˈys		
+audacity	audásiti	ɔdˈɛsɪti	odasitˈi	awdˈasiti	awdˈasitʃi
+audible	ódibol	ˈɔdɪbəl	odˈiblə	ˈɔdibol	ˈɔdʒiboɫ
+audio					ˈawdʒiu
+baby	béibi		bɛbˈi	bˈɛbi	bˈejbi
+back	bak	bˈɛk	bˈak	bˈɛk	bˈɛkɨ
+background	bákgraund	bˈɛkgʁaˌwnt	bakgʁˈawnd	bˈɛkgɾawnd	bɛkɨgɾˈawndʒɨ
+backlog	báklog	bˈɛklɔk	baklˈɔg	bˈɛklog	bɛkɨlˈɔgɨ
+backspace	bákspeis	bˈɛkspɛjs	bakspˈɛjs	bˈɛkspejs	bɛkɨspˈejsɨ
+backstage	baksteich	bˈɛkstɛjtʃ	bakstˈɛdʒ	bˈɛkstejdʒ	bɛkɨstˈejdʒɨ
+backup	bákap	bˈɛkap	bakˈœp	bekˈap	bɛkˈapɨ
+bacon	béikon	bˈɛjkən	bekˈɔn	bˈekon	bˈejkɔ̃
+band			bˈɑ̃d	bˈɛnd	bˈɛ̃dʒɨ
+barcode	bárkoud			bˈaɾkod	baɾkˈowdʒɨ
+basic	béisik	bˈɛjsɪk		bˈejzik	bˈejzikɨ
+batman		bˈɛtmɛn		bˈatman	bˈɛtʃɨmɛ̃
+beat	bit			bˈit	bˈitʃɨ
+beckham	békam	bˈɛkəm		bˈɛkam	bˈɛkɑ̃
+benchmark	bénchmark	bˈɛntʃmaʁk	bɛntʃmˈaʁk	bˈɛntʃmaɾk	bɛ̃tʃɨmˈaɾkɨ
+bestseller	bestséler		bɛstsɛlˈœʁ		bɛstʃɨsˈɛleɾ
+beta				bˈɛta	bˈɛta
+beyonce	biyónse	bijˈɔnsɛj	bejɔnsˈe	bijonsˈe	bijɔ̃sˈe
+bezos		bˈezɔs	bezˈos		
+biden	báiden	bˈaˌjdən	bajdˈɛn	bˈajden	bˈajdɛ̃
+bing	bin				bˈĩgɨ
+bitcoin	bítkoin	bˈɪtkɔˌjn	bitkˈɔjn	bˈitkojn	bitʃɨkˈojnɨ
+bitcoins	bítkoins	bˈɪtkɔˌjns	bitkˈɔjn	bˈitkojns	bitʃɨkˈojnɨs
+black		blˈɛk		blˈɛk	blˈɛkɨ
+blockchain	blókchein	blˈɔktʃɛjn	blɔktʃˈɛn	blˈɔktʃejn	blokɨtʃˈejnɨ
+blog		blˈɔk	blˈɔg		
+blogger	blóguer		blɔgˈœʁ	blˈɔgːeɾ	blˈɔgeɾ
+blues	blus		blˈuz		blˈus
+bluesky	blúskai	blˈuskaˌj	bluskˈaj	bluskˈaj	bluskˈaj
+bluetooth	blútuz	blˈutus	blutˈus	blutˈut	blutˈufɨ
+booking	búkin	bˈʊkɪŋ		bˈuking	bˈukĩ
+boot	but		bˈut	bˈut	bˈutʃɨ
+boston		bˈɔstən			bˈɔstɔ̃
+bot			bˈɔt		
+boy	bói	bˈɔˌj	bˈɔj	bˈɔj	bˈɔj
+braille				bɾˈajl	
+brainstorming	bréinstormin		bʁɛnstɔʁmˈiŋ	bɾejnstˈɔɾming	bɾejnstˈɔɾmĩ
+branding	brándin	bʁˈɛndɪŋ	bʁɑ̃dˈiŋ	bɾˈɛnding	bɾˈɛ̃dʒĩ
+brave	bréiv				
+brian	bráyan	bʁˈaˌjən	bʁajˈan	bɾˈajan	bɾˈajɑ̃
+briefing	brífin	bʁˈifɪŋ	bʁifˈiŋ	bɾˈifing	bɾˈifĩ
+broadway	bródwei	bʁˈɔtvɛj	bʁodwˈɛ	bɾˈɔdwej	bɾodʒɨwˈej
+broker	bróker	bʁˈokʌ	bʁokˈœʁ	bɾˈokeɾ	bɾˈowkeɾ
+brooklyn	brúklin	bʁˈʊklɪn	bʁuklˈin	bɾˈuklin	bɾˈuklĩ
+brownie	bráuni	bʁˈaˌwni	bʁawnˈi	bɾˈawni	bɾˈawni
+browser	bráuser		bʁawzˈœʁ	bɾˈawzeɾ	bɾˈawzeɾ
+brunch	branch		bʁˈœnʃ	bɾˈantʃ	bɾˈɑ̃tʃɨ
+bug	bag	bˈak	bˈœg	bˈag	
+bullying	búlin		buliˈiŋ	bˈulːjing	bˈulĩ
+bungalow	bungaló	bˈʊŋgalo			bũgalˈo
+burger	búrguer	bˈœʁgʌ	bœʁgˈœʁ	bˈuɾgeɾ	bˈuɾgeɾ
+burnout	bérnaut	bˈœʁnaˌwt	bœʁnˈawt	bˈɛɾnawt	bɛɾnˈawtʃɨ
+bush			bˈuʃ		bˈuʃɨ
+business	bísnes		biznˈɛs	bˈiznes	bˈiznes
+button	báton		bœtˈɔn	bˈatːon	bˈatɔ̃
+byte	báit		bˈajt	bˈajt	bˈajtʃɨ
+bytes	báits		bˈajt	bˈajts	bˈajtʃɨs
+cache		kˈɛʃ		kˈaʃ	
+callcenter	kolsénter	kˈɔlsɛntʌ	kɔlsɛntˈɛʁ	kolsˈɛnteɾ	koɫsˈɛ̃teɾ
+cambridge	kéimbrich	kˈɛjmbʁɪtʃ	kɑ̃bʁˈidʒ	kˈejmbɾidʒ	kɛ̃bɾˈidʒɨ
+camping	kámpin				kˈɑ̃pĩ
+caps		kˈɛps	kˈaps		
+captcha		kˈɛptʃa		kˈaptʃa	kˈapɨtʃa
+cash	kash	kˈɛʃ	kˈaʃ	kˈɛʃ	kˈɛʃɨ
+cashback	káshbak	kˈɛʃbɛk	kaʃbˈak	kˈɛʃbek	kɛʃɨbˈɛkɨ
+casting	kástin				kˈastʃĩ
+center	sénter	sˈɛntʌ	sɛntˈœʁ	sˈɛnteɾ	sˈɛ̃teɾ
+changelog	chéinchlog	tʃˈɛjndʒlɔk	ʃɛndʒlˈɔg	tʃˈendʒlog	ʃɛ̃dʒɨlˈɔgɨ
+charles	charls	tʃˈaʁls		tʃˈaɾls	
+charter	chárter		ʃaʁtˈɛʁ	tʃˈaɾteɾ	ʃˈaɾteɾ
+chat				tʃˈat	
+chatbot	chátbot	tʃˈɛtbɔt	tʃatbˈɔt	tʃatbˈɔt	ʃatʃɨbˈɔtʃɨ
+chatgpt	chat ye pe té	tʃˌɛtgepetˈe	tʃˌatʒepetˈe	tʃatdʒipitˈi	ʃˌatʃɨʒepetˈe
+chats				tʃˈats	
+checkbox	chékboks		tʃɛkbˈɔks	tʃˈɛkboks	tʃɛkɨbˈɔkɨs
+checkin	chekín	tʃˈɛkɪn	tʃɛkˈin	tʃekˈin	ʃɛkˈĩ
+checkout	chekáut	tʃˈɛkaˌwt	tʃɛkˈawt	tʃekˈawt	ʃɛkˈawtʃɨ
+cheesecake	chískeik	tʃˈiskɛjk	tʃizkˈɛjk	tʃˈizkejk	tʃizkˈejkɨ
+chelsea	chélsi	tʃˈɛlsi	tʃɛlsˈi	tʃˈɛlsi	tʃˈɛɫsi
+chevrolet	chevrolé	ʃˈɛvʁolɛt	ʃəvʁɔlˈɛ	ʃevɾolˈɛ	ʃevɾolˈɛ
+chips				tʃˈips	
+chrome	krom	kʁˈom		kɾˈom	kɾˈomɨ
+citroen	citroén	sˈitʁoən	sitʁɔˈɛn	sˈitɾoen	
+classroom	klásrum	klˈasʁum	klasʁˈum	klˈasɾum	klasɨhˈũ
+claude	klod	klˈot	klˈod	klˈɔd	klˈɔdʒɨ
+click		klˈɪk	klˈik	klˈik	klˈikɨ
+clinton					klˈĩtɔ̃
+clipboard	klípbord	klˈɪpbɔʁt	klipbˈɔʁd	klˈipboɾd	klipɨbˈɔɾdʒɨ
+close	klóus	klˈows		klˈoz	klˈowzɨ
+cloud	kláud	klˈaˌwt	klˈawd	klˈawd	klˈawdʒɨ
+cluster	kláster		klœstˈœʁ	klˈasteɾ	klˈasteɾ
+coach	kóuch		kˈotʃ	kˈotʃ	kˈotʃɨ
+coaching	kóuchin	kˈotʃɪŋ	kotʃˈiŋ	kˈotʃing	kˈowtʃĩ
+cocktail	kóktel				kokɨtˈɛɫ
+code	kóud				kˈowdʒɨ
+cookie	kúki	kˈʊki		kˈuki	kˈuki
+cookies	kúkis	kˈʊkis	kukˈi	kˈukis	kˈukis
+cool	kul				kˈuɫ
+copilot	coupáilot	kˈopaˌjlət	kopilˈot	kopˈajlot	kopˈajlotʃɨ
+copy	kópi	kˈɔpi	kɔpˈi	kˈɔpi	kˈɔpi
+copyright	kópirait	kˈɔpiʁaˌjt	kɔpiʁˈajt		kopihˈajtʃɨ
+country	kántri				kˈɑ̃tɾi
+cowboy	káuboi		kobˈɔj	kawbˈɔj	kawbˈɔj
+coworking	kowórkin	kˈovœʁkɪŋ	kowœʁkˈiŋ	kowˈɔɾking	kowˈɔɾkĩ
+crash				kɾˈɛʃ	kɾˈɛʃɨ
+crew	kru	kʁˈu	kʁˈu	kɾˈu	kɾˈu
+crossfit	krósfit	kʁˈɔsfɪt	kʁɔsfˈit	kɾˈɔsfit	kɾosfˈitʃɨ
+crowdfunding	kraudfándin	kʁˈaˌwtfandɪŋ	kʁawdfœndˈiŋ	kɾawdfˈanding	kɾawdʒɨfˈɑ̃dʒĩ
+cupcake	kápkeik	kˈapkɛjk	kœpkˈɛjk	kapkˈejk	kapɨkˈejkɨ
+cursor		kˈœʁzʌ			
+dallas	dálas	dˈɛləs	dalˈas		
+dashboard	dáshbord	dˈɛʃbɔʁt	daʃbˈɔʁd	dˈɛʃboɾd	dɛʃbˈɔɾdʒɨ
+deadline	dédlain	dˈɛtlaˌjn	dɛdlˈajn	dˈɛdlajn	dɛdʒɨlˈajnɨ
+debian	débian	dˈebjan	debjˈan	dˈɛbjan	dˈɛbjɑ̃
+debug	dibág	dibˈak	debˈœg		
+deep	dip	dˈip	dˈip	dˈip	dʒˈipɨ
+deepseek	dípsik	dˈipsik	dipsˈik	dˈipsik	dʒipɨsˈikɨ
+default	difólt	difˈɔlt	defˈɔlt	defˈɔlt	
+defender		difˈɛndʌ	defɛndˈœʁ	defˈɛndeɾ	
+delete	dilít	dilˈit	dilˈit	dilˈit	
+denver	dénver	dˈɛnvʌ	dɛnvˈɛʁ		dˈɛ̃veɾ
+derby	dérbi	dˈœʁbi	dɛʁbˈi	dˈɛɾbi	dˈɛɾbi
+design	disáin			dezˈajn	dʒizˈajnɨ
+designer	disáiner		dizajnˈœʁ	dezˈajneɾ	dʒizˈajneɾ
+desktop	désktop		dɛsktˈɔp		
+dialog	dáialog		djalˈɔg	dˈajalog	
+directories	diréctoris			diɾˈɛktoɾis	dʒiɾˈɛktoɾis
+directory	diréctori			diɾˈɛktoɾi	dʒiɾˈɛktoɾi
+discord	dískord		diskˈɔʁd	dˈiskoɾd	
+disney	dísnei		diznˈɛ		dʒˈiznej
+display	displéi	dɪsplˈɛj		displˈej	dʒisplˈej
+domain	doméin	domˈɛjn		domˈejn	domˈejnɨ
+down	dáun		dˈawn	dˈawn	dˈawnɨ
+download	dáunloud		dawnlˈod	dawnlˈod	dawnlˈodʒɨ
+downloader	daunlóuder	dˈaˌwnlowdʌ	dawnlodˈœʁ	dawnlˈodeɾ	dawnlˈodeɾ
+drag		dʁˈɛk			dɾˈɛgɨ
+drive	dráiv		dʁˈajv		dɾˈajvɨ
+driver	dráiver		dʁajvˈœʁ		dɾˈajveɾ
+drone	dron	dʁˈon			
+drones	drones	dʁˈons			
+drop				dɾˈɔp	dɾˈɔpɨ
+dropbox	drópboks	dʁˈɔpbɔks	dʁɔpbˈɔks	dɾˈɔpboks	dɾopɨbˈɔkɨs
+dumping	dámpin			dˈamping	dˈɑ̃pĩ
+duplex	dúpleks				
+earth	erz	ˈœʁs	ˈœʁs	ˈɛɾt	ˈɛɾtʃɨ
+ebay	íbei	ˈibɛj	ibˈɛ	ibˈej	ibˈej
+ebook	íbuk	ˈibʊk	ibˈuk	ˈibuk	ibˈukɨ
+ebooks	íbuks	ˈibʊks	ibˈuk	ˈibuks	ibˈukɨs
+echo					
+ecommerce	ikómers	ˈikɔmœʁs	ikɔmˈɛʁs	ikˈomeɾs	ikˈɔmeɾsɨ
+edge	ech	ˈɛtʃ		ˈɛdʒ	ˈɛdʒɨ
+eleven	iléven	ilˈɛvən	ilɛvˈɛn	ilˈɛven	ilˈɛvɛ̃
+eloquence	élokuens	ˈɛləkvəns		ˈɛlokwens	elokwˈɛ̃sɨ
+email	iméil	ˈimɛjl	imˈɛjl	imˈejl	imˈejɫ
+emoji		emˈodʒi			
+enter	énter				ˈɛ̃teɾ
+escape		ɛskˈɛjp		eskˈejp	
+espeak	ispík	ˈispik	ispˈik	ˈispik	ispˈikɨ
+excel	éksel	ˈɛksəl		ˈɛksel	eksˈɛɫ
+exit	éksit	ˈɛksɪt	ɛgzˈit	ˈɛgzit	ˈɛgzitʃɨ
+explorer	eksplórer	ɛksplˈoʁʌ	ɛksplɔʁˈœʁ	eksplˈɔɾeɾ	eksplˈɔɾeɾ
+facebook	féisbuk	fˈɛjsbʊk	fɛjsbˈuk	fˈejsbuk	fejsbˈukɨ
+fake	féik	fˈɛjk	fˈɛjk	fˈejk	fˈejkɨ
+feature	fícher	fˈitʃʌ	fitʃˈœʁ	fˈitʃeɾ	fˈitʃeɾ
+feed	fid	fˈit	fˈid	fˈid	fˈidʒɨ
+feedback	fídbak			fidbˈɛk	fidʒɨbˈɛkɨ
+file	fáil	fˈaˌjl		fˈajl	fˈajlɨ
+files	fáils	fˈaˌjls		fˈajls	fˈajlɨs
+find	fáind		fˈajnd	fˈajnd	fˈajndʒɨ
+fire	fáier	fˈaˌjʌ	fˈajʁ	fˈajeɾ	fˈajeɾ
+firefox	fáirfoks	fˈaˌjʌfɔks	fajʁfˈɔks	fˈajɾfoks	fajɾfˈɔkɨs
+firestick	fáierstik	fˈaˌjʌstɪk	fajʁstˈik	fajeɾstˈik	fajeɾstʃˈikɨ
+firewall	fáirwol	fˈaˌjʌvɔl	fajʁwˈɔl	fˈajɾwol	fajɾwˈɔɫ
+firmware	fírmwer		fiʁmwˈɛʁ	fˈiɾmweɾ	fiɾmɨwˈɛɾ
+fitness	fítnes			fˈitnes	fˈitʃɨnes
+flash				flˈɛʃ	flˈɛʃɨ
+focus			fɔkˈys		fˈɔkus
+folder	fólder		fɔldˈœʁ		fˈoɫdeɾ
+follower	fólower		fɔlowˈœʁ	fˈɔlːoweɾ	fˈɔloweɾ
+foobar	fúbar	fˈubɑʁ	fubˈaʁ	fˈubaɾ	fubˈaɾ
+fortnite	fórtnait	fˈɔʁtnaˌjt	fɔʁtnˈajt	fˈɔɾtnajt	foɾtʃɨnˈajtʃɨ
+frame	fréim		fʁˈɛjm	fɾˈejm	fɾˈejmɨ
+framework	fréimwork	fʁˈɛjmvœʁk	fʁɛjmwˈœʁk	fɾˈejmwoɾk	fɾejmɨwˈɔɾkɨ
+freak	frik			fɾˈik	fɾˈikɨ
+free	fri	fʁˈi		fɾˈi	fɾˈi
+freedom	frídom	fʁˈidəm	fʁidˈɔm	fɾˈidom	fɾˈidɔ̃
+freelance	frílans	fʁˈilɛns	fʁilˈɑ̃s	fɾˈilans	fɾilˈɑ̃sɨ
+freelancer	frilánser	fʁˈilɛnsʌ	fʁilɑ̃sˈœʁ	fɾˈilanseɾ	fɾilˈɑ̃seɾ
+friday	fráidei	fʁˈaˌjdɛj	fʁajdˈɛ	fɾˈajdej	fɾˈajdej
+funk	fank			fˈank	fˈɑ̃kɨ
+galaxy	gálaksi	gˈɛlɛksi	galaksˈi	gˈalaksi	gˈalaksi
+game	guéim	gˈɛjm	gˈɛjm	gˈejm	gˈejmɨ
+gamepad	guéimpad	gˈɛjmpɛt	gɛjmpˈad	gejmpˈɛd	gejmɨpˈɛdʒɨ
+gameplay	guéimplei	gˈɛjmplɛj	gɛjmplˈɛ	gˈejmplej	gejmɨplˈej
+gamer	guéimer	gˈɛjmʌ	gɛjmˈœʁ	gˈejmeɾ	gˈejmeɾ
+gaming	guéimin	gˈɛjmɪŋ	gɛjmˈiŋ	gˈejming	gˈejmĩ
+gates	guéits	gˈɛjts		gˈejts	gˈejtʃɨs
+gemini	yémini	dʒˈɛmini	dʒeminˈi	dʒˈɛmini	ʒˈemini
+george	yorch	dʒˈɔʁtʃ		dʒˈɔɾdʒ	dʒˈɔɾdʒɨ
+gigabyte	jígabait		ʒigabˈajt	dʒˈigabajt	ʒigabˈajtʃɨ
+gin	yin	dʒˈɪn	dʒˈin	dʒˈin	ʒˈĩ
+girl	guerl	gˈœʁl	gˈœʁl	gˈɛɾl	gˈɛɾɫ
+girls	guerls	gˈœʁls	gˈœʁl	gˈɛɾls	gˈɛɾɫs
+github	guítjab	gˈɪthap	gitˈœb	gˈitab	gitʃɨhˈabɨ
+gitlab	guítlab	gˈɪtlɛp	gitlˈab	gˈitlab	gitʃɨlˈɛbɨ
+gmail	yiméil	dʒˈimɛjl	dʒimˈɛjl	dʒimˈejl	dʒimˈejɫ
+google	gúguel	gˈugəl	gugˈœl	gˈugol	gˈugoɫ
+gospel	góspel				gˈɔspeɫ
+grunge	granch	gʁˈantʃ		gɾˈandʒ	gɾˈɑ̃dʒɨ
+hacker	jáker	hˈɛkʌ	akˈœʁ		hˈakeɾ
+hamburger	jambúrguer		ɑ̃buʁgˈœʁ	ambˈuɾgeɾ	hambˈuɾgeɾ
+happy	jápi	hˈɛpi	apˈi	ˈɛpːi	hˈɛpi
+hardware	járdwer		aʁdwˈɛʁ		haɾdwˈɛɾ
+harris	járris	hˈɛʁɪs		ˈaɾis	hˈɛɾis
+harry	járri	hˈɛʁi		ˈɛɾːi	hˈɛɾi
+hashtag	jáshtag	hˈɛʃtɛk	aʃtˈag		hɛʃtˈɛgɨ
+headset	jédset	hˈɛtsɛt	ɛdsˈɛt	ˈɛdset	hɛdʒɨsˈɛtʃɨ
+heavy	jévi	hˈɛvi	evˈi	ˈɛvi	hˈɛvi
+hello	jeló	hɛlˈo	ɛlˈo	elːˈo	helˈow
+help	jelp	hˈɛlp	ˈɛlp	ˈɛlp	hˈɛɫpɨ
+helpdesk	jélpdesk	hˈɛlpdɛsk	ɛlpdˈɛsk	ˈɛlpdesk	hɛɫpɨdˈɛskɨ
+hertz	jerts				
+hifi	jáifai	hˈaˌjfaˌj	ifˈi	ajfˈaj	hajfˈaj
+hiphop	jípjop	hˈɪphɔp	ipˈɔp	ˈipop	hipɨhˈɔpɨ
+history	jístori			ˈistoɾi	hˈistoɾi
+hit	jit	hˈɪt	ˈit		hˈitʃɨ
+hits	jits		ˈit		hˈitʃɨs
+hobby	jóbi				hˈɔbi
+hockey	jókei	hˈɔki	ɔkˈɛ	ˈɔkej	hˈɔkej
+holding	jóldin			ˈɔlding	hˈoɫdʒĩ
+hollywood	jóliwud	hˈɔlivʊt		ˈɔlːivud	hˈɔliwudʒɨ
+holmes	jolms	hˈowms	ˈɔlms	ˈolms	hˈoɫmɨs
+home	jóum	hˈowm		ˈom	hˈɔmɨ
+hooligan	júligan	hˈulɪgən	uligˈan	ˈuligan	hˈuligɑ̃
+host	jost	hˈowst	ˈost		hˈɔstʃɨ
+hosting	jóstin		ostˈiŋ		hˈɔstʃĩ
+hotdog	jótdog	hˈɔtdɔk	ɔtdˈɔg	otdˈɔg	hotʃɨdˈɔgɨ
+hotmail	jótmeil	hˈɔtmɛjl	ɔtmˈɛjl	ˈɔtmejl	hotʃɨmˈejɫ
+hotspot	jótspot	hˈɔtspɔt	ɔtspˈɔt		hotʃɨspˈɔtʃɨ
+house	jáus	hˈaˌws	ˈaws	ˈaws	hˈawzɨ
+houston	jiúston	hjˈustən	justˈɔn	jˈuston	hjˈustɔ̃
+huawei	wáwei	hˈuavaˌj	wawˈɛj	wˈawej	
+hyundai			jundˈaj		
+icloud	áiklaud	ˈaˌjklaˌwt	ajklˈawd	ajklˈawd	ajklˈawdʒɨ
+imac	áimak	ˈaˌjmɛk	ajmˈak	ajmˈɛk	ajmˈɛkɨ
+indie	índi	ˈɪndi	indˈi	ˈindi	ˈĩdʒi
+influencer	influénser	ˈɪnfluənsʌ	ɛ̃flyɑ̃sˈœʁ	influˈɛnseɾ	ĩfluˈɛ̃seɾ
+insert		ɪnsˈœʁt			
+insider	insáider	ˈɪnsaˌjdʌ	ɛ̃sajdˈœʁ	insˈajdeɾ	ĩsˈajdeɾ
+instagram	ínstagram	ˈɪnstagʁam		ˈinstagɾam	ĩstagɾˈɑ̃ˌw
+install	instól	ɪnstˈɔl	ɛ̃stˈɔl	instˈɔl	ĩstˈɔɫ
+intel				ˈintel	
+interface		ˈɪntʌfˌɛjs		ˈinteɾfejs	
+internet		ˈɪntʌnɛt			
+ios	ái o ese	ˌaˌjoˈɛs	jˌoˈɛs	ioˈɛsːe	iˌoˈɛsɨ
+ipad	áipad	ˈaˌjpɛt	ajpˈad	ˈajpad	ajpˈɛdʒɨ
+iphone	áifon	ˈaˌjfon	ajfˈɔn	ˈajfon	ajfˈɔnɨ
+ipod	áipod	ˈaˌjpɔt	ajpˈɔd	ˈajpod	ajpˈɔdʒɨ
+itunes	aitiúns	ˈaˌjtjuns	ajtˈyn	ajtjˈuns	ajtˈunɨs
+jack	yak	dʒˈɛk	dʒˈak	dʒˈɛk	dʒˈɛkɨ
+jackson	yákson	dʒˈɛksən	dʒaksˈɔn	dʒˈɛkson	dʒˈɛksɔ̃
+jam	yam	dʒˈɛm	dʒˈam	dʒˈɛm	dʒˈɛ̃
+james	yéims	dʒˈɛjms	dʒˈɛms	dʒˈejms	dʒˈejmɨs
+jason	yéison	dʒˈɛjsən	dʒɛzˈɔn	dʒˈejson	dʒˈejzɔ̃
+java				dʒˈava	
+javascript	yavaskrípt	jˈɑvaskʁɪpt		dʒavaskɾˈipt	ʒˌavaɨskɾˈipɨtʃɨ
+jaws	yos	dʒˈɔs	dʒˈoz	dʒˈɔs	dʒˈɔs
+jazz	yas			dʒˈɛz	dʒˈɛs
+jeans	yins				dʒˈĩs
+jennifer	yénifer	dʒˈɛnifʌ	dʒɛnifˈɛʁ	dʒˈɛnifeɾ	dʒˈenifeɾ
+jessica	yésica	jˈɛsika	dʒesikˈa		
+jet	yet			dʒˈɛt	
+job	yob				dʒˈɔbɨ
+jogging	yóguin			dʒˈɔgːing	dʒˈɔgĩ
+john	yon				dʒˈɔ̃
+joystick	yóistik	dʒˈɔˌjstɪk	dʒɔjstˈik	dʒˈɔjstik	
+json	yéison	dʒˈɛjsən	dʒizˈɔn	dʒˈejson	dʒˈejzɔ̃
+justin	yástin	dʒˈastɪn		dʒˈastin	dʒˈastʃĩ
+ketchup	kétchup		kɛtʃˈœp	kˈɛtʃap	kɛtʃˈupɨ
+kevin		kˈɛvɪn	kevˈin	kˈɛvin	kˈɛvĩ
+key	ki	kˈi	kˈi	kˈi	kˈi
+keyboard	kíbord	kˈibɔʁt	kibˈɔʁd	kˈiboɾd	kibˈɔɾdʒɨ
+kilobyte	kílobait		kilobˈajt	kˈilobajt	kilobˈajtʃɨ
+kindle	kíndel	kˈɪndəl	kindˈœl	kˈindol	kˈĩdoɫ
+laptop	láptop	lˈɛptɔp	laptˈɔp	lˈɛptop	lɛpɨtˈɔpɨ
+launcher	láuncher	lˈɔntʃʌ	lontʃˈœʁ	lˈɔntʃeɾ	lˈɔ̃tʃeɾ
+layout	léiaut		lɛjˈawt	lˈejawt	lejˈawtʃɨ
+learning	lérnin	lˈœʁnɪŋ	lœʁnˈiŋ	lˈɛɾning	lˈɛɾnĩ
+leasing	lísin			lˈizing	lˈizĩ
+leggings	léguins		lɛgˈins	lˈɛgːings	lˈɛgĩs
+lenovo			lenɔvˈo		lenˈovu
+lifting	líftin				lˈiftʃĩ
+light	láit	lˈaˌjt	lˈajt	lˈajt	lˈajtʃɨ
+like	láik	lˈaˌjk	lˈajk	lˈajk	lˈajkɨ
+link			lˈink		
+linkedin	línkedin	lɪŋktˈɪn	linkdˈin	linkdˈin	
+links			lˈink		
+linux	línuks			lˈinuks	lˈinukɨs
+live	láiv		lˈajv	lˈajv	lˈajvɨ
+liverpool	líverpul	lˈɪvʌpul		lˈiveɾpul	lˈiveɾpuɫ
+login	lóguin		lɔgˈin	lˈɔgːin	logˈĩ
+logout	lógaut	lˈɔgaˌwt	lɔgˈawt	logˈawt	logˈawtʃɨ
+look	luk			lˈuk	lˈukɨ
+love	lav	lˈaf	lˈœv	lˈav	lˈɔvɨ
+macbook	mákbuk	mˈɛkbʊk	makbˈuk	mˈɛkbuk	mɛkbˈukɨ
+machine	mashín	məʃˈin		maʃˈin	maʃˈinɨ
+macos	makoése	mˌɛkoˈɛs	mˌakoˈɛs	mekoˈɛsːe	mˌɛkoˈɛsɨ
+mail	méil	mˈɛjl		mˈejl	mˈejɫ
+mainstream	méinstrim	mˈɛjnstʁim	mɛnstʁˈim	mˈejnstɾim	mejnɨstɾˈĩ
+management	mánayment	mˈɛnɪdʒmənt		mˈanadʒment	mˈɛnedʒɨmɛ̃tʃɨ
+manager	mánayer			mˈanadʒeɾ	mˈɛnedʒeɾ
+manchester	mánchester	mˈɛntʃɛstʌ	mɑ̃ʃɛstˈɛʁ	mˈantʃesteɾ	mˈɑ̃ʃesteɾ
+manhattan	manjátan	mɛnhˈɛtən			mɑ̃hˈatɑ̃
+maps		mˈɛps		mˈaps	mˈapɨs
+marketing	márketin	mˈaʁkətɪŋ			mˈaɾketʃĩ
+marvel	márvel	mˈaʁvəl		mˈaɾvel	mˈaɾveɫ
+mary	méri			mˈɛɾi	mˈɛɾi
+mastercard	másterkard		mastœʁkˈaʁd		
+media					mˈɛdʒia
+meet	mit	mˈit	mˈit	mˈit	mˈitʃɨ
+meeting	mítin			mˈiting	mˈitʃĩ
+megabyte	mégabait		megabˈajt	mˈɛgabajt	mɛgabˈajtʃɨ
+memory	mémori			mˈɛmoɾi	mˈɛmoɾi
+mentoring	méntorin		mɛntɔʁˈiŋ		mɛ̃tˈɔɾĩ
+menu	menú			menˈu	
+merchandising	merchandáisin	mˈœʁtʃəndaˌjzɪŋ	mɛʁʃɑ̃dajzˈiŋ	meɾtʃandˈajzing	mɛɾʃɑ̃dʒˈajzĩ
+messenger	mésenyer	mˈɛsəndʒʌ	mɛsɛndʒˈœʁ	mˈesːendʒeɾ	mesˈɛ̃dʒeɾ
+miami		majˈɛmi		majˈami	majˈɑ̃mi
+michael	máikel		majkˈœl	mˈajkol	mˈajkoɫ
+microsoft	mícrosoft	mˈaˌjkʁosɔft			mˌajkɾozˈɔftʃɨ
+minecraft	máinkraft	mˈaˌjnkʁaft	majnkʁˈaft	mˈajnkɾaft	majnɨkɾˈɛftʃɨ
+mobbing	móbin	mˈɔbɪŋ			mˈɔbĩ
+mobile	móbail	mobˈilə			
+mode	móud				
+modem	módem				
+mouse	máus	mˈaˌws	mˈawz		mˈawzɨ
+mozilla	mozíla	motsˈɪla	mɔzilˈa	modzˈilːa	mozˈila
+muffin	máfin	mˈafɪn	mœfˈin	mˈafːin	mˈafĩ
+music	miúsik	mjˈuzɪk	mjuzˈik	mjˈuzik	mjˈuzikɨ
+musichall	miúsikjol	mjˈuzɪkhˌɔl	myzikˈɔl	mjˈuzikol	mjˈuzikɔɫ
+musk	mask	mˈask	mˈœsk	mˈask	mˈaskɨ
+narrator	narréitor	nɛʁˈɛjtʌ		naɾˈejtoɾ	naɾˈejtoɾ
+netflix	nétfliks	nˈɛtflɪks		nˈɛtfliks	
+networking	nétworkin	nˈɛtvœʁkɪŋ	nɛtwœʁkˈiŋ	nˈɛtwoɾking	nɛtʃɨwˈɔɾkĩ
+new	niú		njˈu		njˈu
+news	niús		njˈuz		njˈus
+newsletter	niúsleter		njuzlɛtˈœʁ	njuzlˈɛtːeɾ	njuzlˈɛteɾ
+next	nekst	nˈɛkst	nˈɛkst	nˈɛkst	nˈɛkɨstʃɨ
+night	náit	nˈaˌjt	nˈajt	nˈajt	nˈajtʃɨ
+nintendo			nintɛndˈo		
+notebook	nóutbuk	nˈowtbʊk		nˈotbuk	notʃibˈukɨ
+numlock	námlok	nˈamlɔk	nœmlˈɔk	namlˈɔk	
+nvidia	envídia	ɛnvˈidja	nvidjˈa	envˈidja	ɛ̃vˈidʒia
+office	ófis			ˈɔfis	ˈɔfisɨ
+offline	ofláin		ɔflˈajn	ofːlˈajn	oflˈajnɨ
+ok	okéi				okˈej
+okay	okéi	okˈɛj	ɔkˈɛ	okˈɛj	okˈej
+onedrive	wandráiv	vˈandʁaˌjf	wandʁˈajv	wandɾˈajv	wɑ̃dɾˈajvɨ
+onenote	wannóut	vˈannowt	wannˈot	wannˈot	wɑ̃nˈowtʃɨ
+online	onláin		ɔnlˈajn	onlˈajn	ɔ̃lˈajnɨ
+openai	openéiái	ˌopənɛjˈaˌj	ɔpɛnaˈi	openejˈaj	openejˈaj
+opera		ˈopəʁa	ɔpeʁˈa		
+outfit	áutfit	ˈaˌwtfɪt	awtfˈit	ˈawtfit	awtʃɨfˈitʃɨ
+outlet	áutlet	ˈaˌwtlɛt	awtlˈɛt	ˈawtlet	ˈawtlɛtʃɨ
+outlook	áutluk		awtlˈuk	ˈawtluk	awtlˈukɨ
+outsourcing	autsórsin	ˈaˌwtsɔʁsɪŋ	awtsuʁsˈiŋ	awtsˈɔɾsing	awtsˈɔɾsĩ
+oxford	óksford	ˈɔksfɔʁt			ˈɔksfoɾdʒɨ
+packaging	pákayin	pˈɛkɪdʒɪŋ	pakadʒˈiŋ	pˈɛkedʒing	pˈɛkedʒĩ
+page		pˈɛjtʃ		pˈejdʒ	pˈejdʒɨ
+parking	párkin				pˈaɾkĩ
+party					pˈaɾtʃi
+password	pásword	pˈasvœʁt	paswˈɔʁd	pˈasːwoɾd	pˈaswoɾdʒɨ
+paste	péist		pˈɛjst		pˈejstʃɨ
+pay	péi	pˈɛj		pˈej	pˈej
+paypal	péipal	pˈɛjpɛl		pejpˈal	pejpˈaɫ
+peeling	pílin			pˈiling	pˈilĩ
+peugeot	peyó	pøʒˈo		pedʒˈo	peʒˈo
+photoshop	fótoshop	fˈotoʃɔp	fˌɔtɔʃˈɔp	fˈotoʃop	fotoʃˈɔpɨ
+pinterest	pínterest	pˈɪntəʁɛst	pintœʁˈɛst	pˈinteɾest	pˈĩteɾestʃɨ
+pixar	píksar			pˈiksaɾ	pˈiksaɾ
+pixel	píksel				pˈikseɫ
+play	pléi			plˈej	plˈej
+playback	pléibak	plˈɛjbɛk	plɛbˈak	plˈejbek	plejbˈɛkɨ
+player	pléyer		plɛjˈœʁ	plˈejeɾ	plˈejeɾ
+playlist	pléilist	plˈɛjlɪst		plˈejlist	plejlˈistʃɨ
+playstation	pleistéishon	plˈɛjstɛjʃən	plɛstɛʃˈɔn	plejstˈejʃon	plejstˈejʃɔ̃
+playstore	pleistór	plˈɛjstɔʁ	plɛstˈɔʁ	plejstˈɔɾ	plejstˈɔɾ
+please	plis	plˈis	plˈiz	plˈiz	plˈizɨ
+plugin	pláguin	plˈagɪn	plœgˈin	plagˈin	plugˈĩ
+podcast	pódkast	pˈɔtkast			pˌɔdʒɨkˈɛstʃɨ
+podcaster	podkáster	pˈɔtkastʌ	pɔdkastˈœʁ	podkˈasteɾ	podʒɨkˈɛsteɾ
+pokemon	pókemon	pˈokemɔn	pokemˈɔn	pˈɔkemon	pˈɔkemɔ̃
+popup	pópap	pˈɔpap	pɔpˈœp	pˈɔpap	popˈapɨ
+potter	póter		pɔtˈɛʁ		pˈɔteɾ
+powerbank	páuerbank	pˈaˌwʌbɛŋk	pawœʁbˈɑ̃k	pˈaweɾbank	paweɾbˈɑ̃kɨ
+powerpoint	páuerpoint		pawœʁpˈɔjnt	pˈaweɾpojnt	pˌaweɾpˈojntʃɨ
+powershell	páuershel	pˈaˌwʌʃɛl	pawœʁʃˈɛl	pˈaweɾʃel	paweɾʃˈɛɫ
+premium	prémium				pɾˈemiũ
+preview	privíu	pʁˈivju	pʁivjˈu	pɾivjˈu	pɾivjˈu
+prime	práim	pʁˈaˌjm			pɾˈajmɨ
+print			pʁˈint		
+prompt		pʁˈɔmpt	pʁˈɔmpt		pɾˈɔ̃pɨtʃɨ
+proxy					pɾˈɔksi
+pub	pab		pˈyb	pˈab	pˈabɨ
+pullover	pulóver		pylɔvˈɛʁ		pulˈoveɾ
+punk				pˈank	pˈɑ̃kɨ
+python	páiton	pˈaˌjtɔn		pˈajton	pˈajtɔ̃
+ranking	ránkin	ʁˈɛŋkɪŋ	ʁankˈiŋ	ɾˈɛnking	hˈɑ̃kĩ
+rap		ʁˈɛp	ʁˈap	ɾˈɛp	hˈɛpɨ
+rating	réitin		ʁɛtˈiŋ	ɾˈejting	hˈejtʃĩ
+rave	réiv	ʁˈɛjf		ɾˈejv	hˈejvɨ
+reader	ríder	ʁˈidʌ	ʁidˈœʁ	ɾˈideɾ	hˈideɾ
+readme	rídmi	ʁˈitmi	ʁidmˈi	ɾˈidmi	hidʒɨmˈi
+reality	riáliti	ʁiˈɛlɪti	ʁealitˈi	ɾeˈaliti	hiˈɛlitʃi
+reaper	ríper	ʁˈipʌ	ʁipˈœʁ	ɾˈipeɾ	hˈipeɾ
+reddit	rédit	ʁˈɛdɪt	ʁɛdˈit		hˈɛdʒitʃɨ
+reel	ril	ʁˈil	ʁˈil	ɾˈil	hˈiɫ
+refresh	rifrésh	ʁifʁˈɛʃ	ʁifʁˈɛʃ	ɾifɾˈɛʃ	hifɾˈɛʃɨ
+release	rilís	ʁilˈis	ʁilˈiz	ɾilˈis	hilˈizɨ
+remake	riméik		ʁimˈɛk	ɾimˈejk	himˈejkɨ
+renault	renó			ɾenˈo	henˈo
+repository	reposítori			ɾepˈɔzitoɾi	hepˈɔzitoɾi
+reset	risét	ʁisˈɛt	ʁizˈɛt	ɾizˈɛt	hizˈɛtʃɨ
+restart	ristárt	ʁistˈaʁt	ʁistˈaʁt	ɾistˈaɾt	histˈaɾtʃɨ
+return	ritérn	ʁitˈœʁn	ʁitˈœʁn	ɾitˈɛɾn	hitˈɛɾnɨ
+retweet	ritwít	ʁitvˈit	ʁətwˈit	ɾitwˈit	hetwˈitʃɨ
+review	riviú	ʁivjˈu	ʁəvjˈu	ɾivjˈu	hivjˈu
+richard	ríchard			ɾˈitʃaɾd	hˈitʃaɾdʒɨ
+rihanna	riána				
+ringtone	ríntoun	ʁˈɪŋtown	ʁiŋtˈon	ɾˈington	hĩgɨtˈownɨ
+roaming	róumin	ʁˈowmɪŋ	ʁomˈiŋ	ɾˈoming	hˈowmĩ
+robert	róbert				hˈɔbeɾtʃɨ
+root	rut	ʁˈut	ʁˈut	ɾˈut	hˈutʃɨ
+round	ráund	ʁˈaˌwnt	ʁˈawnd	ɾˈawnd	hˈawndʒɨ
+router	rúter			ɾˈuteɾ	hˈuteɾ
+rugby	rágbi	ʁˈakbi	ʁygbˈi	ɾˈagbi	hˈugbi
+running	ránin	ʁˈanɪŋ	ʁœnˈiŋ	ɾˈanːing	hˈanĩ
+ryan	ráyan	ʁˈaˌjən	ʁajˈan	ɾˈajan	hˈajɑ̃
+sale		sˈɛjl			sˈejɫ
+samsung	sámsung		samsˈuŋ		
+sandwich	sándwich	zˈɛntvɪtʃ	sɑ̃dwˈitʃ	sˈɛndwitʃ	sˈɑ̃dwiʃɨ
+save	séiv	sˈɛjf	sˈɛjv	sˈejv	sˈejvɨ
+scanner	eskáner				ɨskˈɑ̃neɾ
+scotch	eskóch	skˈɔtʃ	skˈɔtʃ	skˈɔtʃ	ɨskˈɔtʃɨ
+screen	eskrín		skʁˈin	skɾˈin	ɨskɾˈĩ
+screenreader	eskrinríder	skʁˈinʁidʌ	skʁinʁidˈœʁ	skɾinɾˈideɾ	ɨskɾĩhˈideɾ
+screenshot	eskrínshot	skʁˈinʃɔt	skʁinʃˈɔt	skɾˈinʃot	ɨskɾĩʃˈɔtʃɨ
+script	eskrípt				ɨskɾˈipɨtʃɨ
+scroll	eskról	skʁˈol		skɾˈol	ɨskɾˈoɫ
+search	serch	sˈœʁtʃ	sˈœʁtʃ	sˈɛɾtʃ	sˈɛɾtʃɨ
+seattle	siátel	siˈɛtəl	sjatˈœl	sjˈatol	siˈɛtoɫ
+selfie	sélfi	sˈɛlfi		sˈɛlfi	sˈɛɫfi
+server	sérver		sɛʁvˈœʁ		sˈɛɾveɾ
+settings	sétins			sˈɛtːings	sˈɛtʃĩs
+setup	sétap	sˈɛtap	sɛtˈœp	sˈɛtap	setˈapɨ
+sex				sˈɛks	
+sexy				sˈɛksi	sˈɛksi
+shakespeare	shéikspir	ʃˈɛjkspiʁ		ʃˈekspiɾ	ʃˈejkspiɾ
+sharepoint	shérpoint	ʃˈɛʁpɔˌjnt	ʃɛʁpˈɔjnt	ʃˈɛɾpojnt	ʃɛɾpˈojntʃɨ
+sheets	shits	ʃˈits	ʃˈits	ʃˈits	ʃˈitʃɨs
+shell	shel				ʃˈɛɫ
+sheriff	shérif		ʃeʁˈif		ʃeɾˈifɨ
+sherlock	shérlok	ʃˈœʁlɔk		ʃˈɛɾlok	ʃˈɛɾlokɨ
+shift			ʃˈift		ʃˈiftʃɨ
+shop			ʃˈɔp		ʃˈɔpɨ
+shopping	shópin				ʃˈɔpĩ
+short		ʃˈɔʁt	ʃˈɔʁt		ʃˈɔɾtʃɨ
+shorts		ʃˈɔʁts	ʃˈɔʁt		ʃˈɔɾtʃɨs
+show				ʃˈow	ʃˈow
+showroom	shóurum	ʃˈoʁum	ʃoʁˈum	ʃˈowɾum	ʃowhˈũ
+sidebar	sáidbar	sˈaˌjtbɑʁ	sajdbˈaʁ	sˈajdbaɾ	sajdʒɨbˈaɾ
+signal				sˈiɲal	sˈignaɫ
+single	sínguel	sˈɪŋgəl	singˈœl	sˈingol	sˈĩgoɫ
+siri					sˈiɾi
+sitcom	sítkom	sˈɪtkɔm	sitkˈɔm	sˈitkom	sitʃɨkˈɔ̃
+skype	eskáip	skˈaˌjp	skˈajp	skˈajp	ɨskˈajpɨ
+slack	eslák	slˈɛk		zlˈɛk	ɨslˈɛkɨ
+slide	esláid	slˈaˌjt	slˈajd	zlˈajd	ɨzlˈajdʒɨ
+slider	esláider	slˈaˌjdʌ	slajdˈœʁ	zlˈajdeɾ	ɨzlˈajdeɾ
+slides	esláids	slˈaˌjts	slˈajd	zlˈajds	ɨzlˈajdʒɨs
+smart	esmárt		smˈaʁt		
+smartphone	esmárfon	smˈaʁtfon		zmaɾtfˈon	zmaɾtʃɨfˈɔnɨ
+smartwatch	esmárwoch	smˈaʁtvɔtʃ	smaʁtwˈɔtʃ	zmˈaɾtwotʃ	zmaɾtʃɨwˈɔtʃɨ
+smoothie	esmúdi	smˈusi	smuzˈi	zmˈuti	ɨzmˈutʃi
+snack	esnák			znˈɛk	ɨsnˈɛkɨ
+snapchat	esnápchat	snˈɛptʃɛt	snaptʃˈat	znˈaptʃat	ɨsnɛpɨʃˈatʃɨ
+snapdragon	esnapdrágon	snˈɛpdʁɛgən	snapdʁagˈɔn	znapdɾˈagon	ɨsnɛpɨdɾˈagɔ̃
+snowboard	esnóubord	snˈowbɔʁt	snobˈɔʁd	znˈobord	ɨsnowbˈɔɾdʒɨ
+software	sófwer	zˈɔftvɛʁ	sɔftwˈɛʁ		softʃɨwˈɛɾ
+sony					sˈɔni
+sorry	sóri	zˈɔʁi	sɔʁˈi	sˈɔɾːi	sˈɔhi
+soul			sˈol	sˈol	sˈoɫ
+soundtrack	sáundtrak	sˈaˌwnttʁɛk	sawndtʁˈak	sˈawndtɾek	sawndʒɨtɾˈɛkɨ
+source	sors	sˈɔʁs		sˈɔɾs	sˈɔɾsɨ
+space	espéis	spˈɛjs	spˈɛjs	spˈejs	ɨspˈejsɨ
+spam	espám	spˈɛm			ɨspˈɑ̃
+speech	espích			spˈitʃ	ɨspˈitʃɨ
+spiderman	espáiderman	spˈaˌjdʌmɛn	spajdœʁmˈan	spˈajdeɾman	ɨspajdeɾmˈɛ̃
+spoiler	espóiler	spˈɔˌjlʌ	spɔjlˈœʁ	spˈɔjleɾ	ɨspˈojleɾ
+spotify	espótifai	spˈɔtifaˌj	spɔtifˈaj	spˈɔtifaj	ɨspotʃifˈaj
+spray	espréi				ɨspɾˈej
+sprint	esprín	ʃpʁˈɪnt	spʁˈint	spɾˈint	ɨspɾˈĩtʃɨ
+stalker	estóker	stˈɔkʌ	stɔkˈœʁ	stˈɔlkeɾ	ɨstˈɔkeɾ
+stalking	estókin	stˈɔkɪŋ	stɔkˈiŋ	stˈɔlking	ɨstˈɔkĩ
+stand	estánd		stˈɑ̃d	stˈɛnd	ɨstˈɑ̃dʒɨ
+standard	estándard				ɨstˈɑ̃daɾdʒɨ
+standby	estándbai		stɑ̃dbˈaj	stˈɛndbaj	ɨstɑ̃dʒɨbˈaj
+start	estárt		stˈaʁt		ɨstˈaɾtʃɨ
+startup	estártap	stˈaʁtap	staʁtˈœp	staɾtˈap	ɨstaɾtˈapɨ
+states	estéits	stˈɛjts	stˈɛjts	stˈejts	ɨstˈejtʃɨs
+steam	estím	stˈim	stˈim	stˈim	ɨstʃˈĩ
+stereo	estéreo	stˈeʁeo	steʁeˈo		ɨstˈɛɾiu
+steve	estív	stˈif	stˈiv	stˈiv	ɨstˈivɨ
+steven	estíven		stivˈɛn	stˈiven	ɨstˈivɛ̃
+sticker	estíker		stikˈœʁ		ɨstʃˈikeɾ
+stock	estók				ɨstˈɔkɨ
+stop	estóp				ɨstˈɔpɨ
+store	estór	stˈɔʁ		stˈɔɾ	ɨstˈɔɾ
+stories	estóris	stˈɔʁis		stˈɔɾis	ɨstˈɔɾis
+story	estóri			stˈɔɾi	ɨstˈɔɾi
+stream	estrím	stʁˈim	stʁˈim	stɾˈim	ɨstɾˈĩ
+streamer	estrímer	stʁˈimʌ	stʁimˈœʁ	stɾˈimeɾ	ɨstɾˈimeɾ
+streaming	estrímin	stʁˈimɪŋ		stɾˈiming	ɨstɾˈimĩ
+street	estrít	stʁˈit	stʁˈit	stɾˈit	ɨstɾˈitʃɨ
+stress	estrés				ɨstɾˈɛsɨ
+studio	estúdio				ɨstˈudʒiu
+style	estáil	stˈaˌjl		stˈajl	ɨstˈajlɨ
+superman	súperman	zˈupʌmɛn		sˈupeɾman	supeɾmˈɛ̃
+surf			sˈœʁf	sˈɛɾf	sˈuɾfɨ
+sweatshirt	swétshert	svˈɛtʃœʁt	swɛtʃˈœʁt	swˈɛtʃeɾt	swɛtʃɨʃˈɛɾtʃɨ
+swing	swin			swˈing	
+swipe	swáip	svˈaˌjp	swˈajp	swˈajp	swˈajpɨ
+switch				swˈitʃ	swˈitʃɨ
+sync	sink	sˈɪŋk		sˈink	sˈĩkɨ
+synthesizer	sinzesáiser	zˈɨntəsaˌjzʌ	sɛ̃tezajzˈœʁ	sintesˈajzeɾ	sĩtezˈajzeɾ
+tab		tˈɛp			tˈɛbɨ
+tablet	táblet	tˈɛblət	tablˈɛt		tˈablɛtʃɨ
+talkback	tókbak	tˈɔkbɛk	tɔkbˈak	tˈɔlkbek	tˈɔkbɛkɨ
+tap					tˈɛpɨ
+target	tárguet	tˈaʁgət	taʁgˈɛt	tˈaɾget	tˈaɾgetʃɨ
+team	tim		tˈim		tʃˈĩ
+teams	tims		tˈims	tˈims	tʃˈĩs
+techno	tékno				tˈɛkɨnu
+teenager	tinéiyer	tˈinɛjdʒʌ	tinɛdʒˈœʁ	tinˈejdʒeɾ	tʃinˈejdʒeɾ
+telegram	télegram	tˈelegʁam	telegʁˈam	tˈɛlegɾam	telegɾˈɑ̃ˌw
+template	témpleit	tˈɛmplɛjt	tɛmplˈɛt	tˈɛmplejt	tɛ̃plˈejtʃɨ
+terabyte	térabait	tˈeʁabaˌjt	teʁabˈajt	tˈɛɾabajt	tɛɾabˈajtʃɨ
+tesla			teslˈa		
+texas					tˈɛksas
+thread	zred	tʁˈɛt	tʁˈɛd	tɾˈɛd	tɾˈɛdʒɨ
+threads	zreds	tʁˈɛts	tʁˈɛdz	tɾˈɛds	tɾˈɛdʒɨs
+thriller	tríler		tʁilˈœʁ		tɾˈileɾ
+thunderbird	zánderberd	sˈandʌbœʁt	sœndœʁbˈœʁd	tˈandeɾbeɾd	tɑ̃deɾbˈɛɾdʒɨ
+ticket	tíket				tʃˈiketʃɨ
+tiktok	tíktok	tˈɪktɔk		tiktˈɔk	
+tiktoker	tiktóker	tˈɪktɔkʌ	tiktɔkˈœʁ	tiktˈɔkeɾ	tʃikɨtˈɔkeɾ
+timeline	táimlain	tˈaˌjmlaˌjn	tajmlˈajn	tˈajmlajn	tajmɨlˈajnɨ
+timer	táimer	tˈaˌjmʌ	tajmˈœʁ	tˈajmeɾ	tˈajmeɾ
+toast		tˈost	tˈost	tˈɔst	tˈowstʃɨ
+token			tokˈɛn	tˈɔken	tˈowkɛ̃
+tool	tul	tˈul	tˈul	tˈul	tˈuɫ
+toolbar	túlbar	tˈulbɑʁ		tˈulbaɾ	tuɫbˈaɾ
+tools	tuls	tˈuls	tˈul	tˈuls	tˈuɫs
+touch	tach	tˈatʃ	tˈœtʃ	tˈatʃ	tˈatʃɨ
+touchpad	táchpad	tˈatʃpɛt	tœtʃpˈad	tatʃpˈɛd	tatʃɨpˈɛdʒɨ
+touchscreen	táchskrin	tˈatʃskʁin	tœtʃskʁˈin	tatʃskɾˈin	tatʃɨskɾˈĩ
+town	táun	tˈaˌwn	tˈawn	tˈawn	tˈawnɨ
+trackpad	trákpad	tʁˈɛkpɛt		tɾakpˈɛd	tɾɛkɨpˈɛdʒɨ
+trader	tréider	tʁˈɛjdʌ	tʁɛdˈœʁ	tɾˈejdeɾ	tɾˈejdeɾ
+trading	tréidin	tʁˈɛjdɪŋ	tʁɛdˈiŋ	tɾˈejding	tɾˈejdʒĩ
+trailer	tráiler		tʁɛlˈœʁ	tɾˈejleɾ	tɾˈejleɾ
+trekking	trékin	tʁˈɛkɪŋ	tʁɛkˈiŋ	tɾˈɛkːing	tɾˈɛkĩ
+trend			tʁˈɛnd		
+trending	tréndin		tʁɛndˈiŋ		tɾˈɛ̃dʒĩ
+trump	tramp	tʁˈamp	tʁˈœmp	tɾˈamp	tɾˈɑ̃pɨ
+tumblr	támbler	tˈamblʌ	tœmblˈœʁ	tˈambleɾ	tˈɑ̃bleɾ
+tweet	twit	tvˈit	twˈit	twˈit	twˈitʃɨ
+twitch				twˈitʃ	twˈitʃɨ
+twitter	twíter		twitˈœʁ	twˈitːeɾ	twˈiteɾ
+uber	úber		ybˈɛʁ		ˈubeɾ
+ubuntu			ubuntˈu		ubˈũtu
+underground	ándergraund	ˈandʌgʁaˌwnt	œndœʁgʁˈawnd	ˈandeɾgɾawnd	ˌɑ̃deɾgɾˈawndʒɨ
+undo	andú	andˈu	œndˈu	andˈu	ɑ̃dˈu
+united	yunáited	junˈaˌjtɪt	junajtˈɛd	junˈajted	junˈajtedʒɨ
+unix	únix			jˈuniks	jˈunikɨs
+up	ap	ˈap			ˈapɨ
+update	ápdeit		œpdˈɛjt	apdˈejt	apdˈejtʃɨ
+upgrade	ápgreid	ˈapgʁɛjt	œpgʁˈɛjd	apgɾˈejd	apgɾˈejdʒɨ
+upload	áploud	ˈaplowt	œplˈod	aplˈod	aplˈodʒɨ
+user	yúser	jˈuzʌ		jˈuzeɾ	jˈuzeɾ
+username	yúserneim	jˈuzʌnɛjm	juzœʁnˈɛjm	jˈuzeɾnejm	juzeɾnˈejmɨ
+video		vˈideo	videˈo		vˈidʒiu
+videogame	vídeogueim		videogˈɛjm	videogˈejm	vˌidʒiugˈejmɨ
+view	viú	vjˈu	vjˈu	vjˈu	vjˈu
+vocalizer	vocaláiser	vˈokəlaˌjzʌ	vɔkalajzˈœʁ	vokalˈajzeɾ	vokalˈajzeɾ
+voice	vóis	vˈɔˌjs	vˈɔjs	vˈɔjs	vˈɔjsɨ
+voiceover	vóisouver	vˈɔˌjsovʌ	vɔjsovˈœʁ	vojsˈoveɾ	vojsˈoveɾ
+volkswagen				fˈɔlksvagen	voɫkswˈagɛ̃
+wallet	wólet	vˈɔlət	wɔlˈɛt	wˈɔlːet	wˈɔletʃɨ
+warner	wárner		waʁnˈœʁ	wˈaɾneɾ	wˈaɾneɾ
+washington	wáshinton			wˈɔʃington	wˈɔʃĩtɔ̃
+watt				vˈat	
+webcam	wébkam	vˈɛpkɛm	wɛbkˈam	wˈebkam	wɛbɨkˈɑ̃
+website	wébsait		wɛbsˈajt	wˈebsajt	wɛbɨsˈajtʃɨ
+weekend	wíkend	vˈikɛnt		wikˈɛnd	wikˈɛ̃dʒɨ
+west				wˈɛst	
+western				wˈɛsteɾn	wˈɛsteɾnɨ
+whatsapp	wátsap	vˈɔtsɛp	watsˈap	wotsˈap	watzˈapɨ
+whisky				wˈiski	wˈiski
+widget	wíyet	vˈɪdʒət		wˈidʒet	wˈidʒetʃɨ
+wifi	wífi	vˈaˌjfaˌj		wajfˈaj	wajfˈaj
+wikipedia			wikipedjˈa		wˌikipˈɛdʒia
+william	wíliam	vˈɪljəm		wˈiljam	wˈiliɑ̃
+winamp	wínamp	vˈɪnɛmp	winˈamp	wˈinamp	winˈɑ̃pɨ
+window	wíndou	vˈɪndow	windˈo	wˈindow	wˈĩdow
+windows	wíndous		windˈoz		wˈĩdows
+winrar	wínrar	vˈɪnʁɑʁ	winʁˈaʁ	wˈinɾaɾ	wĩhˈaɾ
+winzip	wínzip	vˈɪntsɪp	winzˈip	wˈindzip	wĩzˈipɨ
+wireless	wáirles	vˈaˌjʌləs	wajʁlˈɛs	wˈajɾles	wˈajɾeles
+wizard	wízard	vˈɪzʌt	wizˈaʁd	wˈidzaɾd	wˈizaɾdʒɨ
+word		vˈœʁt			wˈɔɾdʒɨ
+wordpress	wórdpres	vˈœʁtpʁɛs		wˈɔɾdpɾes	woɾdʒɨpɾˈɛsɨ
+workshop	wórkshop	vˈœʁkʃɔp	wœʁkʃˈɔp	wˈɔɾkʃop	woɾkɨʃˈɔpɨ
+world	wórld	vˈœʁlt	wˈœʁld	wˈɔɾld	wˈɔɾɫdʒɨ
+wow	wau	vˈaˌw	wˈaw	wˈaw	wˈaw
+xbox	éksboks	ˈɛksbɔks	iksbˈɔks	ˈiksboks	ʃizbˈɔkɨs
+xiaomi	shaómi	ʃˈaˌwmi	ʃaɔmˈi	ʃaˈomi	ʃaˈɔmi
+yahoo	yajú	jahˈu	jaˈu	jaˈu	jahˈu
+yes		jˈɛs	jˈɛs	jˈɛs	jˈɛs
+york					jˈɔɾkɨ
+youtube	yutúb	jˈutjup		jutˈub	jutˈubɨ
+youtuber	yutúber	jˈutjubʌ	jutybˈœʁ	jutˈubeɾ	jutˈubeɾ
+zoom	zum	zˈum		dzˈum	zˈũ
+zoomtext	zúmtekst	zˈumtɛkst	zumtˈɛkst	dzˈumtekst	zumtˈɛkstʃɨ
+zuckerberg	zákerberg		zykɛʁbˈɛʁg	dzˈakeɾbeɾg	zˈukeɾbɛɾgɨ

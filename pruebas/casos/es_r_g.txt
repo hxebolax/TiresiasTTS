@@ -1,0 +1,59 @@
+# Casos dirigidos de erre y ge en español: frase<TAB>palabra objetivo.
+La cara de Ana.	cara
+Mira la hora.	hora
+El toro es grande.	toro
+Quiero una pera.	pera
+Compró un loro verde.	loro
+Es muy caro.	caro
+Lo dijo María.	María
+El coro canta bien.	coro
+Sube el muro.	muro
+Tira la pelota.	tira
+Pero no quiero.	pero
+Para aquí, por favor.	para
+Tres tristes tigres.	tres
+Hace frío hoy.	frío
+Abre la puerta.	abre
+El libro es grande.	libro
+Un trozo de pan.	trozo
+La cabra come hierba.	cabra
+Es de cristal.	cristal
+El precio sube.	precio
+Gracias por venir.	gracias
+El dragón vuela.	dragón
+El árbol es alto.	árbol
+La carta llegó ayer.	carta
+Color verde claro.	verde
+Tengo que comer.	comer
+Voy a hablar contigo.	hablar
+Cierra la puerta.	puerta
+El viernes vuelvo.	viernes
+Compra carne fresca.	carne
+Es muy tarde.	tarde
+Hay que girar aquí.	girar
+Un mar azul.	mar
+El perro ladra.	perro
+La rosa es roja.	rosa
+Un carro rápido.	carro
+El río baja lleno.	río
+La tierra es redonda.	tierra
+El lago es azul.	lago
+Bebo agua fría.	agua
+Mi amigo llegó tarde.	amigo
+Hay que pagar la cuenta.	pagar
+El tren llega pronto.	llega
+Estoy seguro de eso.	seguro
+Quiero algo dulce.	algo
+El camino es largo.	largo
+El gato duerme.	gato
+Una goma verde.	goma
+La guerra acabó.	guerra
+Tengo mucha sed.	tengo
+Juega al fútbol.	juega
+Hago la cena.	hago
+El fuego quema.	fuego
+Sigue recto.	sigue
+Una gota de agua.	gota
+Me gusta el queso.	gusta
+Es un mago famoso.	mago
+Lugar tranquilo.	lugar

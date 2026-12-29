@@ -1,0 +1,63 @@
+Tiresias TTS para Linux
+=======================
+
+Una voz clara y rápida para Orca y para cualquier programa que hable con Speech
+Dispatcher. Funciona sin conexión.
+
+Instalar
+  Debian, Ubuntu y derivadas: use el paquete .deb.
+      sudo apt install ./tiresias-tts_VERSION_amd64.deb
+  Las demás distribuciones, desde esta carpeta:
+      sudo ./instalar.sh
+  Después cierre la sesión y vuelva a entrar.
+
+Probar
+      spd-say -o tiresias -l es "Hola, soy Tiresias"
+
+Usarla en Orca
+  Abra las preferencias de Orca (Insert+Espacio), vaya a la pestaña Voz y elija
+  «tiresias» en «Sintetizador». En «Persona» están las diez voces.
+
+Ajustes
+  Para todo el equipo: /etc/tiresias/ajustes.txt
+  Solo para usted: ~/.config/tiresias/ajustes.txt
+  Diccionario propio: ~/.config/tiresias/diccionario.txt, con líneas «palabra=cómo suena».
+
+Quitar
+  sudo apt remove tiresias-tts, o bien: sudo ./instalar.sh quitar
+
+Hace falta Speech Dispatcher 0.11 o posterior.
+
+
+Tiresias TTS for Linux
+======================
+
+A clear, fast voice for Orca and for any program that speaks through Speech
+Dispatcher. It works offline.
+
+Install
+  Debian, Ubuntu and derivatives: use the .deb package.
+      sudo apt install ./tiresias-tts_VERSION_amd64.deb
+  Other distributions, from this folder:
+      sudo ./instalar.sh
+  Then log out and in again.
+
+Try it
+      spd-say -o tiresias -l en "Hello, I am Tiresias"
+
+Use it in Orca
+  Open the Orca preferences (Insert+Space), go to the Voice tab and choose
+  "tiresias" as the speech synthesizer. The ten voices are under "Person".
+
+Settings
+  For the whole computer: /etc/tiresias/ajustes.txt
+  Only for you: ~/.config/tiresias/ajustes.txt
+  Your own dictionary: ~/.config/tiresias/diccionario.txt, with "word=how it sounds" lines.
+
+Remove
+  sudo apt remove tiresias-tts, or: sudo ./instalar.sh quitar
+
+Speech Dispatcher 0.11 or later is needed.
+
+Licencia / License: GPL-2.0-or-later
+https://github.com/hxebolax/TiresiasTTS

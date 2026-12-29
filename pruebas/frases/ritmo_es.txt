@@ -1,0 +1,32 @@
+# Frases para medir duraciones y ritmo (pruebas/referencia/ritmo.py).
+# Son las que dice a diario un lector de pantalla.
+El complemento se ha instalado correctamente.
+¿Quieres guardar los cambios antes de salir?
+Documentos, carpeta, tres de doce.
+Aceptar, botón.
+Cancelar, botón.
+Nombre de usuario, cuadro de edición, en blanco.
+Recordar la contraseña, casilla de verificación, no marcada.
+Archivo, menú.
+Guardar como, puntos suspensivos.
+Escritorio, lista.
+Papelera de reciclaje, uno de ocho.
+Bandeja de entrada, veintitrés mensajes sin leer.
+Página cargada.
+Enlace visitado, política de privacidad.
+Encabezado de nivel dos, últimas noticias.
+La descarga ha terminado; puedes abrir el archivo.
+Hay tres opciones: copiar, mover o eliminar.
+No se ha podido conectar con el servidor.
+Batería al cuarenta y dos por ciento, cargando.
+Son las diez y cuarto de la mañana.
+Si cierras esta ventana, perderás todo lo que no hayas guardado, así que piénsalo bien.
+El perro corre por el parque todas las mañanas.
+Mi hermana compró un coche rojo muy barato.
+¿Dónde está la biblioteca?
+Mayúsculas activadas.
+Barra de herramientas, formato, negrita, botón conmutable, no pulsado.
+Cuando llegues a casa, llama a tu madre, que está preocupada.
+Buscar, cuadro combinado, contraído.
+Volumen, deslizador, cincuenta por ciento.
+El texto seleccionado se ha copiado al portapapeles.

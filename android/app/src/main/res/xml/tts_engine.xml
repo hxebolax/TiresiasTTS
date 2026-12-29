@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declara el motor de voz y la pantalla de ajustes que abre Android desde «Salida de texto a voz» -->
+<tts-engine xmlns:android="http://schemas.android.com/apk/res/android"
+	android:settingsActivity="es.tiresias.tts.interfaz.PrincipalActivity" />

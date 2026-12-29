@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	SPDX-License-Identifier: GPL-2.0-or-later
+	Copyright (C) 2026 Héctor J. Benítez Corredera
+
+	Español: idioma por defecto de la app. El inglés está en values-en.
+	Fichero generado en orden alfabético: cadenas, plurales y listas.
+	Los nombres ajuste_<clave>, resumen_<clave>, opciones_<clave> y categoria_<grupo> se buscan por nombre
+	para los parámetros que enumera el motor: no los renombres.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+	<string name="app_name" translatable="false">Tiresias TTS</string>
+	<string name="abrir_ajustes_voz">Abrir los ajustes de texto a voz de Android</string>
+	<string name="aceptar">Aceptar</string>
+	<string name="acerca_autor" tools:ignore="TypographyDashes,TypographyOther">Copyright (C) 2026 Héctor J. Benítez Corredera.\n\nTiresias TTS es software libre: puedes redistribuirlo y modificarlo bajo los términos de la Licencia Pública General de GNU, publicada por la Free Software Foundation, en su versión 2 o, si lo prefieres, en cualquier versión posterior (GPL-2.0-or-later).\n\nSe distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de comerciabilidad o de adecuación a un propósito particular. Consulta la Licencia Pública General de GNU para más detalles: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</string>
+	<string name="acerca_licencias">Unicode CLDR: los nombres de los emojis y de los símbolos proceden de Unicode CLDR (Common Locale Data Repository), copyright © 1991–2026 Unicode, Inc., y se usan bajo la licencia Unicode License v3 (Unicode-3.0): https://www.unicode.org/license.txt\n\nAndroidX (Jetpack): bibliotecas core, appcompat, activity, fragment, lifecycle, recyclerview y preference, copyright © The Android Open Source Project, bajo la licencia Apache 2.0.\n\nMaterial Components for Android, copyright © Google LLC, bajo la licencia Apache 2.0.\n\nKotlin y kotlinx.coroutines, copyright © JetBrains s.r.o., bajo la licencia Apache 2.0.\n\nLa biblioteca nativa incluye las cajas de Rust jni, jni-sys, combine, cesu8, bytes, memchr, log, cfg-if y thiserror, bajo las licencias MIT o Apache 2.0.\n\nLicencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0</string>
+	<string name="acerca_privacidad">Tiresias TTS funciona por completo sin conexión. La aplicación no pide ningún permiso, ni siquiera el de Internet, así que no puede enviar nada: el texto que lee, tus ajustes y tu diccionario no salen nunca del dispositivo.</string>
+	<string name="acerca_titulo_autor">Autor y licencia</string>
+	<string name="acerca_titulo_licencias">Avisos de terceros</string>
+	<string name="acerca_titulo_privacidad">Privacidad</string>
+	<string name="acerca_titulo_versiones">Versión</string>
+	<string name="acerca_versiones">Tiresias TTS, versión %1$s.\nMotor de voz, versión %2$s.</string>
+	<string name="ajuste_abreviaturas">Lectura del texto</string>
+	<string name="ajuste_aspereza">Rugosidad</string>
+	<string name="ajuste_brillo">Agudos</string>
+	<string name="ajuste_cabeza">Tamaño de cabeza</string>
+	<string name="ajuste_caracter_sonido">Carácter del sonido</string>
+	<string name="ajuste_cifras_largo">Un número es largo a partir de estas cifras</string>
+	<string name="ajuste_claridad">Claridad de las consonantes</string>
+	<string name="ajuste_deletreo_fonetico">Deletreo fonético (alfa, bravo, charlie)</string>
+	<string name="ajuste_enfasis">Énfasis</string>
+	<string name="ajuste_entonacion">Entonación</string>
+	<string name="ajuste_extranjerismos">Leer las palabras inglesas y las marcas como se dicen</string>
+	<string name="ajuste_forzar_idioma">Hablar siempre en el idioma predeterminado</string>
+	<string name="ajuste_frecuencia_muestreo">Frecuencia de muestreo</string>
+	<string name="ajuste_graves">Graves</string>
+	<string name="ajuste_idioma">Idioma predeterminado</string>
+	<string name="ajuste_lectura_emojis">Emojis</string>
+	<string name="ajuste_marcas_palabra">Avisar de cada palabra a las aplicaciones</string>
+	<string name="ajuste_modo_pausas">Pausas</string>
+	<string name="ajuste_numeros">Lectura de números</string>
+	<string name="ajuste_pausa_coma_ms">Pausa tras una coma</string>
+	<string name="ajuste_pausa_frase_ms">Pausa al final de la frase</string>
+	<string name="ajuste_personaje">Voz</string>
+	<string name="ajuste_potenciador">Potenciador de velocidad</string>
+	<string name="ajuste_preguntas">Entonación de las preguntas</string>
+	<string name="ajuste_puntuacion">Nivel de puntuación</string>
+	<string name="ajuste_repeticiones">Contar los símbolos y emojis repetidos</string>
+	<string name="ajuste_respetar_tono">Respetar el tono del sistema</string>
+	<string name="ajuste_respetar_velocidad">Respetar la velocidad del sistema</string>
+	<string name="ajuste_soplo">Soplo</string>
+	<string name="ajuste_tension">Tensión de la voz</string>
+	<string name="ajuste_tono">Tono</string>
+	<string name="ajuste_velocidad">Velocidad</string>
+	<string name="ajuste_velocidad_deletreo">Velocidad del deletreo</string>
+	<string name="ajuste_volumen">Volumen</string>
+	<string name="anadir_entrada">Añadir entrada</string>
+	<string name="aumentar_uno">Aumentar 1</string>
+	<string name="ayuda_campo_palabra">La palabra tal como se escribe.</string>
+	<string name="ayuda_campo_se_dice">Escríbela como debe sonar.</string>
+	<string name="borrar">Borrar</string>
+	<string name="borrar_x">Borrar %1$s</string>
+	<string name="boton_idioma">Idioma: %1$s</string>
+	<string name="boton_pausas">Pausas: %1$s</string>
+	<string name="boton_personaje">Voz: %1$s</string>
+	<string name="campo_palabra">Palabra</string>
+	<string name="campo_se_dice">Se dice</string>
+	<string name="cancelado">Cancelado</string>
+	<string name="cancelar">Cancelar</string>
+	<string name="cargar_perfil">Cargar este perfil</string>
+	<string name="categoria_deletreo">Deletreo</string>
+	<string name="categoria_numeros_palabras">Texto y números</string>
+	<string name="categoria_otros">Otros parámetros</string>
+	<string name="categoria_pausas">Pausas</string>
+	<string name="categoria_personaje_por_idioma">Voz preferida para cada idioma</string>
+	<string name="categoria_ritmo">Velocidad</string>
+	<string name="categoria_simbolos">Puntuación y emojis</string>
+	<string name="categoria_sonido">Sonido</string>
+	<string name="categoria_timbre">Timbre</string>
+	<string name="categoria_tono">Tono y entonación</string>
+	<string name="configuracion_exportada">Los ajustes, el diccionario y los perfiles se han guardado en el fichero.</string>
+	<string name="configuracion_importada">Configuración importada</string>
+	<string name="confirmar_borrar_entrada">¿Borrar la entrada «%1$s» del diccionario?</string>
+	<string name="confirmar_borrar_perfil">¿Borrar el perfil «%1$s»?</string>
+	<string name="confirmar_importar_configuracion">Al importar, todos los ajustes actuales, el diccionario y los perfiles guardados se sustituyen por los del fichero. ¿Continuar?</string>
+	<string name="confirmar_restablecer">Todos los ajustes volverán a sus valores iniciales. El diccionario y los perfiles guardados se conservan. ¿Restablecer?</string>
+	<string name="confirmar_restablecer_pantalla">Los ajustes de esta pantalla volverán a sus valores iniciales. ¿Restablecer?</string>
+	<string name="confirmar_sustituir_perfil">Ya hay un perfil llamado «%1$s». ¿Sustituirlo por los ajustes actuales?</string>
+	<string name="copiado">Copiado</string>
+	<string name="decir">Decir</string>
+	<string name="decir_muestra">Decir texto de muestra</string>
+	<string name="deshacer">Deshacer</string>
+	<string name="deshecho">Deshecho</string>
+	<string name="detener">Detener</string>
+	<string name="diccionario_entradas">Entradas</string>
+	<string name="diccionario_vacio">El diccionario está vacío. Usa «Añadir entrada» para enseñar a la voz cómo decir una palabra.</string>
+	<string name="diccionario_vacio_exportar">El diccionario está vacío: no hay nada que exportar.</string>
+	<string name="disminuir_uno">Disminuir 1</string>
+	<string name="editar_entrada">Editar entrada</string>
+	<string name="elegir_idioma">Idioma</string>
+	<string name="elegir_personaje">Voz</string>
+	<string name="entrada_borrada">Entrada %1$s borrada</string>
+	<string name="entrada_guardada">Entrada %1$s guardada</string>
+	<string name="error_escribir_fichero">No se ha podido escribir el fichero. Comprueba que hay espacio libre y elige otra carpeta.</string>
+	<string name="error_formato_configuracion">Este fichero no es una copia de la configuración de Tiresias. Elige un fichero creado con «Exportar toda la configuración a un fichero».</string>
+	<string name="error_leer_fichero">No se ha podido leer el fichero. Comprueba que sigue existiendo y que es un fichero de texto, y vuelve a intentarlo.</string>
+	<string name="error_nombre_perfil" tools:ignore="PluralsCandidate">Escribe un nombre para el perfil, de %1$d caracteres como máximo.</string>
+	<string name="error_palabra_larga" tools:ignore="PluralsCandidate">La palabra es demasiado larga. Usa %1$d caracteres como máximo.</string>
+	<string name="error_palabra_no_valida">La palabra no puede llevar el signo igual ni empezar por almohadilla. Quítalos.</string>
+	<string name="error_palabra_repetida">Ya hay una entrada para esta palabra. Cambia la palabra, o vuelve atrás y edita la que ya existe.</string>
+	<string name="error_palabra_vacia">Escribe la palabra.</string>
+	<string name="error_perfil_repetido">Ya hay un perfil llamado «%1$s». Elige otro nombre.</string>
+	<string name="error_se_dice_largo" tools:ignore="PluralsCandidate">El texto es demasiado largo. Usa %1$d caracteres como máximo.</string>
+	<string name="error_se_dice_vacio">Escribe cómo debe decirse la palabra.</string>
+	<string name="error_sin_ajustes_voz">No se han podido abrir los ajustes de Android desde aquí. Abre tú Ajustes y busca «Salida de texto a voz».</string>
+	<string name="error_sin_selector">Este dispositivo no tiene selector de ficheros, así que no se puede elegir ninguno.</string>
+	<string name="error_texto_vacio">Escribe el texto que quieres oír, o usa «Decir texto de muestra».</string>
+	<string name="error_titulo">No se ha podido hacer</string>
+	<string name="escribir_valor">Escribir el valor exacto</string>
+	<string name="espera_un_momento">Un momento, por favor…</string>
+	<string name="establecer_voz_sistema">Establecer Tiresias como voz del sistema</string>
+	<string name="estado_desconocido">Este dispositivo no indica cuál es la voz del sistema. Compruébalo en los ajustes de salida de texto a voz de Android.</string>
+	<string name="estado_es_predeterminado">Tiresias es la voz del sistema. TalkBack y las demás aplicaciones hablan con ella.</string>
+	<string name="estado_no_es_predeterminado">Tiresias todavía no es la voz del sistema. Abre los ajustes de salida de texto a voz de Android y elige Tiresias como motor preferido.</string>
+	<string name="estado_sin_motor">No se ha podido cargar el motor de voz en este dispositivo, así que Tiresias no puede hablar. Vuelve a instalar la aplicación; si sigue fallando, este dispositivo no es compatible.</string>
+	<string name="exportar_configuracion">Exportar toda la configuración a un fichero</string>
+	<string name="exportar_diccionario">Exportar diccionario a un fichero</string>
+	<string name="guardar_entrada">Guardar entrada</string>
+	<string name="guardar_perfil">Guardar los ajustes actuales como perfil</string>
+	<string name="importar">Importar</string>
+	<string name="importar_configuracion">Importar toda la configuración de un fichero</string>
+	<string name="importar_diccionario">Importar diccionario de un fichero</string>
+	<string name="importar_diccionario_sin_entradas">El fichero no tiene entradas de diccionario. Cada línea debe ser así: palabra=cómo se dice.</string>
+	<string name="nombre_del_perfil">Nombre del perfil</string>
+	<string name="nombre_fichero_configuracion">tiresias-configuracion.json</string>
+	<string name="nombre_fichero_diccionario">tiresias-diccionario.txt</string>
+	<string name="pantalla_restablecida">Ajustes de esta pantalla restablecidos</string>
+	<string name="pausas_personalizadas_donde">Personalizadas (en «Ajustes avanzados de la voz»)</string>
+	<string name="perfil_borrado">Perfil %1$s borrado</string>
+	<string name="perfil_cargado">Perfil %1$s cargado</string>
+	<string name="perfil_detalle">Velocidad %1$d</string>
+	<string name="perfil_detalle_voz">Velocidad %1$d, voz %2$s</string>
+	<string name="perfil_eloquence">Como Eloquence en NVDA</string>
+	<string name="perfil_guardado">Perfil %1$s guardado</string>
+	<string name="perfil_lectura">Lectura: libros y textos largos</string>
+	<string name="perfil_navegacion">Navegación rápida</string>
+	<string name="perfil_principiante">Principiante: lento y claro</string>
+	<string name="perfil_programacion">Programación: toda la puntuación</string>
+	<string name="perfil_renombrado">Perfil renombrado a %1$s</string>
+	<string name="perfiles_guardados">Perfiles guardados</string>
+	<string name="perfiles_vacio">No hay perfiles guardados. Usa «Guardar los ajustes actuales como perfil» para crear uno.</string>
+	<string name="personaje_con_descripcion">%1$s: %2$s</string>
+	<string name="personaje_general">La voz general</string>
+	<string name="personaje_para_idioma">Voz para %1$s</string>
+	<string name="probar_como_se_dice">Oír cómo suena</string>
+	<string name="probar_entrada">Oír la palabra</string>
+	<string name="renombrar_perfil">Renombrar perfil</string>
+	<string name="restablecer">Restablecer</string>
+	<string name="restablecer_fabrica">Restablecer los valores de fábrica</string>
+	<string name="restablecer_pantalla">Restablecer los ajustes de esta pantalla</string>
+	<string name="restablecer_valor">Restablecer el valor inicial, %1$s</string>
+	<string name="restablecido">Valores de fábrica restablecidos</string>
+	<string name="resumen_abreviaturas">Cuánto se desarrolla lo que está escrito en corto. «Tal como está escrito»: «5 km» es «cinco ka eme». «Como Eloquence»: «5 km» es «cinco kilómetros» y «Dr.», «doctor», pero lo técnico se deletrea y «1 GB» es «uno ge be». «Todo desarrollado»: «1 GB» es «un gigabyte».</string>
+	<string name="resumen_aspereza">Añade ronquera a la voz. No puede bajar de la rugosidad propia de la voz.</string>
+	<string name="resumen_brillo">50 es neutro. Súbelos si la voz suena apagada; bájalos si molestan las eses.</string>
+	<string name="resumen_cabeza">Valor absoluto: 50 es una cabeza de tamaño medio. Más alto, la voz es más grande y oscura; más bajo, más pequeña y aguda. Al cambiar de voz se pone en el de la voz nueva.</string>
+	<string name="resumen_caracter_sonido">El color general de la voz. «Rasposo» tiene agudos más brillantes y con más grano. En «Suave», cada sonido resbala hacia el siguiente. «Nítido» añade agudos para buenos auriculares y altavoces. «Rasposo» y «Nítido» solo se notan con una frecuencia de muestreo de 16000 Hz o más.</string>
+	<string name="resumen_cifras_largo">Los números con tantas cifras o más se leen cifra a cifra, y los más cortos, como cantidades. Al cambiarlo, «Lectura de números» pasa a «Números largos, cifra a cifra». Las fechas, las horas, el dinero y los números con separador de miles se leen siempre como lo que son.</string>
+	<string name="resumen_claridad">50 es neutra. Más alta, las consonantes son algo más largas y más fuertes, para que el habla siga siendo clara a velocidades altas. Entre 60 y 80 va bien para leer muy deprisa.</string>
+	<string name="resumen_decir_muestra">Escucha cómo suena la voz con los ajustes actuales.</string>
+	<string name="resumen_deletreo_fonetico">Al deletrear, dice esas palabras en lugar del nombre de las letras. Sirve para distinguir la b de la v o la m de la n.</string>
+	<string name="resumen_enfasis">Cuánto destacan las sílabas tónicas. 50 es neutro.</string>
+	<string name="resumen_entonacion">Cuánto sube y baja el tono al hablar. Es un valor absoluto: con 0 la voz es monótona. Al cambiar de voz se pone en la entonación propia de la voz nueva.</string>
+	<string name="resumen_extranjerismos">Lee «YouTube», «software» u «online» como se dicen en cada idioma. Si se desactiva, se leen con las reglas del idioma, tal como están escritas.</string>
+	<string name="resumen_forzar_idioma">No hace caso del idioma que pidan el sistema y las aplicaciones.</string>
+	<string name="resumen_frecuencia_muestreo">Calidad del sonido. Los valores altos suenan más nítidos y dan algo más de trabajo al dispositivo. El cambio se oye a partir de la frase siguiente.</string>
+	<string name="resumen_graves">50 es neutro. Bájalos si la voz retumba; súbelos si suena delgada en altavoces pequeños.</string>
+	<string name="resumen_idioma">Se usa en la prueba de voz y cuando una aplicación no pide ningún idioma o pide uno que Tiresias no tiene.</string>
+	<string name="resumen_lectura_emojis">Qué hace la voz con los emojis. Sin el tono de piel se oye «mano saludando» en vez de «mano saludando: tono de piel oscuro».</string>
+	<string name="resumen_marcas_palabra">Permite que las aplicaciones de lectura resalten la palabra que suena. Desactívalo si notas que alguna frase se lee de forma extraña.</string>
+	<string name="resumen_modo_pausas">Con «No acortar», las pausas de la puntuación tienen su duración natural, también al final del texto. Con «Acortar todas las pausas» queda solo una separación muy breve y ningún silencio al final. Con «Personalizadas» duran lo que elijas en «Ajustes avanzados de la voz».</string>
+	<string name="resumen_numeros">Con «Como cantidades», 1234 es «mil doscientos treinta y cuatro»; con «Cifra a cifra», «uno dos tres cuatro», y con «Por pares», «doce treinta y cuatro». Con «Números largos, cifra a cifra», 2026 sigue siendo una cantidad, pero de un teléfono se oye cada cifra.</string>
+	<string name="resumen_pausa_coma_ms">La natural es 150 y se acorta al subir la velocidad. Las del punto y coma y los dos puntos cambian en la misma proporción. Al cambiarla, «Pausas» pasa a «Personalizadas».</string>
+	<string name="resumen_pausa_frase_ms">La natural es 400 y se acorta al subir la velocidad. Al cambiarla, «Pausas» pasa a «Personalizadas».</string>
+	<string name="resumen_personaje">Quién habla. Se usa en todos los idiomas que no tengan una voz propia. Al cambiarla, el tono, la entonación, el tamaño de cabeza, la rugosidad y el soplo pasan a ser los de la voz nueva.</string>
+	<string name="resumen_potenciador">Multiplica la velocidad por 1,6, como en IBMTTS. Para quien necesita ir muy rápido.</string>
+	<string name="resumen_preguntas">«Como al hablar»: suben las que se contestan con sí o no, y bajan las que empiezan por palabras como quién o cuándo y las que dan a elegir. «Suben todas»: la voz sube al final de todas, en cualquier idioma. «Como la voz clásica»: suben todas en inglés de Estados Unidos y en alemán, y los demás idiomas preguntan como al hablar.</string>
+	<string name="resumen_puntuacion">Cuántos signos y símbolos se dicen por su nombre en todas las aplicaciones. TalkBack 15 y posteriores tienen además su propia opción, en «Verbosidad».</string>
+	<string name="resumen_repeticiones">Varios símbolos o emojis iguales seguidos se leen una vez y se dice cuántos hay.</string>
+	<string name="resumen_respetar_tono">Deja que Android y TalkBack cambien el tono, por ejemplo en las mayúsculas. Si se desactiva, el tono es siempre el de aquí.</string>
+	<string name="resumen_respetar_velocidad">La velocidad elegida en Android o en TalkBack multiplica la de aquí: con 100 por ciento suena exactamente con la velocidad de Tiresias y con 200 va el doble de rápido. Si se desactiva, solo cuenta la velocidad de Tiresias.</string>
+	<string name="resumen_restablecer_pantalla">Devuelve a su valor inicial solo los ajustes de esta pantalla.</string>
+	<string name="resumen_soplo">Añade aire a la voz; con 100 la voz susurra. No puede bajar del soplo propio de la voz.</string>
+	<string name="resumen_tension">De una voz relajada a una voz tensa y apretada. 50 es neutra.</string>
+	<string name="resumen_tono">Lo grave o aguda que es la voz. Es un valor absoluto: 65 es una voz masculina normal. Al cambiar de voz se pone en el tono propio de la voz nueva.</string>
+	<string name="resumen_velocidad">De 0 a 100, con la misma escala que IBMTTS (Eloquence) en NVDA. Con 10 suena al ritmo de una conversación; con 55, unas tres veces más deprisa.</string>
+	<string name="resumen_velocidad_deletreo">En comparación con la de lectura. Vale para las letras sueltas, también al moverse por caracteres. Con 50 por ciento, las letras duran el doble.</string>
+	<string name="resumen_volumen">Lo fuerte que suena la voz, aparte del volumen del dispositivo. De 92 a 100 sube bastante más, por si suena baja.</string>
+	<string name="se_dice_x">Se dice: %1$s</string>
+	<string name="seccion_acerca">Acerca de Tiresias TTS</string>
+	<string name="seccion_avanzados">Ajustes avanzados de la voz</string>
+	<string name="seccion_ayuda">Ayuda</string>
+	<string name="seccion_diccionario">Diccionario de pronunciación</string>
+	<string name="seccion_lectura">Lectura de símbolos, números y emojis</string>
+	<string name="seccion_perfiles">Perfiles y copia de seguridad</string>
+	<string name="seccion_sistema">Android y TalkBack</string>
+	<string name="seccion_voz">Voz para cada idioma</string>
+	<string name="sustituir">Sustituir</string>
+	<string name="texto_para_decir">Texto para decir</string>
+	<string name="titulo_informacion">Información</string>
+	<string name="titulo_mas_ajustes">Más ajustes</string>
+	<string name="titulo_prueba">Probar la voz</string>
+	<string name="titulo_voz">Voz</string>
+	<string name="titulo_voz_sistema">Voz del sistema</string>
+	<string name="valor_entre">Valor entre %1$d y %2$d</string>
+	<string name="valor_hercios">%1$d Hz</string>
+	<string name="valor_hercios_recomendada">%1$d Hz (recomendada)</string>
+	<string name="valor_milisegundos" tools:ignore="PluralsCandidate">%1$d milisegundos</string>
+	<string name="valor_numero">%1$d</string>
+	<string name="valor_por_ciento" tools:ignore="PluralsCandidate">%1$d por ciento</string>
+	<string name="valor_y_explicacion">%1$s. %2$s</string>
+	<string name="ver_opciones">ver las opciones</string>
+	<string name="version_desconocida">desconocida</string>
+	<string name="volver">Volver</string>
+	<plurals name="entradas_exportadas">
+		<item quantity="one">Se ha guardado %1$d entrada en el fichero.</item>
+		<item quantity="many">Se han guardado %1$d entradas en el fichero.</item>
+		<item quantity="other">Se han guardado %1$d entradas en el fichero.</item>
+	</plurals>
+	<plurals name="entradas_importadas">
+		<item quantity="one">Se ha importado %1$d entrada.</item>
+		<item quantity="many">Se han importado %1$d entradas.</item>
+		<item quantity="other">Se han importado %1$d entradas.</item>
+	</plurals>
+	<plurals name="horas">
+		<item quantity="one">%1$d hora</item>
+		<item quantity="many">%1$d horas</item>
+		<item quantity="other">%1$d horas</item>
+	</plurals>
+	<plurals name="minutos">
+		<item quantity="one">%1$d minuto</item>
+		<item quantity="many">%1$d minutos</item>
+		<item quantity="other">%1$d minutos</item>
+	</plurals>
+	<plurals name="segundos">
+		<item quantity="one">%1$d segundo</item>
+		<item quantity="many">%1$d segundos</item>
+		<item quantity="other">%1$d segundos</item>
+	</plurals>
+	<plurals name="valor_cifras">
+		<item quantity="one">%1$d cifra</item>
+		<item quantity="many">%1$d cifras</item>
+		<item quantity="other">%1$d cifras</item>
+	</plurals>
+	<plurals name="valor_puntos">
+		<item quantity="one">%1$d punto</item>
+		<item quantity="many">%1$d puntos</item>
+		<item quantity="other">%1$d puntos</item>
+	</plurals>
+	<string-array name="manual_textos">
+		<item>Tiresias TTS es una voz para Android: un motor de texto a voz pensado para personas ciegas que usan un lector de pantalla. Responde al instante, se entiende a velocidades muy altas, habla varios idiomas y funciona sin conexión a Internet.</item>
+		<item>En la pantalla principal, pulsa «Establecer Tiresias como voz del sistema». Se abren los ajustes de salida de texto a voz de Android. En «Motor preferido», elige Tiresias TTS. Al volver, la pantalla principal te dice si Tiresias ya es la voz del sistema. Si el botón no abre esos ajustes en tu dispositivo, ve a Ajustes, Accesibilidad, Salida de texto a voz.</item>
+		<item>Cuando Tiresias es la voz del sistema, TalkBack habla con ella. Si TalkBack sigue con la voz anterior, abre los ajustes de TalkBack, entra en «Ajustes de texto a voz» y elige Tiresias TTS como motor preferido también allí. La velocidad que pongas en TalkBack o en Android multiplica la que pongas en Tiresias, y TalkBack puede subir el tono en las mayúsculas. Ambas cosas se pueden desactivar en «Android y TalkBack».</item>
+		<item>Arriba está el estado de la voz del sistema. Después, «Probar la voz»: escribe un texto y pulsa «Decir»; «Detener» lo calla en el acto y «Decir texto de muestra» dice una frase en el idioma elegido. La prueba suena aunque Tiresias no sea la voz del sistema. En «Voz» eliges el idioma y la voz, y ajustas la velocidad, el potenciador de velocidad, el tono, la entonación, el volumen, el tamaño de cabeza, la rugosidad, el soplo y las pausas. Cada cambio se oye en la frase siguiente. Lo demás está en «Más ajustes».</item>
+		<item>Tiresias usa las mismas escalas que el complemento IBMTTS (Eloquence) de NVDA, para que los mismos números den el mismo resultado. La velocidad va de 0 a 100 y recorre el mismo intervalo; el potenciador la multiplica por 1,6. El tono, la entonación, el tamaño de cabeza, la rugosidad y el soplo son valores absolutos: un tono de 65 es el de una voz masculina normal. Al cambiar de voz, esos cinco se colocan en los valores propios de la voz nueva. «Pausas» tiene sus tres opciones, «No acortar», «Acortar solo al final del texto» y «Acortar todas las pausas», que es la inicial, y una más, «Personalizadas». Tiresias empieza con el idioma de tu dispositivo (o en español de España, si no lo tiene), velocidad 55, tono 65, entonación 35, volumen 95, tamaño de cabeza 50, rugosidad 0 y soplo 0. El perfil «Como Eloquence en NVDA» vuelve a esos valores cuando quieras, con la voz Tiresias en español de España.</item>
+		<item>Elige el idioma predeterminado y la voz general, es decir, quién habla. Tiresias trae varias voces, cada una con su carácter: adultas, jóvenes, mayores, un susurro y un robot. También puedes elegir una voz distinta para cada idioma: conserva su carácter, desplazado lo mismo que hayas movido los ajustes respecto a la voz general. Los idiomas y las voces que aparecen son los que tiene el motor instalado.</item>
+		<item>Decide cuánta puntuación se dice, si se leen los emojis y su tono de piel y si se cuentan los símbolos repetidos. «Lectura del texto» tiene tres opciones: «Tal como está escrito», «Como Eloquence», que dice enteras las abreviaturas y medidas corrientes, y «Todo desarrollado». «Lectura de números» los dice como cantidades, cifra a cifra o por pares; con «Números largos, cifra a cifra» solo se separan los de muchas cifras, y tú eliges a partir de cuántas. También puedes dar al deletreo su propia velocidad o usar el deletreo fonético. El aviso de las mayúsculas se elige en TalkBack: abre sus ajustes, entra en «Verbosidad» y busca «Letras mayúsculas».</item>
+		<item>Aquí están todos los ajustes de la voz, por grupos: velocidad, tono y melodía, timbre, pausas, lectura y sonido. Además de los de la pantalla principal, la entonación de las preguntas, el énfasis, el carácter del sonido, los agudos, los graves, la claridad de las consonantes, la tensión y la frecuencia de muestreo. En «Pausas» eliges, en milisegundos, cuánto duran la del final de la frase y la de la coma; al cambiar una, «Pausas» pasa a «Personalizadas». Cada ajuste dice para qué sirve. Al final de la pantalla, «Restablecer los ajustes de esta pantalla» los devuelve a su valor inicial.</item>
+		<item>Decide si Tiresias respeta la velocidad y el tono que piden Android y TalkBack, si habla siempre en el idioma predeterminado, se pida el idioma que se pida, y si avisa a las aplicaciones de cada palabra que suena, para que puedan resaltarla.</item>
+		<item>Un deslizador es una sola parada. TalkBack dice su valor, su nombre y para qué sirve. Desliza hacia arriba o hacia abajo, o usa las teclas de volumen, para cambiarlo de 5 en 5. Las pausas cambian de 50 en 50 milisegundos, y las cifras de un número largo, de una en una. Para afinar, abre el menú de acciones de TalkBack: ahí están «Aumentar 1», «Disminuir 1», «Escribir el valor exacto» y «Restablecer el valor inicial».</item>
+		<item>Enseña a la voz cómo decir una palabra: un nombre, una sigla o una palabra extranjera. «Añadir entrada» pide la palabra y cómo debe sonar, y deja oírla antes de guardar. Toca dos veces una entrada para editarla, oírla o borrarla; las mismas opciones están en el menú de acciones de TalkBack. Desde «Más opciones» puedes importar y exportar el diccionario como un fichero de texto con una línea por entrada: palabra=cómo se dice.</item>
+		<item>Un perfil es un conjunto de ajustes con nombre. Tiresias trae varios de ejemplo: «Como Eloquence en NVDA», para principiantes, para leer libros, para navegar deprisa y para programar. Guarda tus ajustes actuales como perfil y cárgalo cuando quieras; cargar un perfil no cambia el diccionario. Los perfiles y las copias de seguridad de versiones anteriores se traducen solos a los ajustes de ahora. También puedes cambiarle el nombre o borrarlo.</item>
+		<item>En «Perfiles y copia de seguridad», abre «Más opciones». «Exportar toda la configuración a un fichero» guarda los ajustes, el diccionario y los perfiles en un fichero que eliges tú. «Importar toda la configuración de un fichero» los recupera, en este dispositivo o en otro. «Restablecer los valores de fábrica» devuelve todos los ajustes a su valor inicial y conserva el diccionario y los perfiles.</item>
+		<item>Tiresias habla también en la pantalla de bloqueo nada más reiniciar el teléfono, antes de desbloquearlo por primera vez, con la voz y los ajustes que elegiste.</item>
+		<item>Tiresias no pide ningún permiso y no se conecta a Internet. El texto que lee, tus ajustes y tu diccionario no salen del dispositivo.</item>
+	</string-array>
+	<string-array name="manual_titulos">
+		<item>Qué es Tiresias TTS</item>
+		<item>Poner Tiresias como voz del sistema</item>
+		<item>Usarla con TalkBack</item>
+		<item>La pantalla principal</item>
+		<item>Los mismos números que Eloquence en NVDA</item>
+		<item>Voz para cada idioma</item>
+		<item>Lectura de símbolos, números y emojis</item>
+		<item>Ajustes avanzados de la voz</item>
+		<item>Android y TalkBack</item>
+		<item>Los deslizadores con TalkBack</item>
+		<item>Diccionario de pronunciación</item>
+		<item>Perfiles</item>
+		<item>Copia de seguridad</item>
+		<item>Tras reiniciar el teléfono</item>
+		<item>Privacidad</item>
+	</string-array>
+	<string-array name="opciones_abreviaturas">
+		<item>Tal como está escrito</item>
+		<item>Como Eloquence</item>
+		<item>Todo desarrollado</item>
+	</string-array>
+	<string-array name="opciones_caracter_sonido">
+		<item>Como Eloquence</item>
+		<item>Rasposo, como en los años 90</item>
+		<item>Suave</item>
+		<item>Nítido, con más agudos</item>
+	</string-array>
+	<string-array name="opciones_lectura_emojis">
+		<item>No leer</item>
+		<item>Leer sin el tono de piel</item>
+		<item>Leer completos</item>
+	</string-array>
+	<string-array name="opciones_modo_pausas">
+		<item>No acortar</item>
+		<item>Acortar solo al final del texto</item>
+		<item>Acortar todas las pausas</item>
+		<item>Personalizadas</item>
+	</string-array>
+	<string-array name="opciones_numeros">
+		<item>Como cantidades</item>
+		<item>Cifra a cifra</item>
+		<item>Por pares</item>
+		<item>Números largos, cifra a cifra</item>
+	</string-array>
+	<string-array name="opciones_preguntas">
+		<item>Como al hablar</item>
+		<item>Suben todas</item>
+		<item>Como la voz clásica</item>
+	</string-array>
+	<string-array name="opciones_puntuacion">
+		<item>Ninguna</item>
+		<item>Alguna</item>
+		<item>La mayoría</item>
+		<item>Toda</item>
+	</string-array>
+</resources>

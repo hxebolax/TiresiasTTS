@@ -1,0 +1,28 @@
+# Ajustes de Tiresias TTS para todo el equipo. Una línea por ajuste: clave=valor
+# Quite la almohadilla del principio para cambiar un valor. Para una sola persona,
+# copie este fichero en ~/.config/tiresias/ajustes.txt. Los cambios se oyen en la
+# frase siguiente. La lista completa de claves: tiresias-cli --parametros
+#
+# Voice settings for the whole computer, one per line: key=value. For one person
+# only, copy this file to ~/.config/tiresias/ajustes.txt.
+
+# Voz e idioma si el programa no pide otros / Voice and language by default
+#voz=tiresias
+#idioma=es-ES
+
+# Velocidad máxima, en veces la normal, de 3 a 12 / Top rate, in times the normal one
+#velocidad_maxima=6
+
+# De 0 a 100; 50 es neutro / From 0 to 100; 50 is neutral
+#tono=50
+#entonacion=50
+#brillo=50
+#graves=50
+#claridad=50
+
+# 0: tal como está escrito; 1: como Eloquence; 2: todo desarrollado
+# 0: exactly as written; 1: like Eloquence; 2: everything in full
+#abreviaturas=1
+
+# Hercios: 8000, 11025, 16000, 22050, 44100 o 48000 / Hertz
+#frecuencia_muestreo=22050

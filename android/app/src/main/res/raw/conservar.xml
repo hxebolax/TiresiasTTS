@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recursos que el código busca por nombre (AjustesFragment): no son «sin usar» ni deben eliminarse al reducir -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+	tools:keep="@string/ajuste_*,@string/resumen_*,@string/categoria_*,@array/opciones_*" />

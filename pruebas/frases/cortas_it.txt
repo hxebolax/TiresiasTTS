@@ -1,0 +1,140 @@
+# Frasi brevi di tutti i giorni in italiano.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+vieni qui
+vieni con me
+torna qui
+dai
+vai via
+vai a casa
+vai avanti
+alzati
+siediti
+ascolta
+smettila
+attento
+guarda qui
+dimmi
+dimmelo
+fammi vedere
+aiutami
+credimi
+chiamami
+lasciami
+lascia stare
+fallo
+fallo adesso
+aspetta un attimo
+lo so
+non lo so
+lo so io
+anch'io
+io no
+arrivo
+me ne vado
+sono qui
+sono stanco
+ho fame
+ti amo
+credo di sì
+lo spero
+anche tu
+prima tu
+è andato via
+lei lo sa
+funziona
+non funziona
+è tardi
+è vero
+è mio
+va bene
+mi dispiace
+andiamo
+arrivano
+è tutto
+esatto
+va bene così
+è finita
+questo qui
+quello lì
+non ancora
+non adesso
+non proprio
+per niente
+neanche per sogno
+nessun problema
+certo
+certo che no
+perché no
+a che serve
+e adesso
+che altro
+che cos'è
+che succede
+che ore sono
+chi è
+chi lo sa
+dove sei
+dov'è lei
+dove vai
+quando vieni
+quanto costa
+come va
+come stai
+stai bene
+lui è qui
+sei sicuro
+ci sei
+lo sai
+mi senti
+e tu
+e allora
+e poi
+neanch'io
+proprio qui
+laggiù
+di qua
+ancora una volta
+un'altra volta
+finalmente
+a casa
+all'improvviso
+di sicuro
+per te
+a proposito
+troppo tardi
+troppo
+molto bene
+molto bello
+buongiorno
+buonanotte
+buona fortuna
+ben fatto
+grazie mille
+tante grazie
+a presto
+a dopo
+a domani
+stammi bene
+prendilo
+apri file
+salva con nome
+salva modifiche
+chiudi finestra
+trova testo
+seleziona tutto
+vai a
+torna indietro
+mia madre è venuta
+tuo padre ha chiamato
+il bambino dorme
+la casa blu
+un giorno in più
+un po' di più
+nient'altro
+tutti insieme
+stamattina
+stasera
+domani mattina
+viene qui
+viene lui

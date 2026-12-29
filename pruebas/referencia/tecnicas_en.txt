@@ -1,0 +1,157 @@
+# Palabras de informática que no están en los diccionarios: cómo se dicen, con
+# palabras corrientes y nombres de letras (en mayúscula). Entre corchetes, la
+# lectura en la notación de la referencia (americana; tras «/», la británica).
+swapfile swap file
+framebuffer frame buffer
+tmpfile temp file
+tmpfiles temp files
+usrdct user [1dIkt]
+cgroup C group
+cgroups C groups
+gethostbyaddr get host by address
+gethostbyname get host by name
+fdopen F D open
+lvmlockd L V M lock D
+filesystem file system
+filesystems file systems
+hostname host name
+hostnames host names
+timestamps time stamps
+signin sign in
+signup sign up
+popups pop ups
+backend back end
+backends back ends
+frontend front end
+frontends front ends
+makefile make file
+makefiles make files
+dockerfile [1dak0R] file / [1d@k0x] file
+keybinding key binding
+keybindings key bindings
+keyring key ring
+keyrings key rings
+checksums check sums
+sysctl sis control
+systemctl system control
+journald journal D
+initrd in it R D
+fstab F S tab
+crontab [1kran2tAb] / [1kr@n2tAb]
+chroot C H root
+chmod C H mod
+chown C H own
+mkdir make [1dR] / make [1dx]
+rmdir R M [1dR] / R M [1dx]
+stdin standard in
+stdout standard out
+stderr standard error
+printf print F
+sprintf S print F
+fprintf F print F
+realloc [2ri1Al2ak] / [2ri1Al2@k]
+memcpy mem copy
+memset mem set
+strcpy string copy
+strcmp string compare
+strlen string [1lEn]
+argc [1arg] C
+argv [1arg] V
+config [1kan2fIg] / [1k@n2fIg]
+configs [1kan2fIgz] / [1k@n2fIgz]
+async [1e2sIGk]
+enums [1i2nHmz]
+const [1kanst] / [1k@nst]
+openssl open S S L
+openssh open S S H
+stackoverflow stack over flow
+jquery J query
+nodejs node J S
+kubernetes [2ku0bR1nEt0Xz] / [2ku0bx1nEt0Xz]
+kubectl cube control
+sqlite S Q light
+mysql my S Q L
+postgres [1post0grEs]
+postgresql post [0grEs] Q L
+mongodb [1maG0go] D B / [1m@G0go] D B
+autorun auto run
+rebooting [2ri1buF0IG] / [2ri1but0IG]
+hotkeys hot keys
+breakpoint break point
+breakpoints break points
+worktree work tree
+worktrees work trees
+overclocked over clocked
+adware add ware
+shareware share ware
+blockchain block chain
+chatbots chat bots
+chatgpt chat G P T
+coworking [2ko1wRk0IG] / [2ko1wxk0IG]
+espeak E speak
+onenote one note
+macos mac O S
+ios I O S
+huawei [1wa2we]
+qualcomm [1kwal2kam] / [1kw@l2k@m]
+powershell power shell
+richedit rich edit
+vmlinuz V M [1lIn0Xks]
+udev U [1dEv]
+autocad auto cad
+readonly read only
+truetype true type
+opentype open type
+plugin plug in
+plugins plug ins
+addon add on
+addons add ons
+unselect [2Hns0x1lEkt]
+unselected [2Hns0x1lEkt0Xd]
+rescan [2ri1skAn]
+subkey sub key
+subkeys sub keys
+hotspots hot spots
+wordwrap word wrap
+bitrate bit rate
+bitrates bit rates
+codec [1ko2dEk]
+codecs [1ko2dEks]
+waveform wave form
+waveforms wave forms
+gigabyte [1gI0gx2bYt]
+gigabytes [1gI0gx2bYts]
+terabyte [1tE0rx2bYt]
+terabytes [1tE0rx2bYts]
+goto go to
+sudo [1su0du]
+wget W get
+curl [1kRl] / [1kxl]
+grep [1grEp]
+localhost low cull host
+timezone time zone
+timezones time zones
+dropbox drop box
+airpods air pods
+airdrop air drop
+airplay air play
+macbook mac book
+macbooks mac books
+chromium [1kro0mi0xm]
+youtube you tube
+youtuber you [1tu0bR] / you [1tyu0bx]
+youtubers you [1tu0bRz] / you [1tyu0bxz]
+linkedin linked in
+paypal pay pal
+ebay E bay
+aliexpress [1A0li] express
+wordpress word press
+photoshop photo shop
+virtualbox virtual box
+vmware V M ware
+teamviewer team viewer
+anydesk any desk
+bluesky blue sky
+mastodon [1mAst0x2dan] / [1mAst0x2d@n]
+opcode op code
+opcodes op codes

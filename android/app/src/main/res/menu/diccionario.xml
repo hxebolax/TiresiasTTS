@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<item
+		android:id="@+id/menu_importar"
+		android:title="@string/importar_diccionario"
+		app:showAsAction="never" />
+	<item
+		android:id="@+id/menu_exportar"
+		android:title="@string/exportar_diccionario"
+		app:showAsAction="never" />
+</menu>

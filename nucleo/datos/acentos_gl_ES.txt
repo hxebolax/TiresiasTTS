@@ -1,0 +1,311 @@
+# Clases de palabras de la melodía (gallego). Se escribe a mano.
+# Cada línea: una palabra española y las gallegas que hacen el mismo papel en la
+# frase; la melodía las trata igual (véase `tonos::Clases`). «-» delante: palabras
+# que acaban así. «¿» delante: la palabra cuando abre una pregunta. Lo que no
+# está sigue la clase de la misma palabra en español.
+el o
+la a
+los os
+las as
+un un
+una unha
+unos uns
+unas unhas
+a á
+al ao ó aos ós ás
+del do da dos das dun dunha duns dunhas deste desta destes destas dese desa deses desas
+de de
+en en no na nos nas nun nunha nuns nunhas neste nesta nestes nestas nese nesa neses nesas
+con con co coa cos coas cun cunha cuns cunhas
+por por polo pola polos polas
+para para pra prá pró
+sin sen
+sobre sobre
+entre entre
+hasta ata até deica
+desde desde dende
+contra contra
+durante durante mediante
+según segundo segundo
+hacia cara
+tras tras trala tralo tralas tralos
+ante ante perante
+bajo baixo
+dentro dentro
+fuera fóra
+encima enriba
+debajo debaixo
+detrás detrás
+delante diante
+cerca preto cerca
+lejos lonxe
+alrededor arredor
+excepto agás excepto
+y e
+o ou
+pero pero mais
+sino senón
+que que
+si se
+porque porque
+aunque malia
+mientras mentres
+ni nin
+como como coma
+cuando cando
+donde onde u
+quien quen
+cual cal
+cuales cales
+cuanto canto
+cuanta canta
+cuantos cantos
+cuantas cantas
+¿cómo ¿como
+¿cuándo ¿cando
+¿dónde ¿onde ¿u
+¿quién ¿quen
+¿cuánto ¿canto
+¿cuánta ¿canta
+¿cuántos ¿cantos
+¿cuántas ¿cantas
+¿cuál ¿cal
+¿cuáles ¿cales
+¿qué ¿que
+¿por ¿por
+qué qué
+me me mo ma mos mas
+te te che cho cha chos chas
+le lle llo lla llos llas
+les lles
+os vos
+lo lo
+yo eu
+tú ti tu
+él el
+ella ela
+nosotros nós nosoutros
+nosotras nosoutras
+vosotros vós vosoutros
+vosotras vosoutras
+ellos eles
+ellas elas
+usted vostede
+ustedes vostedes
+mí min
+conmigo comigo canda
+contigo contigo
+consigo consigo connosco convosco
+mi meu miña teu túa
+mis meus miñas teus túas
+su seu súa
+sus seus súas
+nuestro noso
+nuestra nosa
+nuestros nosos
+nuestras nosas
+vuestro voso
+vuestra vosa
+este este
+esta esta
+estos estes
+estas estas
+ese ese
+esa esa
+esos eses
+esas esas
+aquel aquel daquel naquel
+aquella aquela daquela naquela
+aquellos aqueles daqueles naqueles
+aquellas aquelas daquelas naquelas
+esto isto disto nisto
+eso iso diso niso
+aquello aquilo daquilo naquilo
+todo todo
+toda toda
+todos todos
+todas todas
+mucho moito
+mucha moita
+muchos moitos
+muchas moitas
+muy moi
+poco pouco
+poca pouca
+pocos poucos
+pocas poucas
+algún algún
+alguna algunha
+algunos algúns
+algunas algunhas
+ningún ningún
+ninguna ningunha
+nada nada ren
+nadie ninguén
+alguien alguén
+algo algo
+cada cada
+cualquier calquera calquer
+otro outro doutro noutro
+otra outra doutra noutra
+otros outros doutros noutros
+otras outras doutras noutras
+mismo mesmo
+misma mesma
+mismos mesmos
+mismas mesmas
+tan tan
+tanto tanto
+tanta tanta
+más máis
+menos menos
+bastante bastante abondo
+demasiado demasiado
+no non
+tampoco tampouco
+también tamén
+ya xa
+todavía aínda
+siempre sempre
+nunca nunca xamais
+ahora agora
+entonces entón
+aquí aquí acó
+allí alí aló alá
+ahí aí
+así así
+hoy hoxe
+ayer onte
+mañana mañá
+quizás quizais seica disque acaso
+sólo só soamente
+casi case
+bien ben
+mal mal
+luego logo
+después despois
+antes antes
+además ademais
+hay hai
+haber haber
+hubo houbo
+había había
+habrá haberá
+habría habería
+haya haxa
+ha hei has han
+es é
+son son
+era era
+eran eran
+eres es
+somos somos
+sois sodes
+ser ser
+será será
+serán serán
+sería sería
+serían serían
+sea sexa
+sean sexan
+fue foi
+fueron foron
+fuera fora
+fueran foran
+está está
+están están
+estás estás
+estoy estou
+estamos estamos
+estaba estaba
+estaban estaban
+estar estar
+estuvo estivo
+estuvieron estiveron
+estará estará
+estaría estaría
+esté estea
+estén estean
+va vai
+van van
+voy vou
+vas vas
+puede pode
+pueden poden
+puedo podo
+puedes podes
+quiere quere
+quieren queren
+quiero quero
+quieres queres
+tiene ten
+tienen teñen
+tengo teño
+tienes tes
+tenía tiña
+tenían tiñan
+hace fai
+hacen fan
+hago fago
+haces fas
+hizo fixo
+debe debe
+dice di
+dicen din
+dijo dixo
+sabe sabe
+viene vén
+vienen veñen
+ve ve
+cero cero
+dos dous dúas
+tres tres
+cuatro catro
+cinco cinco
+seis seis
+siete sete
+ocho oito
+nueve nove
+diez dez
+once once
+doce doce
+trece trece
+catorce catorce
+quince quince
+dieciséis dezaseis
+diecisiete dezasete
+dieciocho dezaoito
+diecinueve dezanove
+veinte vinte
+treinta trinta
+cuarenta corenta
+cincuenta cincuenta
+sesenta sesenta
+setenta setenta
+ochenta oitenta
+noventa noventa
+cien cen
+ciento cento
+doscientos douscentos duascentas
+trescientos trescentos trescentas
+quinientos cincocentos cincocentas
+mil mil
+millón millón
+millones millóns
+señor señor
+señora señora
+amigo amigo
+amiga amiga
+hijo fillo
+hija filla
+favor favor
+llamó -ou -eu -iu
+llamaron -aron -eron -iron
+ciudad -dade
+ciudades -dades
+libros -ns -is
+examen -axe
+jardín -m
+# Palabras que acaban como un verbo y no lo son.
+jardín breu museu
+libros animais casais xornais principais iguais demais materiais

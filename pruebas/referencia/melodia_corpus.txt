@@ -1,0 +1,62 @@
+# Corpus para medir la melodía (f0) con melodia.py. Una frase por línea.
+# Enunciativas cortas
+La casa es bonita.
+El perro corre.
+Hoy hace mucho frío.
+Mi hermana compró un coche rojo.
+La ventana se ha cerrado.
+El complemento se ha instalado correctamente.
+No hay conexión.
+Tengo que escribir una carta a mi abuelo.
+# Enunciativas largas
+El perro corre por el parque todas las mañanas.
+La ventana se ha cerrado sin guardar los cambios.
+El jefe quiere hablar contigo después de la reunión.
+El ferrocarril atraviesa las montañas del norte.
+La biblioteca abre a las nueve de la mañana.
+Guarda el documento antes de apagar el ordenador.
+El lector de pantalla anuncia el nombre de cada control cuando recibe el foco.
+# Comas, dos puntos, punto y coma, paréntesis, suspensivos
+Chocolate, churros y leche caliente para desayunar.
+Ayer llovió mucho, y la calle se llenó de agua.
+Si quieres, podemos empezar ahora.
+Abre el navegador, busca la página principal y pulsa intro.
+Hay tres opciones: guardar, cancelar y salir.
+No lo sé; pregunta a tu hermano.
+El archivo (que era muy grande) se ha borrado.
+No sé qué decirte...
+Primero, abre el menú; después, elige la opción.
+# Preguntas
+¿Vienes mañana a la fiesta?
+¿Quieres guardar los cambios?
+¿Está seguro?
+¿Qué hora es?
+¿Dónde está el archivo de configuración?
+¿Cómo te llamas?
+¿Por qué no funciona el teclado?
+¿Cuántos mensajes tienes sin leer?
+# Exclamaciones
+¡Qué bonito!
+¡Cuidado con el perro!
+¡No me lo puedo creer!
+¡Hola!
+# Palabras sueltas y texto de interfaz
+Aceptar
+Cancelar
+botón
+sí
+no
+casilla de verificación marcada
+tres de doce
+menú Archivo
+cuadro combinado contraído
+Escritorio lista
+enlace visitado
+edición multilínea en blanco
+nivel dos
+Papelera de reciclaje, uno de catorce
+Guardar como, diálogo
+ventana
+documento sin título
+barra de herramientas
+línea cuarenta y dos, columna siete

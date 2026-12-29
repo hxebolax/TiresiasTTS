@@ -1,0 +1,41 @@
+# Probarako esaldiak euskaraz. Formatua: testua | entzun behar dena (aukerakoa; hainbat forma «||» bidez bereizita).
+Txakurra parkean ibiltzen da goizero.
+Nire ahizpak auto gorri merke bat erosi du.
+Gaur hotz handia egiten du eta euria ari du hirian.
+Fitxategi hau gordetzen lagundu behar didazu.
+Umeak herriko plazan jolasten ari dira.
+Bihar hondartzara joango gara lagunekin.
+Zer jan nahi duzu gaur gauean afaltzeko?
+Bihar etorriko zara urtebetetze festara?
+Bilbo eta Donostia Euskal Herriko hiri handiak dira.
+Asko gustatzen zait historiako liburuak irakurtzea.
+Leihoa aldaketak gorde gabe itxi da.
+Sakatu sartu tekla jarraitzeko.
+Mezu berri bat duzu sarrerako ontzian.
+Ordenagailua berrabiarazi behar da eguneraketa amaitzeko.
+Nire aitak ogia eta esnea erosi ditu dendan.
+Mendi horren gailurretik itsasoa ikusten da.
+Eskerrik asko zure laguntzagatik.
+Egun on, zer moduz zaude?
+Non dago liburutegi publikoa?
+Nola deitzen da zure txakurra?
+Zenbat balio du kafe honek?
+Katu beltza sukaldeko mahai gainean dago.
+Irakasleak ikasleei ipuin bat kontatu die.
+Udaberrian zuhaitzak lorez betetzen dira.
+Ez dut ulertzen zergatik ez dabilen programa hau.
+Pantaila-irakurgailuak testua ahots goraz irakurtzen du.
+Idatzi zure erabiltzaile izena eta pasahitza.
+Amonak sagar tarta goxo bat prestatu du.
+Trena zortzi eta erdietan aterako da geltokitik.
+Euskara oso hizkuntza zaharra da.
+Atzo zinemara joan ginen film berri bat ikustera.
+Zure telefonoaren bateria ia agortuta dago.
+Hogeita bost urte ditut. | Hogeita bost urte ditut. || 25 urte ditut.
+15,50 € balio du. | Hamabost euro eta berrogeita hamar zentimo balio du. || 15 euro eta 50 zentimo balio du.
+10:30 dira. | Hamar eta hogeita hamar dira. || 10 eta 30 dira.
+1.234 pertsona daude. | Mila berrehun eta hogeita hamalau pertsona daude. || 1234 pertsona daude.
+Gaur 13/11/2026 da. | Gaur bi mila eta hogeita seiko azaroaren hamahirua da. || Gaur 2026ko azaroaren 13a da.
+Bidea 45 km luze da. | Bidea berrogeita bost kilometro luze da. || Bidea 45 kilometro luze da.
+Ehun eta hogei lagun etorri dira bilerara. | Ehun eta hogei lagun etorri dira bilerara. || 120 lagun etorri dira bilerara.
+Bidali mezua info@adibidea.eus helbidera. | Bidali mezua info a bildua adibidea puntu eus helbidera.

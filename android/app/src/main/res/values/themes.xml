@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Material 3 con tema claro y oscuro según el sistema. Los colores van por parejas (onX sobre X). -->
+	<style name="Tema.Tiresias" parent="Theme.Material3.DayNight.NoActionBar">
+		<item name="colorPrimary">@color/primario</item>
+		<item name="colorOnPrimary">@color/sobre_primario</item>
+		<item name="colorPrimaryContainer">@color/contenedor_primario</item>
+		<item name="colorOnPrimaryContainer">@color/sobre_contenedor_primario</item>
+		<item name="colorSecondaryContainer">@color/contenedor_secundario</item>
+		<item name="colorOnSecondaryContainer">@color/sobre_contenedor_secundario</item>
+	</style>
+
+	<style name="Texto.Encabezado" parent="TextAppearance.Material3.TitleLarge" />
+
+	<!-- Botones a todo lo ancho; el alto crece con el texto (fuente al 200 %) y nunca baja de 56 dp -->
+	<style name="Boton.Ancho" parent="Widget.Material3.Button">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:layout_marginTop">8dp</item>
+	</style>
+
+	<style name="Boton.Seccion" parent="Widget.Material3.Button.TonalButton">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:layout_marginTop">8dp</item>
+	</style>
+
+	<style name="Boton.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+		<item name="android:layout_width">match_parent</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:layout_marginTop">8dp</item>
+	</style>
+</resources>

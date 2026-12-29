@@ -1,0 +1,140 @@
+# Kurze Alltagssätze auf Deutsch.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+komm her
+komm mit
+komm zurück
+komm schon
+geh weg
+geh nach Hause
+geh weiter
+steh auf
+setz dich
+hör zu
+hör auf
+pass auf
+schau mal
+sag mal
+sag es mir
+zeig es mir
+hilf mir
+glaub mir
+ruf mich an
+lass mich
+lass es
+mach schon
+mach es jetzt
+warte mal
+ich weiß
+ich weiß nicht
+ich weiß es
+ich auch
+ich nicht
+ich komme
+ich gehe
+ich bin hier
+ich bin müde
+ich habe Hunger
+ich liebe dich
+ich glaube schon
+ich hoffe es
+du auch
+du zuerst
+er ist weg
+sie weiß es
+es geht
+es geht nicht
+es ist spät
+es ist wahr
+es ist meins
+es ist gut
+es tut mir leid
+wir gehen
+sie kommen
+das ist alles
+das stimmt
+das ist gut
+das war es
+dieser hier
+der da
+noch nicht
+jetzt nicht
+nicht wirklich
+gar nicht
+auf keinen Fall
+kein Problem
+na klar
+natürlich nicht
+warum nicht
+wozu
+was jetzt
+was noch
+was ist das
+was ist los
+wie spät ist es
+wer ist da
+wer weiß
+wo bist du
+wo ist sie
+wohin gehst du
+wann kommst du
+wie viel
+wie geht es
+wie geht es dir
+geht es
+geht es dir gut
+ist es wahr
+ist er hier
+bist du sicher
+bist du da
+weißt du es
+hörst du mich
+und du
+und dann
+na und
+ich auch nicht
+gleich hier
+dort drüben
+hier drüben
+noch einmal
+noch mal
+endlich
+zu Hause
+auf einmal
+ganz sicher
+für dich
+übrigens
+zu spät
+zu viel
+sehr gut
+sehr schön
+guten Morgen
+gute Nacht
+viel Glück
+gut gemacht
+danke schön
+vielen Dank
+bis bald
+bis später
+bis morgen
+mach es gut
+nimm es
+Datei öffnen
+speichern unter
+Änderungen speichern
+Fenster schließen
+Text suchen
+alles auswählen
+gehe zu
+zurück gehen
+meine Mutter kam
+dein Vater rief an
+das Kind schläft
+das blaue Haus
+noch ein Tag
+ein bisschen mehr
+sonst nichts
+alle zusammen
+heute früh
+heute Abend
+morgen früh

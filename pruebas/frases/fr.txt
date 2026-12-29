@@ -1,0 +1,41 @@
+# Frases de prueba en francés. Formato: texto | lo que debe oírse (opcional; varias formas con ||).
+Le chien court dans le parc tous les matins.
+Ma sœur a acheté une voiture rouge très bon marché.
+La petite fille joue avec un ballon jaune.
+J'ai besoin que tu m'aides à enregistrer ce fichier.
+Aujourd'hui il fait très froid et il pleut sur la ville.
+Le directeur veut te parler après la réunion.
+Paris et Marseille sont de grandes villes de France.
+Quelle heure est-il maintenant ?
+Est-ce que tu viens demain à la fête d'anniversaire ?
+Les enfants mangent du pain avec du fromage.
+Le train traverse les montagnes du nord.
+Ouvrez le navigateur et cherchez la page principale.
+Appuyez sur le bouton Valider pour continuer.
+La fenêtre a été fermée sans enregistrer les modifications.
+Case à cocher, non cochée.
+Menu Fichier, Édition, Affichage, Outils, Aide.
+Lien visité, titre de niveau deux.
+Ouvrir les paramètres du lecteur d'écran.
+Voulez-vous supprimer ce message ?
+Le téléchargement est terminé.
+Hier il a beaucoup plu et la rue était pleine d'eau.
+Le chat dort tranquillement sur le lit.
+Je dois écrire une lettre à mon grand-père.
+Cette chanson française est vraiment magnifique.
+Huit jeunes jouent aux échecs dans le jardin.
+Nous avons mangé un bon gâteau au chocolat.
+Mon frère travaille dans un hôpital depuis longtemps.
+Il faut choisir une langue et une voix.
+Pourquoi est-ce que l'ordinateur ne fonctionne plus ?
+Merci beaucoup, bonne journée et à bientôt.
+J'ai 25 ans. | J'ai 25 ans. || J'ai vingt-cinq ans.
+Ça coûte 15,50 €. | Ça coûte 15 euros et 50 centimes. || Ça coûte quinze euros et cinquante centimes.
+Il est 10:30. | Il est 10h30. || Il est dix heures trente. || Il est 10 heures 30.
+Il y a 1.234 personnes. | Il y a 1234 personnes. || Il y a mille deux cent trente-quatre personnes.
+Le 12/11/2026 est un jeudi. | Le 12 novembre 2026 est un jeudi. || Le douze novembre deux mille vingt-six est un jeudi.
+Elle habite au 3e étage. | Elle habite au troisième étage. || Elle habite au 3e étage.
+Le billet coûte 80 €. | Le billet coûte 80 euros. || Le billet coûte quatre-vingts euros.
+La réunion commence à 14:45. | La réunion commence à 14h45. || La réunion commence à quatorze heures quarante-cinq. || La réunion commence à 14 heures 45.
+Il reste 71 % de batterie. | Il reste 71 % de batterie. || Il reste 71 pour cent de batterie. || Il reste soixante et onze pour cent de batterie.
+La distance est de 200 km. | La distance est de 200 km. || La distance est de 200 kilomètres. || La distance est de deux cents kilomètres.

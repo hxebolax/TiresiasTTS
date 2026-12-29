@@ -1,0 +1,142 @@
+# Lyhyitä arkipäivän lauseita suomeksi.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+tule tänne
+tule mukaan
+tule takaisin
+no niin
+mene pois
+mene kotiin
+jatka vain
+nouse ylös
+istu alas
+kuuntele
+lopeta
+varo
+katso tätä
+kerro minulle
+kerro lisää
+näytä minulle
+auta minua
+usko minua
+soita minulle
+anna minun olla
+anna olla
+tee se
+tee se nyt
+odota hetki
+minä tiedän
+en tiedä
+tiedän sen
+niin minäkin
+en minä
+minä tulen
+minä lähden
+olen täällä
+olen väsynyt
+minulla on nälkä
+rakastan sinua
+luulen niin
+toivon niin
+sinä myös
+sinä ensin
+hän lähti
+hän tietää
+se toimii
+se ei toimi
+on myöhä
+se on totta
+se on minun
+se on hyvä
+olen pahoillani
+me menemme
+he tulevat
+siinä kaikki
+aivan niin
+hyvä on
+se on ohi
+tämä tässä
+tuo tuolla
+ei vielä
+ei nyt
+ei oikeastaan
+ei ollenkaan
+ei missään nimessä
+ei hätää
+totta kai
+ei tietenkään
+miksi ei
+mitä varten
+mitä nyt
+mitä muuta
+mikä se on
+mitä tapahtui
+paljonko kello on
+kuka siellä
+kuka tietää
+missä olet
+missä hän on
+minne menet
+milloin tulet
+kuinka paljon
+mitä kuuluu
+miten voit
+oletko kunnossa
+onko se totta
+onko hän täällä
+oletko varma
+oletko siellä
+tiedätkö sen
+kuuletko minua
+entä sinä
+entä sitten
+mitä sitten
+en minäkään
+juuri tässä
+tuolla noin
+täällä näin
+vielä kerran
+taas kerran
+vihdoinkin
+kotona
+yhtäkkiä
+aivan varmasti
+sinulle
+muuten
+liian myöhään
+liikaa
+oikein hyvä
+todella kaunis
+hyvää huomenta
+hyvää yötä
+onnea matkaan
+hyvin tehty
+kiitos paljon
+paljon kiitoksia
+nähdään pian
+nähdään myöhemmin
+huomiseen
+pidä huolta
+ota se
+avaa tiedosto
+tallenna nimellä
+tallenna muutokset
+sulje ikkuna
+etsi tekstiä
+valitse kaikki
+siirry kohtaan
+palaa takaisin
+äitini tuli
+isäsi soitti
+lapsi nukkuu
+sininen talo
+vielä yksi päivä
+vähän lisää
+ei muuta
+kaikki yhdessä
+tänä aamuna
+tänä iltana
+huomenna aamulla
+joo kiitos
+ei kiitos
+niin juuri

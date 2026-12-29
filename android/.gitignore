@@ -1,0 +1,11 @@
+# Compilaciones y cachés de Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+# La firma vive en ..\firma y el entorno en ..\entorno: ninguno va al repositorio
+firma/
+entorno/

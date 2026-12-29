@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	SPDX-License-Identifier: GPL-2.0-or-later
+	Copyright (C) 2026 Héctor J. Benítez Corredera
+
+	Tiresias TTS. Sin ningún permiso (tampoco INTERNET): el motor funciona sin conexión y no envía ningún dato.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<!-- Para que la app vea los motores de voz instalados (Android 11 y posteriores) -->
+	<queries>
+		<intent>
+			<action android:name="android.intent.action.TTS_SERVICE" />
+		</intent>
+	</queries>
+
+	<!--
+		La biblioteca androidx.core añade por su cuenta un permiso interno para receptores
+		registrados en código. La app no registra ninguno, así que se quita: el APK no
+		declara ni pide ningún permiso.
+	-->
+	<permission
+		android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+		tools:node="remove" />
+	<uses-permission
+		android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+		tools:node="remove" />
+
+	<application
+		android:name=".Aplicacion"
+		android:allowBackup="false"
+		android:appCategory="accessibility"
+		android:dataExtractionRules="@xml/reglas_de_extraccion"
+		android:fullBackupContent="false"
+		android:enableOnBackInvokedCallback="true"
+		android:icon="@mipmap/ic_launcher"
+		android:label="@string/app_name"
+		android:localeConfig="@xml/locales_config"
+		android:supportsRtl="true"
+		android:theme="@style/Tema.Tiresias"
+		tools:targetApi="36">
+
+		<!--
+			El motor de texto a voz del sistema. directBootAware: TalkBack debe poder hablar
+			en la pantalla de bloqueo tras reiniciar, antes del primer desbloqueo.
+		-->
+		<service
+			android:name=".servicio.ServicioTts"
+			android:directBootAware="true"
+			android:exported="true"
+			android:label="@string/app_name"
+			tools:ignore="ExportedService">
+			<!-- Exportado y sin permiso a propósito: Android y cualquier app (TalkBack) deben poder enlazar el motor de voz -->
+			<intent-filter>
+				<action android:name="android.intent.action.TTS_SERVICE" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+			<meta-data
+				android:name="android.speech.tts"
+				android:resource="@xml/tts_engine" />
+		</service>
+
+		<!-- Pantalla principal: también es la de ajustes del motor que abre Android -->
+		<activity
+			android:name=".interfaz.PrincipalActivity"
+			android:exported="true"
+			android:windowSoftInputMode="adjustResize|stateHidden">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+			<intent-filter>
+				<action android:name="android.speech.tts.engine.CONFIGURE_ENGINE" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+
+		<activity
+			android:name=".interfaz.AjustesActivity"
+			android:exported="false"
+			android:parentActivityName=".interfaz.PrincipalActivity" />
+		<activity
+			android:name=".interfaz.DiccionarioActivity"
+			android:exported="false"
+			android:label="@string/seccion_diccionario"
+			android:parentActivityName=".interfaz.PrincipalActivity" />
+		<activity
+			android:name=".interfaz.EntradaActivity"
+			android:exported="false"
+			android:parentActivityName=".interfaz.DiccionarioActivity"
+			android:windowSoftInputMode="adjustResize" />
+		<activity
+			android:name=".interfaz.PerfilesActivity"
+			android:exported="false"
+			android:label="@string/seccion_perfiles"
+			android:parentActivityName=".interfaz.PrincipalActivity" />
+		<activity
+			android:name=".interfaz.AyudaActivity"
+			android:exported="false"
+			android:parentActivityName=".interfaz.PrincipalActivity" />
+
+		<!-- Actividades sin interfaz que Android pide a todo motor de voz: responden y terminan al instante -->
+		<activity
+			android:name=".servicio.ComprobarDatosActivity"
+			android:directBootAware="true"
+			android:excludeFromRecents="true"
+			android:exported="true"
+			android:theme="@android:style/Theme.NoDisplay">
+			<intent-filter>
+				<action android:name="android.speech.tts.engine.CHECK_TTS_DATA" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+		<activity
+			android:name=".servicio.InstalarDatosActivity"
+			android:excludeFromRecents="true"
+			android:exported="true"
+			android:theme="@android:style/Theme.NoDisplay">
+			<intent-filter>
+				<action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+		<activity
+			android:name=".servicio.TextoDeMuestraActivity"
+			android:directBootAware="true"
+			android:excludeFromRecents="true"
+			android:exported="true"
+			android:theme="@android:style/Theme.NoDisplay">
+			<intent-filter>
+				<action android:name="android.speech.tts.engine.GET_SAMPLE_TEXT" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+	</application>
+</manifest>

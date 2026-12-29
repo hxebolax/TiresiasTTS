@@ -1,0 +1,44 @@
+# Frases de prueba en alemán. Formato: texto | lo que debe oírse (opcional).
+# Se admiten varias formas válidas separadas por «||».
+Der Hund läuft jeden Morgen durch den Park.
+Meine Schwester hat ein neues rotes Auto gekauft.
+Das kleine Mädchen spielt mit einem gelben Ball.
+Kannst du mir bitte helfen, diese Datei zu speichern?
+Heute ist es sehr kalt und es regnet in der Stadt.
+Der Chef möchte nach der Besprechung mit dir sprechen.
+Wir fahren im Sommer mit dem Zug nach Österreich.
+Ich habe gestern ein interessantes Buch gelesen.
+Die Kinder gehen jeden Tag zu Fuß zur Schule.
+Wo ist der nächste Bahnhof?
+Warum hast du mich nicht angerufen?
+Vielen Dank für Ihre freundliche Hilfe.
+Guten Morgen, wie geht es Ihnen heute?
+Das Wetter wird am Wochenende wieder schön.
+Meine Großmutter kocht die beste Suppe der Welt.
+Der Lehrer erklärt den Schülern die neue Aufgabe.
+Wir müssen die Rechnung bis Freitag bezahlen.
+Er arbeitet seit zehn Jahren in einer großen Firma. | Er arbeitet seit zehn Jahren in einer großen Firma. || Er arbeitet seit 10 Jahren in einer großen Firma.
+Die Universität bietet viele verschiedene Kurse an.
+Bitte öffnen Sie das Fenster, es ist zu warm.
+Schaltfläche Speichern, nicht verfügbar.
+Kontrollkästchen aktiviert, Benachrichtigungen anzeigen.
+Link, Überschrift Ebene zwei, Einstellungen. | Link, Überschrift Ebene zwei, Einstellungen. || Link, Überschrift Ebene 2, Einstellungen.
+Im Menü Datei finden Sie die Befehle Bearbeiten, Ansicht und Hilfe.
+Drücken Sie die Eingabetaste, um das Dokument zu öffnen. | Drücken Sie die Eingabetaste, um das Dokument zu öffnen. || Drücken Sie die Eingabe Taste, um das Dokument zu öffnen.
+Die Datei wurde erfolgreich heruntergeladen.
+Geben Sie Ihr Passwort ein und klicken Sie auf Anmelden.
+Der Bildschirmleser liest den Text der Webseite vor. | Der Bildschirmleser liest den Text der Webseite vor. || Der Bildschirm Leser liest den Text der Webseite vor.
+Der Computer wird neu gestartet, um die Updates zu installieren.
+Sie haben drei neue Nachrichten in Ihrem Postfach. | Sie haben drei neue Nachrichten in Ihrem Postfach. || Sie haben 3 neue Nachrichten in Ihrem Postfach.
+Ich habe 25 Bücher und 3 Katzen. | Ich habe 25 Bücher und 3 Katzen. || Ich habe fünfundzwanzig Bücher und drei Katzen.
+Das Treffen ist am 12.11.2026 um 10:30 Uhr. | Das Treffen ist am 12. November 2026 um 10.30 Uhr. || Das Treffen ist am 12. November 2026 um 10:30 Uhr. || Das Treffen ist am zwölften November 2026 um 10.30 Uhr.
+Das Ticket kostet 12,50 €. | Das Ticket kostet 12,50 Euro. || Das Ticket kostet 12 Euro und 50 Cent. || Das Ticket kostet zwölf Euro und fünfzig Cent.
+In der Stadt wohnen 345 000 Menschen. | In der Stadt wohnen 345.000 Menschen. || In der Stadt wohnen 345000 Menschen.
+Der Zug fährt um 7:45 Uhr ab. | Der Zug fährt um 7.45 Uhr ab. || Der Zug fährt um 7:45 Uhr ab. || Der Zug fährt um sieben Uhr fünfundvierzig ab.
+Die Temperatur beträgt 21 °C. | Die Temperatur beträgt 21 Grad Celsius. || Die Temperatur beträgt 21°C.
+Er ist 1984 geboren. | Er ist 1984 geboren.
+Der Akku ist zu 80 % geladen. | Der Akku ist zu 80 Prozent geladen. || Der Akku ist zu 80% geladen.
+Wir sind 150 km gefahren. | Wir sind 150 Kilometer gefahren. || Wir sind 150 km gefahren.
+Das kostet nur 99 Cent. | Das kostet nur 99 Cent.
+Am 3.10.1990 wurde Deutschland wieder vereinigt. | Am 3. Oktober 1990 wurde Deutschland wieder vereinigt. || Am dritten Oktober 1990 wurde Deutschland wieder vereinigt.
+Die Datei ist 2,5 GB groß. | Die Datei ist 2,5 Gigabyte groß. || Die Datei ist 2,5 GB groß.

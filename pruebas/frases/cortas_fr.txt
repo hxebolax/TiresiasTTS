@@ -1,0 +1,139 @@
+# Phrases courtes de tous les jours en français.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+viens ici
+viens avec moi
+reviens
+allez
+va-t'en
+rentre chez toi
+continue
+lève-toi
+assieds-toi
+écoute
+arrête
+attention
+regarde ça
+dis-moi
+dis-le-moi
+montre-moi
+aide-moi
+crois-moi
+appelle-moi
+laisse-moi
+laisse tomber
+fais-le
+fais-le maintenant
+attends un peu
+je sais
+je ne sais pas
+je le sais
+moi aussi
+moi non
+j'arrive
+je pars
+je suis là
+je suis fatigué
+j'ai faim
+je t'aime
+je crois que oui
+je l'espère
+toi aussi
+toi d'abord
+il est parti
+elle le sait
+ça marche
+ça ne marche pas
+il est tard
+c'est vrai
+c'est à moi
+c'est bon
+je suis désolé
+on y va
+ils arrivent
+c'est tout
+c'est ça
+c'est bien
+c'est fini
+celui-ci
+celui-là
+pas encore
+pas maintenant
+pas vraiment
+pas du tout
+pas question
+pas de problème
+bien sûr
+bien sûr que non
+pourquoi pas
+pour quoi faire
+et maintenant
+quoi d'autre
+qu'est-ce que c'est
+que se passe-t-il
+quelle heure est-il
+qui est là
+qui sait
+où es-tu
+où est-elle
+où vas-tu
+quand viens-tu
+combien
+comment ça va
+comment vas-tu
+ça va
+tu vas bien
+il est là
+tu es sûr
+tu es là
+tu le sais
+tu m'entends
+et toi
+et alors
+et après
+moi non plus
+ici même
+là-bas
+par ici
+encore une fois
+une fois de plus
+enfin
+à la maison
+tout à coup
+c'est sûr
+pour toi
+au fait
+trop tard
+trop
+très bien
+très beau
+bonjour
+bonne nuit
+bonne chance
+bien joué
+merci beaucoup
+merci bien
+à bientôt
+à plus tard
+à demain
+prends soin de toi
+prends-le
+ouvrir le fichier
+enregistrer sous
+enregistrer les modifications
+fermer la fenêtre
+rechercher du texte
+tout sélectionner
+aller à
+revenir en arrière
+ma mère est venue
+ton père a appelé
+l'enfant dort
+la maison bleue
+un jour de plus
+un peu plus
+rien d'autre
+tous ensemble
+ce matin
+ce soir
+demain matin

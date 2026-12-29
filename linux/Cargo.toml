@@ -1,0 +1,16 @@
+[package]
+name = "tiresias-linux"
+description = "Módulo de Tiresias para Speech Dispatcher, el servicio de voz de Linux"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sd_tiresias"
+path = "src/main.rs"
+
+[dependencies]
+tiresias = { path = "../nucleo" }
+tiresias-comun = { path = "../comun" }

@@ -1,0 +1,40 @@
+# Suomenkieliset koelauseet. Muoto: teksti | mitä pitäisi kuulua (valinnainen).
+# Useita hyväksyttyjä muotoja voi erottaa merkeillä «||».
+Koira juoksee puistossa joka aamu.
+Siskoni osti punaisen auton.
+Tyttö leikkii keltaisella ilmapallolla.
+Tarvitsen apuasi tämän asiakirjan tallentamiseen.
+Tänään on kylmä ja kaupungissa sataa.
+Johtaja haluaa puhua kanssasi kokouksen jälkeen.
+Helsinki, Tampere ja Turku ovat Suomen suuria kaupunkeja.
+Paljonko kello on nyt?
+Tuletko huomenna syntymäpäiville?
+Mihin sinä laitoit kodin avaimet?
+Miksi et soittanut minulle eilen illalla?
+Rautatie kulkee pohjoisen metsien halki.
+Avaa selain ja etsi pääsivu.
+Jatka painamalla painiketta.
+Ikkuna suljettiin tallentamatta muutoksia.
+Aamiaiseksi on leipää, juustoa ja kuumaa kahvia.
+Eilen satoi paljon ja katu oli täynnä vettä.
+Kissa nukkuu rauhassa sängyn päällä.
+Minun täytyy kirjoittaa kirje isoisälle.
+Kitara soi kauniisti.
+Tuoretta kalaa ostetaan torilta aamulla.
+Setäni asuu keskustan vanhassa talossa.
+Yöllä taivaalla näkyi kirkas tähti.
+Lääkäri tutki pojan kipeän polven.
+Kirjasto aukeaa yhdeksältä. | Kirjasto aukeaa yhdeksältä. || Kirjasto aukeaa 9:ltä.
+Luokassa on 25 oppilasta. | Luokassa on kaksikymmentäviisi oppilasta. || Luokassa on 25 oppilasta.
+Kokous alkaa kello 10. | Kokous alkaa kello kymmenen. || Kokous alkaa kello 10.
+Kahvi maksaa 3 euroa. | Kahvi maksaa kolme euroa. || Kahvi maksaa 3 euroa.
+Akku on 80 % täynnä. | Akku on kahdeksankymmentä prosenttia täynnä. || Akku on 80 prosenttia täynnä.
+Hän syntyi vuonna 1987. | Hän syntyi vuonna tuhat yhdeksänsataakahdeksankymmentäseitsemän. || Hän syntyi vuonna 1987.
+Matkaa on jäljellä 12 kilometriä. | Matkaa on jäljellä kaksitoista kilometriä. || Matkaa on jäljellä 12 kilometriä.
+Hyvää huomenta kaikille!
+Mikä ihana yllätys!
+Varo, lattia on märkä!
+En tiedä, mitä pitäisi tehdä.
+Kun juna saapuu, soitan sinulle heti.
+Haluatko teetä vai kahvia?
+Kiitos avusta, näkemiin.

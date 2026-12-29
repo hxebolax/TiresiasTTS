@@ -1,0 +1,20 @@
+[package]
+name = "tiresias-sapi"
+description = "Voz de Tiresias para SAPI 5 de Windows y su programa de ajustes"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tiresias_sapi"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "TiresiasVoces"
+path = "src/main.rs"
+
+[dependencies]
+tiresias = { path = "../nucleo" }
+tiresias-comun = { path = "../comun" }

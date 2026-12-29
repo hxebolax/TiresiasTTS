@@ -1,0 +1,41 @@
+# Frases de proba en galego. Formato: texto | o que se debe oír (opcional; varias formas separadas por ||).
+O can corre polo parque todas as mañás.
+A miña irmá mercou un coche vermello moi barato.
+Hoxe vai moito frío e chove na cidade.
+Necesito que me axudes a gardar este ficheiro.
+Os nenos xogan na praza da vila.
+Mañá imos á praia cos amigos.
+Que queres comer para cear esta noite?
+Vés mañá á festa de aniversario?
+Santiago e Vigo son cidades grandes de Galicia.
+Gústame moito ler libros de historia.
+A xanela pechouse sen gardar os cambios.
+Preme o botón de aceptar para continuar.
+Abre o navegador e busca a páxina principal.
+Caixa de verificación marcada.
+Fai clic na ligazón para abrir o menú de configuración.
+Edita o título do documento e garda os cambios.
+Escribe o contrasinal e o nome de usuario.
+O médico di que teño que camiñar todos os días.
+Esta semana teño moito traballo na oficina.
+O chocolate quente é moi bo no inverno.
+O peixe e o queixo están na neveira.
+Quero aprender a falar ben o galego.
+A rapaza leva unha chaqueta azul e uns pantalóns negros.
+O tren chega á estación ás oito da tarde.
+Grazas pola túa axuda, ata logo.
+Bos días, como estás? Eu estou moi ben.
+O meu avó vive nunha casa vella preto do mar.
+Temos que instalar o programa no ordenador novo.
+A escola está preto da biblioteca.
+Non sei onde deixei as chaves do coche.
+Onte choveu moito e a rúa encheuse de auga.
+Teño 25 anos. | Teño 25 anos. || Teño vinte e cinco anos.
+Custa 15,50 €. | Custa 15 euros con 50 céntimos. || Custa quince euros con cincuenta céntimos.
+Son as 10:30. | Son as 10 e 30. || Son as dez e trinta.
+Hai 1.234 persoas. | Hai 1234 persoas. || Hai mil douscentas trinta e catro persoas. || Hai mil douscentos trinta e catro persoas.
+O 12/11/2026 é xoves. | O 12 de novembro de 2026 é xoves. || O doce de novembro de dous mil vinte e seis é xoves.
+Vive no 3º andar. | Vive no terceiro andar.
+A 2ª parte dura 45 min. | A segunda parte dura 45 minutos. || A segunda parte dura corenta e cinco minutos.
+Hai 200 km ata Lugo. | Hai 200 quilómetros ata Lugo. || Hai douscentos quilómetros ata Lugo.
+O 50 % dos usuarios. | O 50 por cento dos usuarios. || O cincuenta por cento dos usuarios. || O 50% dos usuarios.

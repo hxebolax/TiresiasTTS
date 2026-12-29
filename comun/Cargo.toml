@@ -1,0 +1,11 @@
+[package]
+name = "tiresias-comun"
+description = "Lo que comparten las voces de sistema de Tiresias (SAPI 5, Linux y macOS): preferencias, marcas de palabra y SSML"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tiresias = { path = "../nucleo" }

@@ -1,0 +1,134 @@
+# Clases de palabras de la melodía (euskera). Se escribe a mano.
+# Cada línea: una palabra española y las vascas que hacen el mismo papel en la
+# frase; la melodía las trata igual (véase `tonos::Clases`). «-» delante: palabras
+# que acaban así; «-» sola: todas las demás. «¿» delante: la palabra cuando abre
+# una pregunta.
+y eta ta
+o edo ala
+pero baina baino baizik ordea
+que bait
+porque zeren
+ni ezta
+no ez
+sí bai
+también ere
+¿qué ¿zer ¿zerk ¿zeri ¿zeren ¿zertan ¿zertarako ¿zertaz
+¿quién ¿nor ¿nork ¿nori ¿noren ¿norekin ¿norentzat
+¿cuál ¿zein ¿zeinek ¿zeinen
+¿dónde ¿non ¿nondik ¿nora ¿nongo
+¿cuándo ¿noiz ¿noiztik ¿noizko
+¿cómo ¿nola ¿nolako
+¿cuánto ¿zenbat ¿zergatik
+qué zer zerk
+quién nor nork nori noren norekin
+cuál zein
+dónde non nondik nora
+cuándo noiz
+cómo nola nolako
+cuánto zenbat zergatik
+yo ni nik niri nire nirekin neu neuk
+tú zu zuk zuri zure zurekin hi hik
+él hura hark berak bera haren
+nosotros gu guk guri gure gurekin
+vosotros zuek zuei zuekin
+ellos haiek haiei haien
+este hau honek honi honen hemengo
+estos hauek hauei hauen
+ese hori horrek horri horren
+esos horiek horiei horien
+algo zerbait
+alguien norbait
+nada ezer ezertarako
+nadie inor inork
+todo dena guzti guztia oro
+todos denak guztiak guztiek guztien
+mucho asko
+muy oso
+poco gutxi
+más gehiago gehien
+menos gutxiago
+bastante nahiko aski
+demasiado gehiegi
+cada bakoitz bakoitza bakoitzak
+cualquier edozein
+otro beste
+otra bestea
+otros besteak batzuk
+unos batzuek
+uno bat batek batean
+mismo berdin
+ya jada dagoeneko
+todavía oraindik
+siempre beti
+nunca inoiz
+ahora orain
+entonces orduan
+aquí hemen hona
+allí han hara
+ahí hor horra
+así horrela honela hala
+hoy gaur
+ayer atzo
+mañana bihar
+quizás agian beharbada
+sólo bakarrik soilik
+casi ia
+bien ondo ongi
+mal gaizki
+después gero ondoren
+antes lehen aurretik
+además gainera
+ha da du dut duzu dugu dute dira ditu ditut dituzu ditugu dituzte naiz zara gara zarete zait zaizu zaio zaigu zaie zaizkio dio diot diozu diogu diote dizkio didazu
+había zen zuen nuen zenuen genuen zuten ziren zituen nituen zituzten nintzen zinen ginen zitzaion zion
+haya bedi beza dezan dadin
+habría luke litzateke nuke zenuke lukete lirateke
+es den dela duen duela direla dituen dituela duten dutela
+puede daiteke dezake dezakezu dezakegu dezakete daitezke ditzake ditzakezu ahal
+debe behar
+quiere nahi
+está dago daude nago zaude gaude zegoen zeuden
+tiene dauka daukat daukazu daukagu
+va doa noa zoaz goaz doaz
+viene dator nator zatoz datoz
+sabe daki dakit dakizu
+hay badago badaude badira bada
+cero zero
+dos bi biak
+tres hiru
+cuatro lau
+cinco bost
+seis sei
+siete zazpi
+ocho zortzi
+nueve bederatzi
+diez hamar
+once hamaika
+doce hamabi
+trece hamahiru
+catorce hamalau
+quince hamabost
+dieciséis hamasei
+diecisiete hamazazpi
+dieciocho hemezortzi
+diecinueve hemeretzi
+veinte hogei
+treinta hogeita
+cuarenta berrogei berrogeita
+sesenta hirurogei hirurogeita
+ochenta laurogei laurogeita
+cien ehun
+doscientos berrehun
+trescientos hirurehun
+quinientos bostehun
+mil mila
+millón milioi
+señor jauna jaun
+señora andrea andere
+amigo lagun laguna
+favor mesedez arren
+rápidamente -ki -ro
+llamado -tu -du -ten -tzen
+llamar -tzeko -teko -tzea -tea
+casa -a
+casas -ak -ek
+jardín -

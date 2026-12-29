@@ -1,0 +1,1081 @@
+# Traducción al español del complemento Tiresias TTS para NVDA.
+# Copyright (C) 2026 Héctor J. Benítez Corredera.
+# Este fichero se distribuye bajo la misma licencia que el complemento (GPL-2.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Tiresias TTS 1.3.0\n"
+"Last-Translator: Héctor J. Benítez Corredera\n"
+"Language-Team: Español\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Translators: Description of a command, shown in the Input gestures dialog of NVDA.
+msgid "Opens the Tiresias TTS settings: pronunciation dictionary, voice profiles, advanced voice settings, updates and help"
+msgstr "Abre las opciones de Tiresias TTS: diccionario de pronunciación, perfiles de voz, ajustes avanzados de la voz, actualizaciones y ayuda"
+
+#. Translators: Description of a command, shown in the Input gestures dialog of NVDA.
+msgid "Changes to the next Tiresias voice profile"
+msgstr "Cambia al siguiente perfil de voz de Tiresias"
+
+#. Translators: Said when a Tiresias command is used while NVDA has another synthesizer.
+msgid "Tiresias is not the current synthesizer"
+msgstr "Tiresias no es el sintetizador actual"
+
+#. Translators: Said by the command that changes the voice profile when there is none.
+msgid "There are no voice profiles. Save them in the Tiresias TTS settings, Profiles tab."
+msgstr "No hay perfiles de voz. Se guardan en las opciones de Tiresias TTS, pestaña Perfiles."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The answer of the server is too large."
+msgstr "La respuesta del servidor es demasiado grande."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The signature of the update is not valid."
+msgstr "La firma de la actualización no es válida."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The signed update is not for Tiresias TTS."
+msgstr "La actualización firmada no es de Tiresias TTS."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The signed version does not match the published one."
+msgstr "La versión firmada no coincide con la publicada."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The address of the package is not the expected one."
+msgstr "La dirección del paquete no es la esperada."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The signed size of the package is not valid."
+msgstr "El tamaño firmado del paquete no es válido."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The signed SHA-256 of the package is not valid."
+msgstr "El SHA-256 firmado del paquete no es válido."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The update manifest does not come from the expected version."
+msgstr "El manifiesto de la actualización no viene de la versión esperada."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The downloaded package is larger than the signed size."
+msgstr "El paquete descargado es mayor que el tamaño firmado."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The downloaded package does not match the signed one (size or SHA-256)."
+msgstr "El paquete descargado no coincide con el firmado (tamaño o SHA-256)."
+
+#. Translators: Shown in the update dialog of Tiresias when the new version has no release notes.
+msgid "This version has no release notes."
+msgstr "Esta versión no tiene notas de novedades."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The downloaded package is not the expected version of Tiresias TTS."
+msgstr "El paquete descargado no es la versión esperada de Tiresias TTS."
+
+#. Translators: Error of the Tiresias updater.
+msgid "This version needs a newer version of NVDA."
+msgstr "Esta versión necesita una versión más reciente de NVDA."
+
+#. Translators: Error of the Tiresias updater.
+msgid "The new version is not marked as compatible with your version of NVDA, so NVDA would disable it. Install it by hand if you want to decide yourself."
+msgstr "La versión nueva no está marcada como compatible con su versión de NVDA, así que NVDA la desactivaría. Instálela a mano si quiere decidirlo usted."
+
+#. Translators: Error of the Tiresias updater.
+msgid "Restart NVDA to finish a pending installation of Tiresias TTS first."
+msgstr "Reinicie antes NVDA para terminar una instalación pendiente de Tiresias TTS."
+
+#. Translators: Error of the Tiresias updater.
+msgid "NVDA could not install the package."
+msgstr "NVDA no ha podido instalar el paquete."
+
+#. Translators: Error shown when the Tiresias updater cannot reach GitHub.
+msgid "Could not connect to GitHub. Check your connection and try again later."
+msgstr "No se ha podido conectar con GitHub. Compruebe su conexión e inténtelo más tarde."
+
+#. Translators: Spoken when the user asks to check for updates of Tiresias while a check is running.
+msgid "Already checking for updates."
+msgstr "Ya se están buscando actualizaciones."
+
+#. Translators: Spoken when the user asks to check for updates of Tiresias.
+msgid "Checking for updates..."
+msgstr "Buscando actualizaciones..."
+
+#. Translators: Title of the messages of the Tiresias updater.
+msgid "Tiresias TTS updates"
+msgstr "Actualizaciones de Tiresias TTS"
+
+#. Translators: Shown when the new version of Tiresias needs a newer NVDA.
+#. {version} is the new version of the add-on and {nvda} the NVDA version it needs.
+msgid "Tiresias TTS {version} is available, but it needs NVDA {nvda} or later."
+msgstr "Tiresias TTS {version} está disponible, pero necesita NVDA {nvda} o posterior."
+
+#. Translators: Shown after checking for updates of Tiresias when there is nothing newer.
+#. {version} is the installed version.
+msgid "You have the latest version of Tiresias TTS ({version})."
+msgstr "Tiene la última versión de Tiresias TTS ({version})."
+
+#. Translators: Title of the dialog that offers a new version of Tiresias TTS.
+msgid "New version of Tiresias TTS"
+msgstr "Versión nueva de Tiresias TTS"
+
+#. Translators: Label of a read-only field in the update dialog of Tiresias.
+msgid "&Version:"
+msgstr "&Versión:"
+
+#. Translators: Content of the Version field in the update dialog of Tiresias. {new} is the new
+#. version, {installed} the installed one and {size} the size of the download in megabytes.
+msgid "Tiresias TTS {new} is available. You have {installed}. Download size: {size} MB."
+msgstr "Tiresias TTS {new} está disponible. Tiene la {installed}. Tamaño de la descarga: {size} MB."
+
+#. Translators: Label of a read-only field in the update dialog of Tiresias with the release notes.
+msgid "What's &new:"
+msgstr "&Novedades:"
+
+#. Translators: Label of a read-only field in the update dialog of Tiresias that says what the
+#. updater is doing.
+msgid "&Status:"
+msgstr "&Estado:"
+
+#. Translators: Initial content of the Status field in the update dialog of Tiresias.
+msgid "Ready to download."
+msgstr "Lista para descargar."
+
+#. Translators: Label of the progress bar in the update dialog of Tiresias.
+msgid "Download progress:"
+msgstr "Progreso de la descarga:"
+
+#. Translators: Label of a button in the update dialog of Tiresias.
+msgid "&Download and install"
+msgstr "&Descargar e instalar"
+
+#. Translators: Label of a button in the update dialog of Tiresias: closes it and asks again later.
+msgid "Remind me &later"
+msgstr "Recordar más &tarde"
+
+#. Translators: Label of a button in the update dialog of Tiresias: never offers this version again.
+msgid "S&kip this version"
+msgstr "&Omitir esta versión"
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "The version that has been published, the one you have and the size of the download."
+msgstr "La versión que se ha publicado, la que tiene y el tamaño de la descarga."
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "What changes in the new version. Read it with the arrow keys."
+msgstr "Lo que cambia en la versión nueva. Léalo con las flechas."
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "What the updater is doing right now: downloading, checking or installing, or the error if something failed."
+msgstr "Lo que el actualizador está haciendo ahora: descargar, comprobar o instalar, o el error si algo ha fallado."
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "Downloads the new version, checks that it is the one signed by the author and installs it. NVDA will ask to restart."
+msgstr "Descarga la versión nueva, comprueba que es la firmada por el autor y la instala. NVDA pedirá reiniciar."
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "Closes this dialog without installing anything. Tiresias will offer the version again another day. While downloading, it cancels the download."
+msgstr "Cierra este diálogo sin instalar nada. Tiresias volverá a ofrecer la versión otro día. Durante la descarga, la cancela."
+
+#. Translators: Help (Control+H) of a control in the update dialog of Tiresias.
+msgid "Closes this dialog and does not offer this version again. Newer versions will still be offered."
+msgstr "Cierra este diálogo y no vuelve a ofrecer esta versión. Las versiones posteriores sí se ofrecerán."
+
+#. Translators: Content of the Status field in the update dialog of Tiresias while downloading.
+#. {percent} is a number from 0 to 100.
+msgid "Downloading: {percent} %"
+msgstr "Descargando: {percent} %"
+
+#. Translators: Content of the Status field in the update dialog of Tiresias.
+msgid "Cancelling the download..."
+msgstr "Cancelando la descarga..."
+
+#. Translators: Content of the Status field in the update dialog of Tiresias.
+msgid "Downloading the new version..."
+msgstr "Descargando la versión nueva..."
+
+#. Translators: Content of the Status field in the update dialog of Tiresias.
+msgid "Checked. Installing..."
+msgstr "Comprobada. Instalando..."
+
+#. Translators: Content of the Status field in the update dialog of Tiresias after a failure.
+msgid "The download failed. Check your connection and try again."
+msgstr "La descarga ha fallado. Compruebe su conexión e inténtelo de nuevo."
+
+#. Translators: Shown in the About box of the Tiresias settings panel when a version number
+#. cannot be determined.
+msgid "unknown"
+msgstr "desconocida"
+
+#. Translators: First line of the About box of the Tiresias settings panel.
+msgid "Tiresias TTS, a formant speech synthesizer designed for screen reader users."
+msgstr "Tiresias TTS, un sintetizador de voz por formantes pensado para quienes usan lector de pantalla."
+
+#. Translators: A line of the About box of the Tiresias settings panel.
+#. {name} is the name of the author of the add-on.
+msgid "Author: {name}."
+msgstr "Autor: {name}."
+
+#. Translators: A line of the About box of the Tiresias settings panel.
+#. {version} is a version number such as 1.0.0.
+msgid "Add-on version: {version}"
+msgstr "Versión del complemento: {version}"
+
+#. Translators: A line of the About box of the Tiresias settings panel.
+#. {version} is a version number such as 1.0.0.
+msgid "Speech engine version: {version}"
+msgstr "Versión del motor de voz: {version}"
+
+#. Translators: A line of the About box of the Tiresias settings panel.
+msgid "The add-on and its speech engine (tiresias.dll) are free software under the GNU General Public License, version 2 or any later version. They come with no warranty."
+msgstr "El complemento y su motor de voz (tiresias.dll) son software libre bajo la Licencia Pública General de GNU, versión 2 o cualquier versión posterior. Se ofrecen sin ninguna garantía."
+
+#. Translators: A line of the About box of the Tiresias settings panel.
+msgid "Emoji names come from Unicode CLDR, under the Unicode License v3."
+msgstr "Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+msgid "Type the word you want to change."
+msgstr "Escriba la palabra que quiere cambiar."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+msgid "Type how the word should be spoken."
+msgstr "Escriba cómo debe decirse la palabra."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+msgid "The word cannot contain the equals sign."
+msgstr "La palabra no puede contener el signo igual."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+msgid "The word cannot start with the number sign."
+msgstr "La palabra no puede empezar por el signo almohadilla."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+#. {limit} is a number of characters.
+msgid "The word is too long: the limit is {limit} characters."
+msgstr "La palabra es demasiado larga: el límite es de {limit} caracteres."
+
+#. Translators: Error shown when adding an entry to the Tiresias pronunciation dictionary.
+#. {limit} is a number of characters.
+msgid "The replacement text is too long: the limit is {limit} characters."
+msgstr "El texto de sustitución es demasiado largo: el límite es de {limit} caracteres."
+
+#. Translators: Error shown when saving a Tiresias voice profile without a name.
+msgid "Type a name for the profile."
+msgstr "Escriba un nombre para el perfil."
+
+#. Translators: Error shown when saving a Tiresias voice profile. {limit} is a number of characters.
+msgid "The profile name is too long: the limit is {limit} characters."
+msgstr "El nombre del perfil es demasiado largo: el límite es de {limit} caracteres."
+
+#. Translators: Error shown when the user guide of the Tiresias add-on cannot be opened.
+msgid "The user guide could not be opened. You can also open it from the NVDA Add-on Store."
+msgstr "No se pudo abrir el manual. También puede abrirlo desde la Tienda de complementos de NVDA."
+
+#. Translators: Label of an edit field in the dialog to add or edit an entry of the Tiresias
+#. pronunciation dictionary: the word as it is written.
+msgid "&Word:"
+msgstr "&Palabra:"
+
+#. Translators: Label of an edit field in the dialog to add or edit an entry of the Tiresias
+#. pronunciation dictionary: the text that will be spoken instead of the word.
+msgid "&Spoken as:"
+msgstr "&Se dice:"
+
+#. Translators: Help (Control+H) of the Word field of the pronunciation dictionary.
+msgid "Type the word exactly as it is written in the text. Capital and small letters are the same."
+msgstr "Escriba la palabra tal como aparece en el texto. Da igual que lleve mayúsculas o minúsculas."
+
+#. Translators: Help (Control+H) of the Spoken as field of the pronunciation dictionary.
+msgid "Type how you want it to sound, with ordinary letters. You can use several words."
+msgstr "Escriba cómo quiere que suene, con letras corrientes. Puede usar varias palabras."
+
+#. Translators: Help (Control+H) of the OK button of a Tiresias dialog.
+msgid "Accepts the entry and returns to the list. The dictionary is saved when you accept the settings."
+msgstr "Acepta la entrada y vuelve a la lista. El diccionario se guarda al aceptar las opciones."
+
+#. Translators: Help (Control+H) of the Cancel button of a Tiresias dialog.
+msgid "Closes without changing anything."
+msgstr "Cierra sin cambiar nada."
+
+#. Translators: Help (Control+H) of the row of tabs of the Tiresias settings panel. It is said after
+#. the help of the selected tab.
+msgid "Change tab with the left and right arrows here, or with Control+Page Down and Control+Page Up from any control."
+msgstr "Cambie de pestaña con las flechas izquierda y derecha aquí, o con Control+Avance de página y Control+Retroceso de página desde cualquier control."
+
+#. Translators: Title of a tab of the Tiresias settings panel.
+msgid "Dictionary"
+msgstr "Diccionario"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "Words that Tiresias must say in a different way from how they are written."
+msgstr "Palabras que Tiresias debe decir de forma distinta a como se escriben."
+
+#. Translators: Label of the list of entries of the pronunciation dictionary in the
+#. Tiresias settings panel.
+msgid "&Pronunciation dictionary:"
+msgstr "Diccionario de pro&nunciación:"
+
+#. Translators: Header of a column of the pronunciation dictionary in the Tiresias settings
+#. panel: the word as it is written.
+msgid "Word"
+msgstr "Palabra"
+
+#. Translators: Header of a column of the pronunciation dictionary in the Tiresias settings
+#. panel: the text that is spoken instead of the word.
+msgid "Spoken as"
+msgstr "Se dice"
+
+#. Translators: Label of a button in the Tiresias settings panel: adds an entry to the
+#. pronunciation dictionary.
+msgid "A&dd..."
+msgstr "Añad&ir..."
+
+#. Translators: Label of a button in the Tiresias settings panel: edits the selected entry of
+#. the pronunciation dictionary.
+msgid "&Edit..."
+msgstr "&Editar..."
+
+#. Translators: Label of a button in the Tiresias settings panel: removes the selected entry
+#. of the pronunciation dictionary.
+msgid "&Remove"
+msgstr "E&liminar"
+
+#. Translators: Label of a button in the Tiresias settings panel: speaks the selected entry
+#. of the pronunciation dictionary.
+msgid "&Test"
+msgstr "&Probar"
+
+#. Translators: Label of a button in the Tiresias settings panel: adds to the pronunciation
+#. dictionary the entries of a text file.
+msgid "&Import..."
+msgstr "I&mportar..."
+
+#. Translators: Label of a button in the Tiresias settings panel: saves the pronunciation
+#. dictionary to a text file.
+msgid "E&xport..."
+msgstr "E&xportar..."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Words that Tiresias says in a different way from how they are written. Press Enter on an entry to edit it."
+msgstr "Palabras que Tiresias dice de una forma distinta a como están escritas. Pulse Intro sobre una entrada para editarla."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Adds a word to the dictionary and asks how it should sound."
+msgstr "Añade una palabra al diccionario y pregunta cómo debe sonar."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Changes the selected entry."
+msgstr "Cambia la entrada seleccionada."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Removes the selected entry from the list. It is not saved until you accept or apply."
+msgstr "Quita de la lista la entrada seleccionada. No se guarda hasta que acepte o aplique."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Speaks the selected word with the dictionary as it is in the list, even if it is not saved yet."
+msgstr "Dice la palabra seleccionada con el diccionario tal como está en la lista, aunque aún no lo haya guardado."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Adds the entries of a text file with one word=pronunciation per line. If a word already exists, it is replaced."
+msgstr "Añade las entradas de un archivo de texto con una línea palabra=pronunciación por entrada. Si una palabra ya existe, se sustituye."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Saves a copy of the dictionary in a text file, to share it or to use it on another computer."
+msgstr "Guarda una copia del diccionario en un archivo de texto, para compartirlo o usarlo en otro equipo."
+
+#. Translators: Title of a tab of the Tiresias settings panel.
+msgid "Profiles"
+msgstr "Perfiles"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "Saved combinations of all the voice settings, and the button that returns the voice to its factory values."
+msgstr "Combinaciones guardadas de todos los ajustes de la voz, y el botón que devuelve la voz a sus valores de fábrica."
+
+#. Translators: Label of the list of saved voice profiles in the Tiresias settings panel.
+#. A voice profile is a named snapshot of every setting of the synthesizer.
+msgid "Voice pro&files:"
+msgstr "Per&files de voz:"
+
+#. Translators: Label of a button in the Tiresias settings panel: saves every current setting
+#. of the synthesizer as a named voice profile.
+msgid "&Save current voice as a profile..."
+msgstr "&Guardar la voz actual como perfil..."
+
+#. Translators: Label of a button in the Tiresias settings panel: applies the selected voice
+#. profile to the synthesizer.
+msgid "&Load profile"
+msgstr "Ca&rgar perfil"
+
+#. Translators: Label of a button in the Tiresias settings panel: deletes the selected voice
+#. profile.
+msgid "Delete pr&ofile"
+msgstr "B&orrar perfil"
+
+#. Translators: Label of a button in the Tiresias settings panel.
+msgid "Reset voice to factor&y defaults"
+msgstr "Restablecer la &voz a los valores de fábrica"
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Saved combinations of all the voice settings. Choose one and press Load profile."
+msgstr "Combinaciones guardadas de todos los ajustes de la voz. Elija una y pulse Cargar perfil."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Asks for a name and saves all the current voice settings with it, so that you can return to them later."
+msgstr "Pide un nombre y guarda con él todos los ajustes actuales de la voz, para poder volver a ellos más tarde."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Applies the chosen profile right away and saves the settings."
+msgstr "Aplica al momento el perfil elegido y guarda los ajustes."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Deletes the chosen profile after asking. The current voice does not change."
+msgstr "Borra el perfil elegido, tras preguntar. La voz actual no cambia."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Returns all the voice settings to their factory values after asking. The language, the dictionary and the profiles do not change."
+msgstr "Devuelve todos los ajustes de la voz a sus valores de fábrica, tras preguntar. El idioma, el diccionario y los perfiles no cambian."
+
+#. Translators: Title of a tab of the Tiresias settings panel: the colour of the voice.
+msgid "Sound"
+msgstr "Sonido"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "How the voice sounds: its character, treble, bass, clarity of the consonants and tension."
+msgstr "Cómo suena la voz: su carácter, los agudos, los graves, la claridad de las consonantes y la tensión."
+
+#. Translators: Title of a tab of the Tiresias settings panel: melody and pauses of speech.
+msgid "Intonation and pauses"
+msgstr "Entonación y pausas"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "The melody of questions, the emphasis and the length of the pauses."
+msgstr "La melodía de las preguntas, el énfasis y la duración de las pausas."
+
+#. Translators: Title of a tab of the Tiresias settings panel: how text is read.
+msgid "Reading"
+msgstr "Lectura"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "Long numbers, emojis, English words and spelling. How much is said in full is chosen with Text reading, in the Speech category."
+msgstr "Los números largos, los emojis, las palabras inglesas y el deletreo. Cuánto se desarrolla el texto se elige en «Lectura del texto», en la categoría Voz."
+
+#. Translators: Label of a read-only field shown in the Sound, Intonation and pauses and Reading tabs of the
+#. Tiresias settings panel while NVDA is using another synthesizer.
+msgid "Information:"
+msgstr "Información:"
+
+#. Translators: Shown in the Sound, Intonation and pauses and Reading tabs of the Tiresias settings panel
+#. while NVDA is using another synthesizer.
+msgid "Choose Tiresias as the synthesizer in the Speech category to change these settings."
+msgstr "Elija Tiresias como sintetizador en la categoría Voz para cambiar estos ajustes."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "These settings belong to the Tiresias synthesizer. They appear here as soon as Tiresias is the synthesizer of NVDA."
+msgstr "Estos ajustes son del sintetizador Tiresias. Aparecen aquí en cuanto Tiresias es el sintetizador de NVDA."
+
+#. Translators: Title of a tab of the Tiresias settings panel.
+msgid "Updates"
+msgstr "Actualizaciones"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "New versions of the add-on, new translations and what is removed when the add-on is uninstalled."
+msgstr "Versiones nuevas del complemento, traducciones nuevas y lo que se borra al desinstalar el complemento."
+
+#. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
+msgid "Check for new versions of Tiresias TTS a&utomatically"
+msgstr "Buscar versiones nuevas de Tiresias TTS a&utomáticamente"
+
+#. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
+msgid "Update the &languages and the user guide automatically"
+msgstr "Actualizar los &idiomas y el manual automáticamente"
+
+#. Translators: Label of a button in the Updates tab of the Tiresias settings panel.
+msgid "Check for a new &version now"
+msgstr "Buscar una &versión nueva ahora"
+
+#. Translators: Label of a button in the Updates tab of the Tiresias settings panel.
+msgid "Check for new languages and &documentation now"
+msgstr "Buscar idiomas y &documentación nuevos ahora"
+
+#. Translators: Label of a checkbox in the Updates tab of the Tiresias settings panel.
+msgid "&Remove every trace of Tiresias TTS when the add-on is uninstalled"
+msgstr "&Eliminar todo rastro de Tiresias TTS al desinstalar el complemento"
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Once a day, Tiresias asks GitHub whether there is a newer version of the add-on and offers to install it. Nothing about you or your computer is sent. Only versions signed by the author are accepted."
+msgstr "Una vez al día, Tiresias pregunta a GitHub si hay una versión más reciente del complemento y ofrece instalarla. No se envía nada sobre usted ni sobre su equipo. Solo se aceptan versiones firmadas por el autor."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Once a day, Tiresias downloads new translations of the add-on and of its user guide when there are any, without waiting for a new version. They are seen after restarting NVDA. The languages in which the voice speaks are part of the speech engine and only change with a new version of the add-on."
+msgstr "Una vez al día, Tiresias descarga las traducciones nuevas del complemento y de su manual cuando las hay, sin esperar a una versión nueva. Se ven tras reiniciar NVDA. Los idiomas en los que habla la voz forman parte del motor de voz y solo cambian con una versión nueva del complemento."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Checks right now whether there is a newer version of the add-on and tells you the result."
+msgstr "Comprueba ahora mismo si hay una versión más reciente del complemento y le dice el resultado."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Checks right now whether there are newer translations or a newer user guide, installs them and tells you the result."
+msgstr "Comprueba ahora mismo si hay traducciones o un manual más recientes, los instala y le dice el resultado."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "If it is checked, uninstalling the add-on also deletes everything it has left in NVDA: the voice settings of Tiresias in every configuration profile, the NVDA voice dictionaries of its voices, the pronunciation dictionary, the voice profiles, these options and the gestures assigned to its commands. If it is not checked, all that is kept for a later installation. Updating the add-on never deletes anything."
+msgstr "Si está marcada, al desinstalar el complemento se borra también todo lo que ha dejado en NVDA: los ajustes de voz de Tiresias en todos los perfiles de configuración, los diccionarios de voz de NVDA de sus voces, el diccionario de pronunciación, los perfiles de voz, estas opciones y los gestos asignados a sus órdenes. Si no está marcada, todo eso se conserva para una instalación posterior. Actualizar el complemento nunca borra nada."
+
+#. Translators: Error shown when the options of the Updates tab of Tiresias cannot be saved.
+msgid "The update options could not be saved. See the NVDA log for details."
+msgstr "No se han podido guardar las opciones de actualización. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Title of a tab of the Tiresias settings panel.
+msgid "About"
+msgstr "Acerca de"
+
+#. Translators: Help (Control+H) of a tab of the Tiresias settings panel.
+msgid "Author, versions, licenses and the user guide."
+msgstr "Autor, versiones, licencias y el manual."
+
+#. Translators: Label of a read-only text box in the Tiresias settings panel with the
+#. versions and the licenses of the add-on.
+msgid "A&bout:"
+msgstr "Acerca &de:"
+
+#. Translators: Label of a button in the Tiresias settings panel: opens the user guide of
+#. the add-on.
+msgid "&Help"
+msgstr "A&yuda"
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Author, versions and licenses. Read it with the arrow keys."
+msgstr "Autor, versiones y licencias. Se lee con las flechas."
+
+#. Translators: Help (Control+H) of a control in the Tiresias settings panel.
+msgid "Opens the complete user guide. For the help of a single control, press Control+H on it."
+msgstr "Abre el manual completo. Para la ayuda de un solo control, pulse Control+H sobre él."
+
+#. Translators: Title of the dialog to add an entry to the Tiresias pronunciation dictionary.
+msgid "Add dictionary entry"
+msgstr "Añadir entrada al diccionario"
+
+#. Translators: Question shown when the word typed in the Tiresias pronunciation
+#. dictionary already has an entry. {word} is that word.
+msgid "The dictionary already has an entry for {word}. Do you want to replace it?"
+msgstr "El diccionario ya tiene una entrada para {word}. ¿Quiere sustituirla?"
+
+#. Translators: Title of the dialog to edit an entry of the Tiresias pronunciation dictionary.
+msgid "Edit dictionary entry"
+msgstr "Editar entrada del diccionario"
+
+#. Translators: Shown when the Test button of the Tiresias pronunciation dictionary is
+#. pressed while NVDA is using another synthesizer.
+msgid "To test an entry, first choose Tiresias as the synthesizer in the Speech category."
+msgstr "Para probar una entrada, elija antes Tiresias como sintetizador en la categoría Voz."
+
+#. Translators: File type shown in the dialogs to import or export the Tiresias
+#. pronunciation dictionary.
+msgid "Text files (*.txt)"
+msgstr "Archivos de texto (*.txt)"
+
+#. Translators: File type shown in the dialogs to import or export the Tiresias
+#. pronunciation dictionary.
+msgid "All files (*.*)"
+msgstr "Todos los archivos (*.*)"
+
+#. Translators: Title of the dialog to choose a pronunciation dictionary file to import
+#. into Tiresias.
+msgid "Import pronunciation dictionary"
+msgstr "Importar diccionario de pronunciación"
+
+#. Translators: Error shown when a pronunciation dictionary file cannot be read.
+msgid "The file could not be read."
+msgstr "No se pudo leer el archivo."
+
+#. Translators: Shown when the file chosen to import into the Tiresias pronunciation
+#. dictionary has no valid entries. Each line must look like word=text.
+msgid "The file has no valid entries. Each line must have the form word=text."
+msgstr "El archivo no tiene entradas válidas. Cada línea debe tener la forma palabra=texto."
+
+#. Translators: Shown after importing a file into the Tiresias pronunciation dictionary.
+#. {count} is the number of entries read from the file.
+msgid "Entries imported: {count}."
+msgstr "Entradas importadas: {count}."
+
+#. Translators: Title of the dialog to choose where to save a copy of the Tiresias
+#. pronunciation dictionary.
+msgid "Export pronunciation dictionary"
+msgstr "Exportar diccionario de pronunciación"
+
+#. Translators: Error shown when a pronunciation dictionary file cannot be written.
+msgid "The file could not be saved."
+msgstr "No se pudo guardar el archivo."
+
+#. Translators: Shown after exporting the Tiresias pronunciation dictionary to a file.
+#. {count} is the number of entries written.
+msgid "Entries exported: {count}."
+msgstr "Entradas exportadas: {count}."
+
+#. Translators: Error shown when the Tiresias voice profiles cannot be saved.
+msgid "The voice profiles could not be saved. See the NVDA log for details."
+msgstr "No se pudieron guardar los perfiles de voz. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Label of the edit field of the dialog that asks for the name of a Tiresias
+#. voice profile.
+msgid "Profile name:"
+msgstr "Nombre del perfil:"
+
+#. Translators: Title of the dialog that asks for the name of a Tiresias voice profile.
+msgid "Save voice profile"
+msgstr "Guardar perfil de voz"
+
+#. Translators: Shown when a voice profile button of the Tiresias settings panel is pressed
+#. while NVDA is using another synthesizer.
+msgid "To use voice profiles, first choose Tiresias as the synthesizer in the Speech category."
+msgstr "Para usar los perfiles de voz, elija antes Tiresias como sintetizador en la categoría Voz."
+
+#. Translators: Question shown when saving a Tiresias voice profile with a name that
+#. already exists. {name} is that name.
+msgid "There is already a profile called {name}. Do you want to replace it?"
+msgstr "Ya existe un perfil llamado {name}. ¿Quiere sustituirlo?"
+
+#. Translators: Error shown when a Tiresias voice profile cannot be created.
+msgid "The profile could not be saved. See the NVDA log for details."
+msgstr "No se pudo guardar el perfil. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Shown after saving a Tiresias voice profile. {name} is the name of the profile.
+msgid "Profile {name} saved."
+msgstr "Perfil {name} guardado."
+
+#. Translators: Error shown when a Tiresias voice profile cannot be applied.
+msgid "The profile could not be loaded. See the NVDA log for details."
+msgstr "No se pudo cargar el perfil. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Shown after loading a Tiresias voice profile that has settings this version
+#. does not know. {name} is the name of the profile and {count} a number of settings.
+msgid "Profile {name} loaded. Settings that could not be applied: {count}."
+msgstr "Perfil {name} cargado. Ajustes que no se pudieron aplicar: {count}."
+
+#. Translators: Shown after loading a Tiresias voice profile. {name} is the name of the profile.
+msgid "Profile {name} loaded."
+msgstr "Perfil {name} cargado."
+
+#. Translators: Confirmation question before deleting a Tiresias voice profile.
+#. {name} is the name of the profile.
+msgid "Do you want to delete the profile {name}? This cannot be undone."
+msgstr "¿Quiere borrar el perfil {name}? Esta acción no se puede deshacer."
+
+#. Translators: Shown when the button to reset the voice is pressed in the Tiresias
+#. settings panel while NVDA is using another synthesizer.
+msgid "To reset the voice, first choose Tiresias as the synthesizer in the Speech category."
+msgstr "Para restablecer la voz, elija antes Tiresias como sintetizador en la categoría Voz."
+
+#. Translators: Confirmation question of the button that resets the Tiresias voice.
+msgid "All the voice settings of Tiresias (voice, rate, pitch, timbre, pauses and reading options) will return to their factory values. The language, the pronunciation dictionary and the saved profiles will not change. Do you want to continue?"
+msgstr "Todos los ajustes de voz de Tiresias (voz, velocidad, tono, timbre, pausas y opciones de lectura) volverán a sus valores de fábrica. El idioma, el diccionario de pronunciación y los perfiles guardados no cambiarán. ¿Quiere continuar?"
+
+#. Translators: Error shown when the Tiresias voice cannot be reset.
+msgid "The voice could not be reset. See the NVDA log for details."
+msgstr "No se pudo restablecer la voz. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Shown after resetting the Tiresias voice to its factory values.
+msgid "The voice has been reset to its factory values."
+msgstr "La voz ha vuelto a sus valores de fábrica."
+
+#. Translators: Error shown when the Tiresias pronunciation dictionary cannot be saved.
+msgid "The pronunciation dictionary could not be saved. See the NVDA log for details."
+msgstr "No se pudo guardar el diccionario de pronunciación. Consulte el registro de NVDA para más detalles."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The signature of the language package is not valid."
+msgstr "La firma del paquete de idiomas no es válida."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The signed language package is not for this version of Tiresias TTS."
+msgstr "El paquete de idiomas firmado no es para esta versión de Tiresias TTS."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The address of the language package is not the expected one."
+msgstr "La dirección del paquete de idiomas no es la esperada."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The signed revision of the language package is not valid."
+msgstr "La revisión firmada del paquete de idiomas no es válida."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The signed size of the language package is not valid."
+msgstr "El tamaño firmado del paquete de idiomas no es válido."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The signed SHA-256 of the language package is not valid."
+msgstr "El SHA-256 firmado del paquete de idiomas no es válido."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The manifest of the language package does not come from the expected place."
+msgstr "El manifiesto del paquete de idiomas no viene del lugar esperado."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The downloaded language package does not match the signed one (size or SHA-256)."
+msgstr "El paquete de idiomas descargado no coincide con el firmado (tamaño o SHA-256)."
+
+#. Translators: Error of the language updater of Tiresias.
+msgid "The language package is damaged or has files that are not translations or documentation."
+msgstr "El paquete de idiomas está dañado o tiene ficheros que no son traducciones ni documentación."
+
+#. Translators: Spoken when the user asks to check for new languages of Tiresias while a check is running.
+msgid "Already checking for new languages and documentation."
+msgstr "Ya se están buscando idiomas y documentación nuevos."
+
+#. Translators: Spoken when the user asks to check for new languages of Tiresias.
+msgid "Checking for new languages and documentation..."
+msgstr "Buscando idiomas y documentación nuevos..."
+
+#. Translators: Title of the messages of the language updater of Tiresias.
+msgid "Tiresias TTS languages"
+msgstr "Idiomas de Tiresias TTS"
+
+#. Translators: Said after the translations or the user guide of Tiresias have been updated.
+msgid "The translations or the user guide of Tiresias TTS have been updated. Restart NVDA to see them."
+msgstr "Las traducciones o el manual de Tiresias TTS se han actualizado. Reinicie NVDA para verlos."
+
+#. Translators: Shown after checking for new languages of Tiresias when there is nothing newer.
+msgid "There are no new translations or documentation for this version of Tiresias TTS."
+msgstr "No hay traducciones ni documentación nuevas para esta versión de Tiresias TTS."
+
+#. Translators: Help (Control+H) of the Voice setting of Tiresias.
+msgid "The character that speaks. Any voice speaks any language. When you change it, pitch, inflection, head size, roughness and breathiness move to the values of the new voice."
+msgstr "El personaje que habla. Cualquier voz habla cualquier idioma. Al cambiarla, el tono, la entonación, el tamaño de cabeza, la rugosidad y el soplo pasan a los valores de la voz nueva."
+
+#. Translators: Help (Control+H) of the Variant setting of Tiresias.
+msgid "The language or dialect of the voice. NVDA can also change it by itself while reading if automatic language switching is on."
+msgstr "El idioma o dialecto de la voz. NVDA también puede cambiarlo por su cuenta al leer, si tiene activado el cambio automático de idioma."
+
+#. Translators: Help (Control+H) of the Rate setting of Tiresias.
+msgid "How fast it speaks, from 0 to 100. The initial value is 50. The higher the value, the faster the speech; pauses shorten in the same proportion."
+msgstr "La rapidez con la que habla, de 0 a 100. El valor inicial es 50. Cuanto mayor es el valor, más deprisa habla; las pausas se acortan en la misma proporción."
+
+#. Translators: Help (Control+H) of the Rate boost setting of Tiresias.
+msgid "Multiplies the rate by 1.6, for people who need to read very fast. If speech becomes hard to follow, uncheck it or raise Consonant clarity in the Tiresias TTS category, Sound tab."
+msgstr "Multiplica la velocidad por 1,6, para quien necesita leer muy deprisa. Si cuesta seguir la voz, desmárquelo o suba la Claridad de consonantes en la categoría Tiresias TTS, pestaña Sonido."
+
+#. Translators: Help (Control+H) of the Pitch setting of Tiresias.
+msgid "How high or low the voice is, from 0 to 100. The Tiresias voice has 65. Higher values give a higher voice."
+msgstr "Lo aguda o grave que es la voz, de 0 a 100. La voz Tiresias tiene 65. Con valores más altos la voz es más aguda."
+
+#. Translators: Help (Control+H) of the Inflection setting of Tiresias.
+msgid "How much the voice rises and falls while speaking. With 0 it is monotone; the Tiresias voice has 30. Low values tire less when reading very fast."
+msgstr "Cuánto sube y baja el tono al hablar. Con 0 la voz es monótona; la voz Tiresias tiene 30. Los valores bajos cansan menos al leer muy deprisa."
+
+#. Translators: Help (Control+H) of the Volume setting of Tiresias.
+msgid "The loudness of the voice, from 0 to 100. At 92 it is as loud as the classic synthesizers. From there to 100 it gets clearly louder without distorting, in case you find it too quiet."
+msgstr "Lo fuerte que suena la voz, de 0 a 100. Con 92 suena tan fuerte como los sintetizadores clásicos. De ahí a 100 sube bastante más sin distorsionar, por si suena baja."
+
+#. Translators: Help (Control+H) of the Head size setting of Tiresias.
+msgid "The size of the head that speaks: 50 is medium. Higher values give a larger, deeper voice; lower values, a smaller and thinner one."
+msgstr "El tamaño de la cabeza que habla: 50 es mediano. Con valores más altos la voz es más grande y honda; con más bajos, más pequeña y delgada."
+
+#. Translators: Help (Control+H) of the Roughness setting of Tiresias.
+msgid "Makes the voice hoarse or creaky. With 0 it is clean, which is the clearest choice at high rates."
+msgstr "Hace la voz ronca o cascada. Con 0 es limpia, que es lo más claro a velocidades altas."
+
+#. Translators: Help (Control+H) of the Breathiness setting of Tiresias.
+msgid "Adds air to the voice; at 100 it whispers. With 0 the voice is firm, which is the clearest choice at high rates."
+msgstr "Añade aire a la voz; con 100 susurra. Con 0 la voz es firme, que es lo más claro a velocidades altas."
+
+#. Translators: Help (Control+H) of the Pauses setting of Tiresias.
+msgid "What to do with the pauses of punctuation. Do not shorten, the initial value, keeps the natural pauses and is the best choice for reading; Shorten all pauses is the most agile choice for moving around. With Custom, the pauses last what you choose in the Tiresias TTS category, Intonation and pauses tab."
+msgstr "Qué hacer con las pausas de la puntuación. «No acortar», el valor inicial, mantiene las pausas naturales y es lo mejor para leer; «Acortar todas las pausas» es lo más ágil para moverse. Con «Personalizadas», las pausas duran lo que elijas en la categoría Tiresias TTS, pestaña Entonación y pausas."
+
+#. Translators: Help (Control+H) of the Sample rate setting of Tiresias.
+msgid "The sample rate of the sound, in hertz. 11025 is the initial value and the classic sound. From 16000 up the voice is brighter and s, f and t have more air; above 22050 there is hardly any difference. With 8000 the voice sounds duller, as over the telephone."
+msgstr "La frecuencia de muestreo del sonido, en hercios. 11025 es el valor inicial y el sonido clásico. Desde 16000 la voz es más brillante y la ese, la efe y la te tienen más aire; por encima de 22050 apenas hay diferencia. Con 8000 la voz suena más apagada, como por teléfono."
+
+#. Translators: Help (Control+H) of the Text reading setting of Tiresias. The names in quotation
+#. marks are the options of that list and must match their translations.
+msgid "How much of what is written in short form is said in full. \"Exactly as written\": nothing is expanded; 5 km is read five k m, and a date is three numbers. \"Like Eloquence\", the initial value: everyday abbreviations and measures are said in full, such as 5 km or Dr., but technical ones are spelled: 1 GB is read one g b. \"Everything in full\": 1 GB is read one gigabyte, 10 USD ten dollars and Ctrl control."
+msgstr "Cuánto se desarrolla lo que está escrito en corto. «Tal como está escrito»: no se desarrolla nada; 5 km se lee cinco ka eme, y una fecha son tres números. «Como Eloquence», el valor inicial: las abreviaturas y medidas corrientes se dicen enteras, como 5 km o Dr., pero las técnicas se deletrean: 1 GB se lee uno ge be. «Todo desarrollado»: 1 GB se lee un gigabyte; 10 USD, diez dólares, y Ctrl, control."
+
+#. Translators: Help (Control+H) of the Number reading setting of Tiresias. The name in quotation
+#. marks is an option of that list and must match its translation.
+msgid "How numbers are read: as quantities, digit by digit or in pairs. With \"Long numbers digit by digit\", 2026 is still a quantity, but the digits of a telephone or order number are read one by one. You choose how many digits make a number long in the Tiresias TTS category, Reading tab."
+msgstr "Cómo se leen los números: como cantidades, cifra a cifra o por pares. Con «Números largos, cifra a cifra», 2026 sigue siendo una cantidad, pero las cifras de un teléfono o de un número de pedido se leen una a una. Cuántas cifras hacen largo un número se elige en la categoría Tiresias TTS, pestaña Lectura."
+
+#. Translators: Help (Control+H) of the Sound character setting of Tiresias. The names in quotation
+#. marks are the options of that list and must match their translations.
+msgid "The general colour of the voice. \"Like Eloquence\", the initial value, changes in tiny steps and has a crisp, dry attack. \"Grainy, as in the 1990s\" has brighter and rougher treble. \"Soft\" makes each sound glide into the next. \"Crisp, with extra treble\" adds high frequencies for good headphones and speakers. The second and the last are only noticeable with a sample rate of 16000 or more."
+msgstr "El color general de la voz. «Como Eloquence», el valor inicial, cambia a pasos muy pequeños y ataca los sonidos de forma seca y definida. «Rasposo, como en los años 90» tiene los agudos más brillantes y ásperos. «Suave» hace que cada sonido resbale hacia el siguiente. «Nítido, con más agudos» añade frecuencias altas para buenos auriculares y altavoces. El segundo y el último solo se notan con una frecuencia de muestreo de 16000 o más."
+
+#. Translators: Help (Control+H) of the Treble setting of Tiresias.
+msgid "Boosts or softens the high frequencies. 50 is neutral. Raise it if the voice sounds dull on your speakers; lower it if the s sounds bother you."
+msgstr "Refuerza o suaviza los agudos. 50 es neutro. Súbalo si la voz suena apagada en sus altavoces; bájelo si le molestan las eses."
+
+#. Translators: Help (Control+H) of the Bass setting of Tiresias.
+msgid "Strengthens or weakens the low frequencies. 50 is neutral. Lower it if the voice booms in your headphones; raise it if it sounds thin on small speakers."
+msgstr "Refuerza o debilita los graves. 50 es neutro. Bájalo si la voz retumba en tus auriculares; súbelo si suena delgada en altavoces pequeños."
+
+#. Translators: Help (Control+H) of the Consonant clarity setting of Tiresias.
+msgid "Makes the consonants a little longer and louder, above all the burst of p, t and k and the hiss of s, f and similar sounds, so that words stay clear at high rates. 50 is neutral and lower values soften them. Between 60 and 80 is a good choice if you read very fast."
+msgstr "Hace las consonantes algo más largas y más fuertes, sobre todo el golpe de la p, la t y la k y el roce de la s, la f, la z y la j, para que las palabras sigan claras a velocidades altas. 50 es neutro y los valores más bajos las suavizan. Entre 60 y 80 es una buena elección si lee muy deprisa."
+
+#. Translators: Help (Control+H) of the Voice tension setting of Tiresias.
+msgid "Goes from a relaxed voice to a tense, pressed one. 50 is neutral."
+msgstr "Va de una voz relajada a una voz tensa y apretada. 50 es neutro."
+
+#. Translators: Help (Control+H) of the Emphasis setting of Tiresias.
+msgid "How much the stressed syllables stand out, by making them longer. 50 is neutral."
+msgstr "Cuánto destacan las sílabas tónicas, alargándolas. 50 es neutro."
+
+#. Translators: Help (Control+H) of the Question intonation setting of Tiresias. The names in
+#. quotation marks are the options of that list and must match their translations.
+msgid "How the voice ends questions. \"As in everyday speech\": those answered with yes or no go up, and those that start with a word such as who or when, or that offer a choice, go down. \"Every question goes up\": the voice goes up at the end of all of them, in every language, so that you never miss one. \"As the classic voice\", the initial value: in American English and German every question goes up, as in the classic synthesizers, and the other languages ask as in everyday speech."
+msgstr "Cómo termina la voz las preguntas. «Como al hablar»: suben las que se contestan con sí o no, y bajan las que empiezan por palabras como quién o cuándo y las que dan a elegir. «Suben todas»: la voz sube al final de todas, en cualquier idioma, para que no se te escape ninguna. «Como la voz clásica», el valor inicial: en inglés de Estados Unidos y en alemán suben todas, como en los sintetizadores clásicos, y los demás idiomas preguntan como al hablar."
+
+#. Translators: Help (Control+H) of the Pause at the end of a sentence setting of Tiresias.
+msgid "How long the voice waits after a full stop, a question or an exclamation, at normal rate; it shortens as the rate goes up. The natural pause is 400. If you change it, Pauses, in the Speech category, is set to Custom."
+msgstr "Cuánto espera la voz tras un punto, una pregunta o una exclamación, a velocidad normal; al subir la velocidad se acorta. La pausa natural es 400. Si la cambias, «Pausas», en la categoría Voz, pasa a «Personalizadas»."
+
+#. Translators: Help (Control+H) of the Pause after a comma setting of Tiresias.
+msgid "How long the voice waits after a comma, at normal rate; it shortens as the rate goes up. The pauses of the semicolon and the colon change in the same proportion. The natural pause is 150. If you change it, Pauses, in the Speech category, is set to Custom."
+msgstr "Cuánto espera la voz tras una coma, a velocidad normal; al subir la velocidad se acorta. Las pausas del punto y coma y de los dos puntos cambian en la misma proporción. La pausa natural es 150. Si la cambias, «Pausas», en la categoría Voz, pasa a «Personalizadas»."
+
+#. Translators: Help (Control+H) of the A number is long from this many digits setting of Tiresias.
+msgid "From how many digits a number is read digit by digit. If you change it, Number reading, in the Speech category, is set to Long numbers digit by digit. Dates, times, amounts of money and numbers with thousands separators are always read as such."
+msgstr "A partir de cuántas cifras se lee un número cifra a cifra. Si lo cambia, «Lectura de números», en la categoría Voz, pasa a «Números largos, cifra a cifra». Las fechas, las horas, el dinero y los números con separador de miles se leen siempre como lo que son."
+
+#. Translators: Help (Control+H) of the Emojis setting of Tiresias.
+msgid "What the voice does with the emojis that NVDA sends as they are. If NVDA has already turned them into words, because its Unicode Consortium data option is checked, those words are always read."
+msgstr "Qué hace la voz con los emojis que NVDA le envía tal cual. Si NVDA ya los ha convertido en palabras, porque está marcada su opción de datos del Consorcio Unicode, esas palabras se leen siempre."
+
+#. Translators: Help (Control+H) of the Count repeated emojis setting of Tiresias.
+msgid "When checked, several equal emojis in a row are read once, followed by how many there are. When unchecked, they are read one by one."
+msgstr "Si está marcada, varios emojis iguales seguidos se leen una vez y se dice cuántos hay. Si no, se leen uno a uno."
+
+#. Translators: Help (Control+H) of the Read English words and brands as people say them setting of Tiresias.
+msgid "When checked, common English words and brands, such as YouTube, software or online, are read as people say them in each language. Uncheck it to hear them with the spelling rules of the language, which lets you know how they are written."
+msgstr "Si está marcada, las palabras inglesas y las marcas corrientes, como YouTube, software u online, se leen como se dicen en cada idioma. Desmárquela para oírlas con las reglas del idioma, lo que permite saber cómo están escritas."
+
+#. Translators: Help (Control+H) of the Spelling rate setting of Tiresias.
+msgid "The rate of single letters, also when you move by characters, and of spelling, compared with the rate of reading. With 100 they are the same; with 50, letters take twice as long. Lower it if you read fast and miss letters."
+msgstr "La velocidad de las letras sueltas, también al moverse por caracteres, y del deletreo, comparada con la de lectura. Con 100 es la misma; con 50, las letras duran el doble. Bájala si lees rápido y se te escapan letras."
+
+#. Translators: Help (Control+H) of the Phonetic spelling setting of Tiresias.
+msgid "When checked, spelling uses words such as alfa, bravo, charlie instead of the names of the letters. Useful for telling b from v or m from n."
+msgstr "Si está marcada, al deletrear se usan palabras como alfa, bravo, charlie en lugar de los nombres de las letras. Útil para distinguir la b de la v o la m de la n."
+
+#. Translators: Said by Control+H when the focused control has no help.
+msgid "There is no help for this control."
+msgstr "Este control no tiene ayuda."
+
+#. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
+#. A bigger head makes the voice sound deeper and larger; a smaller one, thinner.
+msgid "Head size"
+msgstr "Tamaño de cabeza"
+
+#. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
+#. Roughness makes the voice sound hoarse or creaky.
+msgid "Roughness"
+msgstr "Rugosidad"
+
+#. Translators: Label of a slider in the voice settings of the Tiresias synthesizer.
+#. Breathiness adds air to the voice; at the maximum the voice whispers.
+msgid "Breathiness"
+msgstr "Soplo"
+
+#. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
+#. It chooses whether the pauses of punctuation are shortened.
+msgid "Pauses"
+msgstr "Pausas"
+
+#. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
+#. It chooses how much of what is written in short form is expanded.
+msgid "Text reading"
+msgstr "Lectura del texto"
+
+#. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
+#. It chooses how numbers are read: as quantities, digit by digit or in pairs.
+msgid "Number reading"
+msgstr "Lectura de números"
+
+#. Translators: Label of a list in the voice settings of the Tiresias synthesizer.
+#. The sample rate of the audio, in hertz.
+msgid "Sample rate"
+msgstr "Frecuencia de muestreo"
+
+#. Translators: Label of a list in the Sound tab of the Tiresias settings panel.
+msgid "Sound character"
+msgstr "Carácter del sonido"
+
+#. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
+#. It boosts or softens the high frequencies of the voice.
+msgid "Treble (50: neutral)"
+msgstr "Agudos (50: neutro)"
+
+#. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
+#. It strengthens or weakens the low frequencies of the voice.
+msgid "Bass (50: neutral)"
+msgstr "Graves (50: neutro)"
+
+#. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
+#. It reinforces the consonants so that speech stays clear at high rates.
+msgid "Consonant clarity (50: neutral)"
+msgstr "Claridad de las consonantes (50: neutra)"
+
+#. Translators: Label of a number field in the Sound tab of the Tiresias settings panel.
+#. Tension goes from a relaxed voice to a pressed, tense one.
+msgid "Voice tension (50: neutral)"
+msgstr "Tensión de la voz (50: neutra)"
+
+#. Translators: Label of a list in the Intonation tab of the Tiresias settings panel.
+#. It chooses whether the voice goes up or down at the end of questions.
+msgid "Question intonation"
+msgstr "Entonación de las preguntas"
+
+#. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
+#. It controls how much the stressed syllables stand out.
+msgid "Emphasis (50: neutral)"
+msgstr "Énfasis (50: neutro)"
+
+#. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
+#. Length, in milliseconds, of the pause at the end of a sentence.
+msgid "Pause at the end of a sentence, in milliseconds"
+msgstr "Pausa al final de la frase, en milisegundos"
+
+#. Translators: Label of a number field in the Intonation tab of the Tiresias settings panel.
+#. Length, in milliseconds, of the pause after a comma.
+msgid "Pause after a comma, in milliseconds"
+msgstr "Pausa tras una coma, en milisegundos"
+
+#. Translators: Label of a number field in the Reading tab of the Tiresias settings panel.
+#. Numbers with this many digits or more are long and can be read digit by digit.
+msgid "A number is long from this many digits"
+msgstr "Un número es largo a partir de estas cifras"
+
+#. Translators: Label of a list in the Reading tab of the Tiresias settings panel.
+msgid "Emojis"
+msgstr "Emojis"
+
+#. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
+#. When checked, a row of the same emoji is read once and followed by how many there are.
+msgid "Count repeated emojis"
+msgstr "Contar los emojis repetidos"
+
+#. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
+#. When checked, English words and brands such as "YouTube" or "software" are read as
+#. people say them in the language of the voice.
+msgid "Read English words and brands as people say them"
+msgstr "Leer las palabras inglesas y las marcas como se dicen"
+
+#. Translators: Label of a number field in the Reading tab of the Tiresias settings panel.
+#. The rate of single letters and of spelling, compared with the reading rate.
+msgid "Spelling rate, as a percentage of the reading rate"
+msgstr "Velocidad del deletreo, en porcentaje de la de lectura"
+
+#. Translators: Label of a checkbox in the Reading tab of the Tiresias settings panel.
+#. When checked, letters are spelled with words such as "alfa, bravo".
+msgid "Phonetic spelling (alfa, bravo, charlie)"
+msgstr "Deletreo fonético (alfa, bravo, charlie)"
+
+#. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
+#. synthesizer: every pause keeps its natural length.
+msgid "Do not shorten"
+msgstr "No acortar"
+
+#. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
+#. synthesizer: only the pause at the end of each text is removed.
+msgid "Shorten at end of text only"
+msgstr "Acortar solo al final del texto"
+
+#. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
+#. synthesizer: the pauses of punctuation are very short and there is none at the end.
+msgid "Shorten all pauses"
+msgstr "Acortar todas las pausas"
+
+#. Translators: An option of the "Pauses" list in the voice settings of the Tiresias
+#. synthesizer: the pauses last what is chosen in the Tiresias TTS category.
+msgid "Custom (in the Tiresias TTS category)"
+msgstr "Personalizadas (en la categoría Tiresias TTS)"
+
+#. Translators: A sample rate in the voice settings of the Tiresias synthesizer.
+#. {rate} is a number such as 22050; Hz means hertz.
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#. Translators: An option of the "Number reading" list in the voice settings of the
+#. Tiresias synthesizer: 1234 is read "one thousand two hundred thirty-four".
+msgid "As quantities"
+msgstr "Como cantidades"
+
+#. Translators: An option of the "Number reading" list in the voice settings of the
+#. Tiresias synthesizer: 1234 is read "one two three four".
+msgid "Digit by digit"
+msgstr "Cifra a cifra"
+
+#. Translators: An option of the "Number reading" list in the voice settings of the
+#. Tiresias synthesizer: 1234 is read "twelve thirty-four".
+msgid "In pairs"
+msgstr "Por pares"
+
+#. Translators: An option of the "Number reading" list in the voice settings of the
+#. Tiresias synthesizer: 2026 is a quantity, but the digits of 5551234 are read one by one.
+msgid "Long numbers digit by digit"
+msgstr "Números largos, cifra a cifra"
+
+#. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
+#. synthesizer: nothing is expanded; "5 km" is read "five k m".
+msgid "Exactly as written"
+msgstr "Tal como está escrito"
+
+#. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
+#. synthesizer: everyday abbreviations are expanded ("5 km" is "five kilometers"), but
+#. technical ones are spelled ("1 GB" is "one g b").
+msgid "Like Eloquence"
+msgstr "Como Eloquence"
+
+#. Translators: An option of the "Text reading" list in the voice settings of the Tiresias
+#. synthesizer: technical abbreviations are expanded too; "1 GB" is "one gigabyte".
+msgid "Everything in full"
+msgstr "Todo desarrollado"
+
+#. Translators: An option of the "Sound character" list in the Tiresias settings panel:
+#. brighter and grainier treble, as in the synthesizers of the 1990s.
+msgid "Grainy, as in the 1990s"
+msgstr "Rasposo, como en los años 90"
+
+#. Translators: An option of the "Sound character" list in the Tiresias settings panel:
+#. each sound glides into the next one.
+msgid "Soft"
+msgstr "Suave"
+
+#. Translators: An option of the "Sound character" list in the Tiresias settings panel:
+#. more high frequencies than the classic synthesizers had.
+msgid "Crisp, with extra treble"
+msgstr "Nítido, con más agudos"
+
+#. Translators: An option of the "Emojis" list in the Tiresias settings panel.
+msgid "Do not read"
+msgstr "No leer"
+
+#. Translators: An option of the "Emojis" list in the Tiresias settings panel.
+msgid "Read without the skin tone"
+msgstr "Leer sin el tono de piel"
+
+#. Translators: An option of the "Emojis" list in the Tiresias settings panel.
+msgid "Read in full"
+msgstr "Leer completos"
+
+#. Translators: An option of the "Question intonation" list in the advanced settings of the
+#. Tiresias synthesizer: questions answered with yes or no go up and the others go down.
+msgid "As in everyday speech"
+msgstr "Como al hablar"
+
+#. Translators: An option of the "Question intonation" list in the advanced settings of the
+#. Tiresias synthesizer: the voice goes up at the end of every question, in every language.
+msgid "Every question goes up"
+msgstr "Suben todas"
+
+#. Translators: An option of the "Question intonation" list in the advanced settings of the
+#. Tiresias synthesizer: as classic synthesizers do, every question goes up in American English and
+#. German, and the other languages ask as in everyday speech.
+msgid "As the classic voice"
+msgstr "Como la voz clásica"

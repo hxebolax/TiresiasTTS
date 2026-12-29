@@ -1,0 +1,53 @@
+# Frases de prueba en español. Formato: texto | lo que debe oírse (opcional).
+# Se admiten varias formas válidas separadas por «||».
+El perro corre por el parque todas las mañanas.
+Mi hermana compró un coche rojo muy barato.
+La niña pequeña juega con un globo amarillo.
+Necesito que me ayudes a guardar este archivo.
+Hoy hace mucho frío y llueve en la ciudad.
+El jefe quiere hablar contigo después de la reunión.
+Zaragoza y Valencia son ciudades grandes de España.
+¿Qué hora es en este momento?
+¿Vienes mañana a la fiesta de cumpleaños?
+Los pingüinos viven en lugares muy fríos.
+El ferrocarril atraviesa las montañas del norte.
+Abre el navegador y busca la página principal.
+Pulsa el botón de aceptar para continuar.
+La ventana se ha cerrado sin guardar los cambios.
+Chocolate, churros y leche caliente para desayunar.
+Ayer llovió mucho y la calle se llenó de agua.
+El gato duerme tranquilo encima de la cama.
+Tengo que escribir una carta a mi abuelo.
+La guitarra española suena muy bien.
+Ocho jóvenes juegan al ajedrez en el jardín. | Ocho jóvenes juegan al ajedrez en el jardín. || 8 jóvenes juegan al ajedrez en el jardín.
+Tengo 25 años. | Tengo 25 años. || Tengo veinticinco años.
+Cuesta 15,50 €. | Cuesta 15 euros con 50 céntimos.
+Son las 10:30. | Son las 10 y 30. || Son las 10 30. || Son las diez y treinta.
+Hay 1.234 personas. | Hay 1234 personas. || Hay mil doscientos treinta y cuatro personas.
+El 12/11/2026 es jueves. | El 12 de noviembre de 2026 es jueves.
+La biblioteca abre a las nueve de la mañana.
+Guarda el documento antes de apagar el ordenador.
+El niño dibuja un árbol verde con hojas grandes.
+Mañana iremos a la playa si no llueve.
+El tren llega con veinte minutos de retraso.
+Ella trabaja en un hospital cerca del centro.
+El botón de inicio está en la esquina inferior izquierda.
+Tengo tres hermanos y dos hermanas.
+La sopa está demasiado caliente todavía.
+Quiero un vaso de agua fría, por favor.
+El lector de pantalla lee el texto en voz alta.
+Enlace visitado, encabezado de nivel dos.
+Casilla de verificación marcada.
+Cuadro combinado contraído, lista con cinco elementos.
+El viernes cenamos pescado con verduras.
+Mi abuela cocina un guiso de carne riquísimo.
+El examen de geografía fue bastante difícil.
+Los jugadores celebraron la victoria en el campo.
+Hay que girar a la derecha en la próxima calle.
+El pájaro azul cantaba sobre la rama.
+Bajo la lluvia, la gente corría hacia el refugio.
+Un kilo de naranjas y medio de fresas.
+El médico dijo que debo descansar más.
+Ese chico juega muy bien al fútbol.
+Hace años que no viajo al extranjero.
+Cuando el diablo no tiene qué hacer, con el rabo mata moscas.

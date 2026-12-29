@@ -1,0 +1,166 @@
+Tiresias TTS - autoría, procedencia y avisos de terceros
+========================================================
+
+Autor
+-----
+Tiresias TTS. Copyright (C) 2026 Héctor J. Benítez Corredera.
+
+Este programa es software libre: puede redistribuirlo y modificarlo bajo los
+términos de la Licencia Pública General de GNU, versión 2 o (a su elección)
+cualquier versión posterior, publicada por la Free Software Foundation. Se
+distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA. El
+texto completo de la licencia está en el fichero LICENSE.
+
+Procedencia del motor de voz
+----------------------------
+Todo el código de Tiresias (sintetizador, reglas acústicas, reglas de
+pronunciación de cada idioma, normalización de texto, canto, complemento de
+NVDA, voces SAPI 5, módulo de Linux, app de macOS y aplicación de Android) está escrito para este proyecto. No contiene
+código de ningún otro sintetizador. Sus datos también son propios, pero muchos
+se han aprendido midiendo otra voz: se explica en los dos apartados siguientes
+y conviene leerlos antes de redistribuir el proyecto.
+
+El sintetizador es un modelo fuente-filtro de formantes de la familia Klatt,
+implementado a partir de las ecuaciones publicadas en la literatura
+científica:
+
+- D. H. Klatt (1980), «Software for a cascade/parallel formant synthesizer»,
+  Journal of the Acoustical Society of America 67(3).
+- D. H. Klatt y L. C. Klatt (1990), «Analysis, synthesis, and perception of
+  voice quality variations among female and male talkers», JASA 87(2).
+- D. H. Klatt (1979), «Synthesis by rule of segmental durations in English
+  sentences».
+- K. Chládková, P. Escudero y P. Boersma (2011), «Context-specific acoustic
+  differences between Peruvian and Iberian Spanish vowels», JASA 130(1).
+- Obras de fonética del español de A. Quilis, E. Martínez Celdrán y
+  T. Navarro Tomás.
+
+Voz de referencia
+-----------------
+El objetivo del proyecto es una voz lo más parecida posible a Eloquence, la que
+prefieren muchas personas ciegas, y mejor que ella donde se pueda. Durante el
+desarrollo se usaron, siempre en local y solo como instrumento de medida, dos
+programas que la hacen sonar:
+
+- Reloq-C (https://github.com/hozosch/Reloq-C), con licencia GPL 3 o posterior,
+  que lleva las reglas de la versión 6.1 de Eloquence. Es la referencia principal:
+  de él salen las duraciones, las formas de los sonidos y la melodía de la 1.1.0, y
+  el catalán central.
+- OpenEVV (https://github.com/Mudb0y/openevv). Su código tiene licencia MIT; sus
+  datos lingüísticos pertenecen a IBM. Fue la primera referencia: de él vienen las
+  lecturas de casi todos los idiomas, qué palabras llevan acento y el análisis de
+  la frase con que se aprende la melodía.
+
+Tiresias no incluye ni necesita ningún fichero de esos programas: ni código, ni
+reglas, ni diccionarios, ni tablas. Pero se parece a esa voz porque ha aprendido
+de ella, y de dos maneras:
+
+- Midiendo lo que hace. Se le dieron miles de frases y de palabras y se
+  apuntaron las lecturas, las duraciones, la melodía y los parámetros acústicos
+  que producía. Las tablas de Tiresias son árboles de decisión ajustados por
+  estadística a esas medidas: resumen cómo habla aquella voz con una estructura
+  propia.
+- Leyendo cómo está hecha. Se estudiaron sus reglas de entonación, de duración y
+  de acento para entender el método, y se escribieron de nuevo, con otra
+  estructura. De ese estudio salen la fórmula de la curva de tono, la ley de la
+  velocidad, la del volumen y el paso de 5 milisegundos (1 en casi todos los
+  idiomas) con que cambian los parámetros. De Reloq-C, además, cuatro leyes del
+  sintetizador, escritas de nuevo y ajustadas con medidas: el nivel de los ruidos sin
+  tope, los 4 decibelios de más de la aspiración, la inclinación de la voz contada
+  desde los 300 Hz y la presencia que gana la voz desde los 16 000 Hz de salida. Y
+  la regla por la que en inglés y en alemán suben todas las preguntas.
+
+El parecido es, por tanto, buscado. El proyecto es gratuito. Quien quiera
+redistribuirlo o explotarlo comercialmente debe conocer este
+origen y valorar por sí mismo sus implicaciones.
+
+De dónde sale cada tabla (nucleo/datos)
+---------------------------------------
+- lectura_*.bin, cómo se lee cada palabra (alemán, inglés, francés, italiano,
+  portugués de Brasil y finés): aprendidas de las lecturas de la voz de
+  referencia. En inglés y en alemán mandan sobre ellas las correcciones de los
+  propios usuarios de Eloquence: el diccionario comunitario que reparte Reloq-C,
+  de dominio público (CC0). En alemán, donde las dos voces de referencia ponen el
+  acento en sitios distintos, se decidió con las transcripciones de WikiPron y una
+  lista propia. Se añaden listas propias de palabras técnicas.
+- tonos_*.bin, la melodía, y acentos_*.txt, qué papel hace cada palabra en la
+  frase: aprendidas de la voz de referencia; el catalán, de Reloq-C. Las clases del catalán, del gallego
+  y del euskera están escritas a mano.
+- fuerza_*.bin, qué palabras llevan acento en la frase y cuáles se dicen de
+  pasada: aprendidas de cómo dice la voz de referencia decenas de miles de
+  frases en sus diez idiomas.
+- colas.txt, lo que tarda la voz en apagarse al final de cada frase según el
+  idioma, el último sonido y el signo: medido en la voz de referencia.
+- coletillas.txt, las fórmulas («¿verdad?», «por favor»), los vocativos y los
+  verbos de decir ante los que la pausa es más breve: listas escritas para este
+  proyecto. Se estudió cómo distingue esos casos la voz de referencia y se
+  midió, frase a frase, cuáles acortan la pausa en cada idioma y cuánto.
+- plantillas_*.bin, la forma y la duración de cada sonido: medidas en la voz de
+  referencia. Las del catalán central, en la de Reloq-C. Las del gallego, el euskera
+  y el portugués de Portugal, idiomas que ella no habla, y lo propio de Valencia y
+  Baleares, se componen con sonidos de los demás; sus
+  vocales y duraciones se han colocado con las medidas de hablantes de las
+  grabaciones OpenSLR 69, 76 y 77, de Google (https://openslr.org), con licencia
+  CC BY-SA 4.0. No se distribuye ninguna grabación.
+- timbre_*.bin, qué vocales son abiertas y cuáles cerradas: aprendidas de
+  diccionarios libres. Catalán: anotaciones de pronunciación del Viccionari
+  (https://ca.wiktionary.org). Gallego: transcripciones del Galizionario
+  (https://gl.wiktionary.org) y unas 450 consultas al «Dicionario de pronuncia da
+  lingua galega», del Instituto da Lingua Galega (https://ilg.usc.gal/pronuncia/).
+  Portugués de Portugal: WikiPron (https://github.com/CUNY-CL/wikipron), que
+  recoge las del Wikcionario. Los textos del Wikcionario tienen licencia CC BY-SA.
+- cortas.tsv, palabras cortas que no son siglas: listas de frecuencias
+  FrequencyWords (https://github.com/hermitdave/FrequencyWords, CC BY-SA 4.0) y
+  WikiPron. Con esas listas se eligieron también las palabras que se
+  preguntaron a la voz de referencia.
+- extranjerismos.tsv, palabras inglesas y marcas, y abreviaturas.txt: escritas a
+  mano para este proyecto.
+- emojis_*.tsv: Unicode CLDR (véase más abajo).
+- nucleo/src/letras.rs, letras con marcas: datos de Unicode.
+
+La pronunciación del euskera sigue la norma 87 de Euskaltzaindia, «Ahoskera
+zaindua» (https://www.euskaltzaindia.eus/dok/arauak/Araua_0087.pdf).
+
+Las incidencias que cuentan los usuarios de Reloq-C ayudaron a encontrar fallos
+de lectura y a decidir varios ajustes (preguntas, graves, cifras de una en una).
+Las soluciones son código propio.
+
+«Eloquence», «ETI-Eloquence» y «ViaVoice» son marcas de sus respectivos
+titulares. Tiresias no tiene relación con ellos ni usa sus nombres de voces.
+
+Unicode CLDR
+------------
+Los nombres de emojis y símbolos (nucleo/datos/emojis_*.tsv) se han generado
+con herramientas/generar_emojis.py a partir de los ficheros «annotations» y
+«annotationsDerived» de Unicode CLDR (https://github.com/unicode-org/cldr).
+
+Copyright © 1991-2026 Unicode, Inc.
+Licencia Unicode-3.0: https://www.unicode.org/license.txt
+
+Se concede permiso, de forma gratuita, a cualquier persona que obtenga una
+copia de los ficheros de datos para usarlos, copiarlos, modificarlos y
+distribuirlos, siempre que este aviso de copyright y de permiso aparezca con
+todas las copias. LOS DATOS SE PROPORCIONAN «TAL CUAL», SIN GARANTÍA DE NINGÚN
+TIPO.
+
+Cajas de Rust (solo en la biblioteca para Android)
+--------------------------------------------------
+jni, jni-sys, combine, cesu8, bytes, memchr, log, cfg-if, thiserror:
+licencias MIT o Apache-2.0, a elección. https://crates.io
+
+Bibliotecas de Android
+----------------------
+AndroidX y Material Components for Android, © Google y The Android Open Source
+Project. Licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+SAPI 5, Speech Dispatcher y macOS
+---------------------------------
+Las voces de Windows, el módulo de Linux y la extensión de macOS usan las
+interfaces públicas de cada sistema. No incluyen código de Microsoft, de Apple
+ni de Speech Dispatcher.
+
+NVDA
+----
+El complemento se carga dentro del lector de pantalla NVDA, de NV Access
+Limited y colaboradores, publicado bajo la GPL versión 2 o posterior.
+https://www.nvaccess.org

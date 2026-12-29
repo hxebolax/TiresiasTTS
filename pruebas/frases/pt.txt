@@ -1,0 +1,41 @@
+# Frases de prueba en portugués (Brasil y Portugal). Formato: texto | lo que debe oírse || otra forma válida.
+O cachorro corre pelo parque todas as manhãs.
+A minha irmã comprou um carro vermelho muito barato.
+A menina pequena brinca com um balão amarelo.
+Preciso que me ajudes a guardar este documento.
+Hoje faz muito frio e chove na cidade.
+O chefe quer falar contigo depois da reunião.
+Lisboa e São Paulo são cidades grandes e bonitas.
+Que horas são neste momento?
+Você vem à festa de aniversário amanhã?
+Os pinguins vivem em lugares muito frios.
+O comboio atravessa as montanhas do norte.
+Abra o navegador e procure a página principal.
+Clique no botão de aceitar para continuar.
+A janela foi fechada sem guardar as alterações.
+Marque a caixa de seleção e escolha uma opção do menu.
+O título e o cabeçalho da tabela estão na primeira linha.
+Abra as configurações e mude o idioma do teclado.
+Não foi possível abrir o arquivo de texto.
+Chocolate, pão quente e leite com café para o pequeno-almoço.
+Ontem choveu muito e a rua ficou cheia de água.
+O gato dorme tranquilo em cima da cama.
+Tenho de escrever uma carta ao meu avô.
+A guitarra portuguesa tem um som muito bonito.
+Oito jovens jogam xadrez no jardim.
+A minha mãe trabalha num hospital perto do rio.
+Obrigado pela ajuda, foi um prazer falar com vocês.
+Nós também queremos aprender a língua portuguesa.
+O coração bate mais depressa quando corremos.
+Quanto custa o bilhete de avião para o Brasil?
+Onde fica a estação de comboios mais próxima?
+A mensagem foi enviada com sucesso para o seu endereço.
+Tenho 25 anos. | Tenho 25 anos. || Tenho vinte e cinco anos.
+Custa 20 €. | Custa 20 euros. || Custa vinte euros.
+O livro custa 15 $. | O livro custa 15 dólares. || O livro custa quinze dólares.
+São 10:30. | São 10 e 30. || São dez e trinta. || São 10h30. || São 10.30.
+Há 1.234 pessoas. | Há 1234 pessoas. || Há 1.234 pessoas. || A 1234 pessoas. || A 1.234 pessoas. || Há mil duzentos e trinta e quatro pessoas. || A mil duzentos e trinta e quatro pessoas.
+O dia 12/11/2026 é quinta-feira. | O dia 12 de novembro de 2026 é quinta-feira. || O dia doze de novembro de dois mil e vinte e seis é quinta-feira.
+A reunião começa às 9:00. | A reunião começa às 9 horas. || A reunião começa às nove horas.
+Moro no 3º andar. | Moro no terceiro andar. || Moro no 3º andar.
+A viagem tem 250 km. | A viagem tem 250 quilômetros. || A viagem tem 250 quilómetros. || A viagem tem 250 km. || A viagem tem duzentos e cinquenta quilômetros. || A viagem tem duzentos e cinquenta quilómetros.

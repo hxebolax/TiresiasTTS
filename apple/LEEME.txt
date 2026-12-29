@@ -1,0 +1,40 @@
+Tiresias TTS para Mac
+=====================
+
+Hace falta macOS 13 o posterior. Vale para Mac con procesador Apple o Intel.
+
+Instalar
+  1. Copie «Tiresias TTS» en la carpeta Aplicaciones.
+  2. Ábrala. La primera vez macOS avisará de que no conoce al desarrollador: abra
+     Ajustes del Sistema, Privacidad y seguridad, y pulse «Abrir igualmente».
+  3. Vaya a Ajustes del Sistema, Accesibilidad, VoiceOver, Voz, y busque las voces
+     que empiezan por «Tiresias».
+
+Si las voces no aparecen
+  Esta app no está firmada con un certificado de Apple, y algunas versiones de macOS
+  solo ofrecen las voces de las apps firmadas. Con una cuenta de Apple gratuita puede
+  firmarla usted mismo en su Mac: los pasos están en
+  https://github.com/hxebolax/TiresiasTTS/blob/main/docs/es/macos.md
+  La ventana de la app y la herramienta tiresias-cli funcionan siempre.
+
+
+Tiresias TTS for Mac
+====================
+
+macOS 13 or later is needed. It works on Macs with Apple or Intel processors.
+
+Install
+  1. Copy "Tiresias TTS" to the Applications folder.
+  2. Open it. The first time macOS will warn that it does not know the developer: open
+     System Settings, Privacy & Security, and press "Open Anyway".
+  3. Go to System Settings, Accessibility, VoiceOver, Speech, and look for the voices
+     that start with "Tiresias".
+
+If the voices do not appear
+  This app is not signed with an Apple certificate, and some versions of macOS only
+  offer the voices of signed apps. With a free Apple account you can sign it yourself on
+  your Mac: the steps are at
+  https://github.com/hxebolax/TiresiasTTS/blob/main/docs/en/macos.md
+  The app window and the tiresias-cli tool always work.
+
+Licencia / License: GPL-2.0-or-later

@@ -1,0 +1,8 @@
+# Prueba mínima de canto: una escala a dos voces.
+tempo=100
+
+[parte] voz=manto pan=-30
+do4/1 do  re4/1 re  mi4/1 mi  fa4/1 fa  | sol4/1 sol  la4/1 la  si4/1 si  do5/2 do  -/1
+
+[parte] voz=tiresias pan=30 volumen=70
+do3/2 do  mi3/2 mi  | sol3/2 sol  do3/3 do  -/1

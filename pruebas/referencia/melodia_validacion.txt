@@ -1,0 +1,52 @@
+# Segundo corpus para melodia.py: frases que no se usaron al ajustar el modelo.
+# Uso: python melodia.py -c melodia_validacion.txt
+Bandeja de entrada, tres mensajes sin leer
+Nombre de usuario, edición
+Contraseña, edición protegida
+botón Iniciar sesión
+casilla de verificación no marcada Recordar contraseña
+lista con cinco elementos
+Explorador de archivos
+Configuración de voz
+Velocidad, deslizador, cuarenta por ciento
+Sin título, Bloc de notas
+¿Desea guardar los cambios antes de salir?
+El archivo ya existe. ¿Desea reemplazarlo?
+Descarga completada
+Error: no se encontró el archivo.
+Cargando, por favor espere
+Batería al veinte por ciento
+Son las doce y media
+lunes, dos de marzo
+Nueva pestaña
+Cerrar ventana
+tabla con tres filas y cuatro columnas
+fila dos, columna tres
+encabezado nivel uno
+enlace, Inicio
+Buscar en la web
+Escriba aquí para buscar
+menú contextual
+Copiar
+Pegar
+Seleccionar todo
+Deshacer escritura
+activado
+desactivado
+no disponible
+alternar pantalla completa
+Mayúsculas activadas
+Documentos, carpeta, cuatro de nueve
+Esta es una prueba de la voz.
+Mañana tengo una reunión a las diez.
+Me gustaría saber cuánto cuesta el billete.
+No puedo abrir el documento que me enviaste ayer.
+Los niños juegan en el parque mientras sus padres hablan.
+Si llueve mañana, nos quedaremos en casa.
+Gracias por tu ayuda.
+Hasta luego.
+Buenos días.
+¿Cómo estás?
+¿Puedes ayudarme con esto?
+¡Qué sorpresa!
+¡Feliz cumpleaños!

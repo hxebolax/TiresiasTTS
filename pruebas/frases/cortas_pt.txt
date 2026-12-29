@@ -1,0 +1,140 @@
+# Frases curtas do dia a dia em português.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+vem cá
+vem comigo
+volta aqui
+vamos
+vai embora
+vai para casa
+continua
+levanta
+senta aqui
+escuta
+para com isso
+cuidado
+olha isso
+me diz
+me conta
+me mostra
+me ajuda
+acredita em mim
+me liga
+me deixa
+deixa pra lá
+faz isso
+faz agora
+espera um pouco
+eu sei
+não sei
+eu sei disso
+eu também
+eu não
+já vou
+estou indo
+estou aqui
+estou cansado
+estou com fome
+eu te amo
+acho que sim
+espero que sim
+você também
+você primeiro
+ele foi embora
+ela sabe
+funciona
+não funciona
+é tarde
+é verdade
+é meu
+tudo bem
+sinto muito
+vamos lá
+eles chegaram
+é tudo
+isso mesmo
+está bom
+acabou
+este aqui
+aquele ali
+ainda não
+agora não
+não muito
+de jeito nenhum
+nem pensar
+sem problema
+claro
+claro que não
+por que não
+para quê
+e agora
+o que mais
+o que é isso
+o que houve
+que horas são
+quem é
+quem sabe
+onde você está
+onde ela está
+aonde você vai
+quando você vem
+quanto custa
+como vai
+como você está
+tudo bem com você
+é verdade mesmo
+ele está aqui
+tem certeza
+você está aí
+você sabe
+está me ouvindo
+e você
+e então
+e depois
+eu também não
+bem aqui
+lá longe
+por aqui
+mais uma vez
+outra vez
+finalmente
+em casa
+de repente
+com certeza
+para você
+a propósito
+tarde demais
+demais
+muito bem
+muito bonito
+bom dia
+boa noite
+boa sorte
+bom trabalho
+muito obrigado
+obrigado mesmo
+até logo
+até mais
+até amanhã
+se cuida
+pega isso
+abrir arquivo
+salvar como
+salvar alterações
+fechar janela
+localizar texto
+selecionar tudo
+ir para
+voltar atrás
+minha mãe veio
+seu pai ligou
+a criança dorme
+a casa azul
+mais um dia
+um pouco mais
+mais nada
+todos juntos
+hoje cedo
+hoje à noite
+amanhã cedo
+quem é ele

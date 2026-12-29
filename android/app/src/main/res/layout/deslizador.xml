@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deslizador con título y valor. Lo monta la clase Deslizador: para TalkBack es una sola parada, la barra. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:paddingTop="12dp">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:baselineAligned="false"
+		android:orientation="horizontal">
+
+		<TextView
+			android:id="@+id/deslizador_titulo"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+		<TextView
+			android:id="@+id/deslizador_valor"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:paddingStart="16dp"
+			android:paddingEnd="0dp"
+			android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
+	</LinearLayout>
+
+	<SeekBar
+		android:id="@+id/deslizador_barra"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:minHeight="48dp" />
+</LinearLayout>

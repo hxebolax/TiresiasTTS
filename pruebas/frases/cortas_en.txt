@@ -1,0 +1,153 @@
+# Everyday short phrases in English.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+come here
+come with me
+come back
+come on
+go away
+go home
+go on
+get out
+get up
+sit down
+stand up
+wake up
+hold on
+hurry up
+look out
+look at this
+tell me
+tell me more
+show me
+help me
+trust me
+call me
+let me see
+let it go
+leave it
+stop it
+do it
+do it now
+I know
+I see
+I think so
+I hope so
+I don't know
+I don't care
+I do
+I did
+I will
+I can
+I can't
+I'm fine
+I'm here
+I'm sorry
+I'm not sure
+I love you
+you too
+you first
+you know
+you see
+he left
+she knows
+it works
+it is late
+it is mine
+it is true
+it's okay
+it's over
+we know
+they left
+that's it
+that's right
+that's all
+that's fine
+this one
+that one
+not yet
+not now
+not really
+not at all
+not me
+no way
+no problem
+of course
+of course not
+why not
+what for
+what now
+what else
+what is it
+what happened
+what time is it
+who is it
+who knows
+who cares
+where to
+where are you
+when is it
+how much
+how many
+how are you
+how come
+is it true
+is he here
+are you sure
+are you there
+do you know
+can you hear me
+and you
+and then
+so what
+me too
+me neither
+right now
+right here
+right away
+over there
+over here
+once more
+one more time
+once again
+at last
+at least
+at home
+at once
+for sure
+for now
+for you
+by the way
+in fact
+in time
+on time
+too late
+too much
+very well
+very good
+good morning
+good night
+good luck
+good job
+thank you
+thanks a lot
+see you
+see you later
+take care
+take it
+open file
+save as
+save changes
+close window
+find text
+select all
+go to
+go back
+my mother came
+your father called
+the child sleeps
+the blue house
+one more day
+a little more
+nothing else
+all together

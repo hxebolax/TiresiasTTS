@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Pantalla principal: lo esencial a mano (voz del sistema, prueba, idioma, voz y
+	los ajustes de IBMTTS: velocidad, potenciador, tono, inflexión, volumen, tamaño
+	de cabeza, rugosidad, soplo y pausas) y, debajo, la entrada a todo lo demás.
+	Los textos con la etiqueta «encabezado» son encabezados para TalkBack.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/raiz"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+
+	<com.google.android.material.appbar.MaterialToolbar
+		android:id="@+id/barra"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:minHeight="?attr/actionBarSize" />
+
+	<androidx.core.widget.NestedScrollView
+		android:id="@+id/desplazable"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1"
+		android:fillViewport="true">
+
+		<LinearLayout
+			android:id="@+id/contenido"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:paddingStart="16dp"
+			android:paddingEnd="16dp"
+			android:paddingBottom="24dp">
+
+			<TextView
+				android:id="@+id/titulo_sistema"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="24dp"
+				android:paddingBottom="8dp"
+				android:tag="encabezado"
+				android:text="@string/titulo_voz_sistema"
+				android:textAppearance="@style/Texto.Encabezado" />
+			<TextView
+				android:id="@+id/estado_motor"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
+			<Button
+				android:id="@+id/boton_establecer"
+				style="@style/Boton.Ancho"
+				android:text="@string/establecer_voz_sistema" />
+
+			<TextView
+				android:id="@+id/titulo_prueba"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="24dp"
+				android:paddingBottom="8dp"
+				android:tag="encabezado"
+				android:text="@string/titulo_prueba"
+				android:textAppearance="@style/Texto.Encabezado" />
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/contenedor_texto"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:hint="@string/texto_para_decir">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/campo_texto"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:gravity="top|start"
+					android:importantForAutofill="no"
+					android:inputType="textMultiLine|textCapSentences"
+					android:maxLines="6"
+					android:minHeight="56dp"
+					android:minLines="2" />
+			</com.google.android.material.textfield.TextInputLayout>
+			<Button
+				android:id="@+id/boton_decir"
+				style="@style/Boton.Ancho"
+				android:text="@string/decir" />
+			<Button
+				android:id="@+id/boton_detener"
+				style="@style/Boton.Secundario"
+				android:text="@string/detener" />
+			<Button
+				android:id="@+id/boton_muestra"
+				style="@style/Boton.Secundario"
+				android:text="@string/decir_muestra" />
+
+			<TextView
+				android:id="@+id/titulo_voz"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="24dp"
+				android:paddingBottom="8dp"
+				android:tag="encabezado"
+				android:text="@string/titulo_voz"
+				android:textAppearance="@style/Texto.Encabezado" />
+			<Button
+				android:id="@+id/boton_idioma"
+				style="@style/Boton.Seccion" />
+			<Button
+				android:id="@+id/boton_personaje"
+				style="@style/Boton.Seccion" />
+			<include
+				android:id="@+id/deslizador_velocidad"
+				layout="@layout/deslizador" />
+			<com.google.android.material.materialswitch.MaterialSwitch
+				android:id="@+id/interruptor_potenciador"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:minHeight="56dp"
+				android:text="@string/ajuste_potenciador"
+				android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+			<include
+				android:id="@+id/deslizador_tono"
+				layout="@layout/deslizador" />
+			<include
+				android:id="@+id/deslizador_entonacion"
+				layout="@layout/deslizador" />
+			<include
+				android:id="@+id/deslizador_volumen"
+				layout="@layout/deslizador" />
+			<include
+				android:id="@+id/deslizador_cabeza"
+				layout="@layout/deslizador" />
+			<include
+				android:id="@+id/deslizador_aspereza"
+				layout="@layout/deslizador" />
+			<include
+				android:id="@+id/deslizador_soplo"
+				layout="@layout/deslizador" />
+			<Button
+				android:id="@+id/boton_pausas"
+				style="@style/Boton.Seccion" />
+
+			<TextView
+				android:id="@+id/titulo_mas_ajustes"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="24dp"
+				android:paddingBottom="8dp"
+				android:tag="encabezado"
+				android:text="@string/titulo_mas_ajustes"
+				android:textAppearance="@style/Texto.Encabezado" />
+			<Button
+				android:id="@+id/boton_voz"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_voz" />
+			<Button
+				android:id="@+id/boton_lectura"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_lectura" />
+			<Button
+				android:id="@+id/boton_avanzados"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_avanzados" />
+			<Button
+				android:id="@+id/boton_sistema"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_sistema" />
+			<Button
+				android:id="@+id/boton_diccionario"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_diccionario" />
+			<Button
+				android:id="@+id/boton_perfiles"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_perfiles" />
+
+			<TextView
+				android:id="@+id/titulo_informacion"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="24dp"
+				android:paddingBottom="8dp"
+				android:tag="encabezado"
+				android:text="@string/titulo_informacion"
+				android:textAppearance="@style/Texto.Encabezado" />
+			<Button
+				android:id="@+id/boton_ayuda"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_ayuda" />
+			<Button
+				android:id="@+id/boton_acerca"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_acerca" />
+		</LinearLayout>
+	</androidx.core.widget.NestedScrollView>
+</LinearLayout>

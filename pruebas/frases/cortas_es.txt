@@ -1,0 +1,149 @@
+# Frases cortas de uso diario en español.
+# Frases cortas de uso diario, sin signo final y con la mayúscula que llevarían en medio de un texto.
+# Con ellas escribe pruebas/referencia/corpus_cortas.py las frases de refuerzo de las duraciones.
+ven aquí
+ven conmigo
+dime algo
+dímelo ya
+no lo sé
+no sé nada
+ya lo sé
+lo sé yo
+ya está
+ya voy
+ya vengo
+me voy
+nos vamos
+se fue
+se acabó
+hay alguien
+no hay nadie
+no hay nada
+está bien
+está aquí
+estoy aquí
+aquí estoy
+es mío
+es tuyo
+es para ti
+no es para ti
+es verdad
+no es verdad
+es tarde
+es pronto
+hace frío
+hace calor
+tengo sueño
+tengo hambre
+tengo prisa
+qué va
+qué bien
+qué pena
+qué tal
+qué pasa
+qué quieres
+qué dices
+qué hora es
+quién es
+quién viene
+dónde estás
+dónde vas
+cómo estás
+cómo te llamas
+cuándo vienes
+cuánto cuesta
+por qué no
+para qué sirve
+y tú
+y yo
+y eso
+y ahora qué
+a ver
+a dormir
+a comer
+a casa
+ir a
+ir a casa
+volver atrás
+abrir archivo
+guardar como
+guardar cambios
+cerrar ventana
+buscar texto
+copiar todo
+sin duda
+sin falta
+con cuidado
+con calma
+de nada
+de acuerdo
+de verdad
+de pronto
+en serio
+en casa
+por favor
+por supuesto
+por fin
+por aquí
+para siempre
+hasta luego
+hasta mañana
+buenos días
+buenas tardes
+buenas noches
+muchas gracias
+muy bien
+muy mal
+más o menos
+mucho mejor
+mucho gusto
+tal vez
+otra vez
+ahora mismo
+ahora no
+todavía no
+nunca más
+casi nada
+claro que sí
+claro que no
+creo que sí
+creo que no
+me gusta
+no me gusta
+te quiero
+te espero
+lo siento
+lo dudo
+lo haré
+la vi
+los tengo
+pasa algo
+viene ya
+llegó tarde
+come despacio
+habla más alto
+mira esto
+oye tú
+espera un momento
+cierra la puerta
+abre la ventana
+dame la mano
+toma asiento
+vamos allá
+vamos a ver
+es mi casa
+es su libro
+mi madre vino
+tu padre llamó
+el niño duerme
+la casa azul
+un día más
+una vez más
+este no
+ese sí
+aquel otro
+nada más
+algo más
+poco a poco
+todo bien
+todos juntos

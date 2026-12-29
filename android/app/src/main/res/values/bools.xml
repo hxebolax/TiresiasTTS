@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Los nombres de idiomas y voces que da el motor vienen en español y en inglés: aquí se elige cuál mostrar -->
+	<bool name="interfaz_en_espanol">true</bool>
+</resources>

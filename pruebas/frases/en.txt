@@ -1,0 +1,36 @@
+# Frases de prueba en inglés. Formato: texto | lo que debe oírse (opcional; varias formas válidas separadas por ||).
+The dog runs in the park every morning.
+My sister bought a very cheap red car.
+The little girl plays with a yellow balloon.
+I need you to help me save this file.
+It is very cold today and it is raining in the city.
+The boss wants to talk to you after the meeting.
+London and Manchester are big cities in England.
+What time is it right now?
+Are you coming to the birthday party tomorrow?
+Penguins live in very cold places.
+The train goes through the mountains in the north.
+Open the browser and search for the home page. | Open the browser and search for the home page. || Open the browser and search for the homepage.
+Press the accept button to continue.
+The window was closed without saving the changes.
+Check box checked, remember my password. | Check box checked, remember my password. || Checkbox checked, remember my password.
+Heading level two, settings and privacy. | Heading level two, settings and privacy. || Heading level 2, settings and privacy.
+Link, download the latest version.
+Edit, type your user name and press enter. | Edit, type your user name and press enter. || Edit, type your username and press enter.
+The file has been copied to the clipboard.
+Screen readers help blind people use computers.
+Would you like to install the update now?
+She thought about the weather through the night.
+Please choose a different language from the list.
+The quick brown fox jumps over the lazy dog.
+Thank you very much for your message.
+I have 3 new messages. | I have three new messages. || I have 3 new messages.
+The meeting is at 10:30. | The meeting is at ten thirty. || The meeting is at 10:30. || The meeting is at 1030.
+The ticket costs $25. | The ticket costs twenty-five dollars. || The ticket costs $25. || The ticket costs 25 dollars.
+He was born in 1999. | He was born in nineteen ninety-nine. || He was born in 1999.
+There are 365 days in a year. | There are three hundred sixty-five days in a year. || There are three hundred and sixty-five days in a year. || There are 365 days in a year.
+The battery is at 80%. | The battery is at eighty percent. || The battery is at 80%. || The battery is at 80 percent.
+It is the 3rd time I call you. | It is the third time I call you. || It is the 3rd time I call you.
+The book costs £12.50. | The book costs twelve pounds and fifty pence. || The book costs £12.50. || The book costs 12 pounds and 50 pence.
+The road is 15 km long. | The road is fifteen kilometers long. || The road is 15 kilometers long. || The road is fifteen kilometres long. || The road is 15 kilometres long.
+Dr. Smith lives at 42 Park Ave. | Doctor Smith lives at forty-two Park Avenue. || Dr. Smith lives at 42 Park Avenue. || Doctor Smith lives at 42 Park Avenue.
