@@ -6,7 +6,7 @@ It does not try to sound like a person. It tries to respond instantly, to always
 
 Versión en español: [README.md](README.md).
 
-- Version: 1.3.2.
+- Version: 1.3.3.
 - Downloads: [latest published version](https://github.com/hxebolax/TiresiasTTS/releases/latest).
 - Author: Héctor J. Benítez Corredera.
 - License: free software, GNU GPL version 2 or later. It costs nothing.
@@ -22,16 +22,16 @@ This document has two parts:
 
 All the files are on the page of [the latest version](https://github.com/hxebolax/TiresiasTTS/releases/latest), under "Assets". Choose according to where you will use the voice:
 
-- NVDA on Windows: `tiresiasTTS-1.3.2.nvda-addon`.
-- JAWS, Balabolka and any other Windows program that uses SAPI 5 voices: `TiresiasTTS-1.3.2-SAPI5.exe`.
-- Android phone or tablet: `TiresiasTTS-1.3.2.apk`.
-- Debian, Ubuntu and derived Linux systems: `tiresias-tts_1.3.2_amd64.deb`. For ARM computers, such as the Raspberry Pi: `tiresias-tts_1.3.2_arm64.deb`.
-- Other Linux distributions: `tiresias-tts-1.3.2-linux-x86_64.tar.gz` or `tiresias-tts-1.3.2-linux-aarch64.tar.gz`.
-- Mac: `tiresias-tts-1.3.2-macos.zip`.
+- NVDA on Windows: `tiresiasTTS-1.3.3.nvda-addon`.
+- JAWS, Balabolka and any other Windows program that uses SAPI 5 voices: `TiresiasTTS-1.3.3-SAPI5.exe`.
+- Android phone or tablet: `TiresiasTTS-1.3.3.apk`.
+- Debian, Ubuntu and derived Linux systems: `tiresias-tts_1.3.3_amd64.deb`. For ARM computers, such as the Raspberry Pi: `tiresias-tts_1.3.3_arm64.deb`.
+- Other Linux distributions: `tiresias-tts-1.3.3-linux-x86_64.tar.gz` or `tiresias-tts-1.3.3-linux-aarch64.tar.gz`.
+- Mac: `tiresias-tts-1.3.3-macos.zip`.
 
 On Windows you can have the NVDA add-on and the SAPI 5 voices installed at the same time: they do not get in each other's way.
 
-The `.json` files in the same list are for the updater of the NVDA add-on. There is no need to download them.
+The files that end in `actualizacion` are for the updaters of the NVDA add-on and of the SAPI 5 voices. There is no need to download them.
 
 ## What you will find on every platform
 
@@ -43,7 +43,7 @@ The `.json` files in the same list are for the updater of the NVDA add-on. There
 - Text read your way: exactly as written, as Eloquence does it or with everything in full. For example, 1 GB can be read "one g b" or "one gigabyte".
 - Many settings: rate, pitch, inflection, head size, roughness, breathiness, treble, bass, consonant clarity, pauses and more. Each one has its explanation.
 - Your own dictionary, so that a word sounds the way you want.
-- Privacy: the voice does not connect to the Internet and sends nothing to anyone.
+- Privacy: the voice does not connect to the Internet and sends nothing to anyone. In NVDA, SAPI 5 and Android, the program asks GitHub whether there is a new version. This can be turned off.
 
 ### The voices
 
@@ -66,7 +66,7 @@ What it needs: NVDA 2026.1 or later, 64-bit.
 
 How to install it:
 
-1. Download `tiresiasTTS-1.3.2.nvda-addon` and press Enter on it in File Explorer.
+1. Download `tiresiasTTS-1.3.3.nvda-addon` and press Enter on it in File Explorer.
 2. Answer yes when NVDA asks whether you want to install it, and restart NVDA when it asks you to.
 3. Press NVDA+Control+S, choose "Tiresias TTS" and press Enter.
 
@@ -91,7 +91,7 @@ What it needs: 64-bit Windows 10 or 11. The voices work in 64-bit and 32-bit pro
 
 How to install it:
 
-1. Download `TiresiasTTS-1.3.2-SAPI5.exe` and open it.
+1. Download `TiresiasTTS-1.3.3-SAPI5.exe` and open it.
 2. The program has no commercial signature, so Windows may show a blue SmartScreen warning. Press "More info" and then "Run anyway".
 3. Accept the administrator permission and follow the steps.
 4. In the program where you want to use them, choose a voice that starts with "Tiresias TTS".
@@ -101,6 +101,7 @@ What it has:
 - The ten voices in the languages you choose. At first there are those of the language of your Windows and those of American English.
 - A settings program in the Start menu, "Tiresias voice settings", with four tabs: Voices, Voice, Sound and Reading. All the controls are the standard Windows ones, and F1 or Control+H explains the one that has the focus.
 - Buttons to try the voice, open the dictionary and return to the factory values.
+- Updates from the Voices tab: it looks for the new version on GitHub, checks the signature of the author and opens the installer.
 - Word and sentence marks, for programs that follow the reading on the screen.
 - Clean uninstallation from the Windows settings.
 
@@ -112,7 +113,7 @@ What it needs: Android 7.0 or later.
 
 How to install it:
 
-1. Download `TiresiasTTS-1.3.2.apk` on the phone and open it. Android will ask for permission to install apps from that source.
+1. Download `TiresiasTTS-1.3.3.apk` on the phone and open it. Android will ask for permission to install apps from that source.
 2. Open the Tiresias TTS app and press the button that sets Tiresias as the system voice.
 3. In the settings that open, under "Preferred engine", choose Tiresias TTS.
 
@@ -121,7 +122,7 @@ What it has:
 - A system speech engine, for TalkBack and for any app that reads aloud.
 - The same settings as in NVDA, each with its explanation, plus the punctuation level.
 - Dictionary, profiles and backup.
-- No permissions, not even for the Internet.
+- Updates from the app itself, in "Updates". That is why it asks for two permissions: Internet and, the first time you update, installing apps.
 
 Guide (in Spanish): [Android app](android/README.md).
 
@@ -132,7 +133,7 @@ What it needs: a distribution with Speech Dispatcher 0.11 or later, which is usu
 How to install it on Debian, Ubuntu and derivatives, from the download folder:
 
 ```
-sudo apt install ./tiresias-tts_1.3.2_amd64.deb
+sudo apt install ./tiresias-tts_1.3.3_amd64.deb
 ```
 
 On other distributions, unpack the `.tar.gz` and, inside its folder:
@@ -158,7 +159,7 @@ What it needs: macOS 13 or later, with an Apple or Intel processor.
 
 How to install it:
 
-1. Download `tiresias-tts-1.3.2-macos.zip`, open it and copy "Tiresias TTS" to the Applications folder.
+1. Download `tiresias-tts-1.3.3-macos.zip`, open it and copy "Tiresias TTS" to the Applications folder.
 2. Open it. The first time macOS warns that it does not know the developer: open System Settings, Privacy & Security, and press "Open Anyway".
 3. Look for the voices that start with "Tiresias" in System Settings, Accessibility, VoiceOver, Speech.
 

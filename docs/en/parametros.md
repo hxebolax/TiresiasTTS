@@ -1,6 +1,6 @@
 # Parameters and voices
 
-Reference for all the numeric parameters of the Tiresias TTS engine, version 1.3.2, and for its voices. The data come from `nucleo/src/voces.rs` and from the output of `tiresias-cli --parametros` and `tiresias-cli --voces`. The effects described come from reading the code of `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` and `nucleo/src/sintetizador.rs`.
+Reference for all the numeric parameters of the Tiresias TTS engine, version 1.3.3, and for its voices. The data come from `nucleo/src/voces.rs` and from the output of `tiresias-cli --parametros` and `tiresias-cli --voces`. The effects described come from reading the code of `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` and `nucleo/src/sintetizador.rs`.
 
 Versión en español: [docs/es/parametros.md](../es/parametros.md).
 

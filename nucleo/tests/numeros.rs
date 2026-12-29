@@ -282,12 +282,12 @@ fn fechas_en_nombres_de_archivo() {
     comprobar(
         "es-ES",
         &[
-            ("IMG_20231205_123456", "i eme ge guion bajo cinco de diciembre de dos mil veintitrés guion bajo las doce y treinta y cuatro y cincuenta y seis segundos"),
+            ("IMG_20231205_123456", "i eme ge guion subrayado cinco de diciembre de dos mil veintitrés guion subrayado las doce y treinta y cuatro y cincuenta y seis segundos"),
             ("20231205T1015", "cinco de diciembre de dos mil veintitrés las diez y quince"),
             ("2023-12-05T10:15:30", "cinco de diciembre de dos mil veintitrés las diez y quince y treinta segundos"),
             // Sin nada alrededor es un número.
             ("20171111", "veinte millones ciento setenta y un mil ciento once"),
-            ("ID_20239905", "i de guion bajo veinte millones doscientos treinta y nueve mil novecientos cinco"),
+            ("ID_20239905", "i de guion subrayado veinte millones doscientos treinta y nueve mil novecientos cinco"),
         ],
     );
 }

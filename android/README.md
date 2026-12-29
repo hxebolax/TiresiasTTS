@@ -6,7 +6,7 @@ App Android de Tiresias TTS: un motor de texto a voz del sistema pensado para pe
 - Versión: la del `Cargo.toml` de la raíz (`[workspace.package] version`).
 - Android 7.0 (API 24) o posterior. Compilada para Android 16 (API 36).
 - Arquitecturas: `arm64-v8a`, `armeabi-v7a` y `x86_64`, alineadas a páginas de 16 KB.
-- Sin ningún permiso, tampoco el de Internet.
+- Dos permisos, los dos para las actualizaciones: Internet, para buscar y descargar de GitHub, e instalar aplicaciones, que Android pide la primera vez. La voz no usa la red.
 - Interfaz en español (idioma por defecto) y en inglés.
 - Licencia: GPL-2.0-or-later. Copyright (C) 2026 Héctor J. Benítez Corredera.
 
@@ -161,6 +161,15 @@ Los nombres y las opciones son los del [manual del complemento de NVDA](../nvda/
 | Pausa tras una coma | `pausa_coma_ms` | De 0 a 800 ms; natural, 150. `pausa_coma` = 50 × valor / 150 |
 
 Al cambiar una de las dos duraciones, «Pausas» pasa a «Personalizadas». Al cambiar el límite de cifras, «Lectura de números» pasa a «Números largos, cifra a cifra».
+
+## Actualizaciones
+
+En «Actualizaciones» se busca a mano si hay una versión nueva y se decide si se busca también al abrir la app, como mucho cada seis horas. El código está en `actualizaciones/`:
+
+- `Actualizador.kt` lee la última versión de GitHub, descarga su APK a la caché y comprueba el tamaño, el SHA-256, el nombre del paquete, que sea más nueva y que lleve la misma firma que la instalada.
+- `GestorActualizaciones.kt` es lo que se ve: el aviso con las novedades, la descarga con su progreso y Cancelar, y el paso al instalador de Android, que pide la confirmación.
+
+El servicio de voz no interviene: nada de esto ocurre mientras TalkBack habla, solo con la app abierta.
 
 ### Lo que la app no ofrece
 

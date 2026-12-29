@@ -71,6 +71,9 @@ pub struct Rasgos {
     pub escala_dur: [f32; 2],
     /// Las oclusivas sordas finales se sueltan con un soplo (inglés): ms del soplo.
     pub soplo_final: f32,
+    /// Ese soplo es más flojo y la «t» pierde en él casi todo su chasquido
+    /// (español «robot», catalán «nit»).
+    pub soplo_suave: bool,
     /// Semivocal tras vocal: proporción de duración (diptongos decrecientes).
     pub deslizada_final: f32,
     /// Soltura de la oclusiva sonora final (inglés «dog»): ms de soplo tras
@@ -133,6 +136,7 @@ impl Default for Rasgos {
             final_consonante: 1.0,
             escala_dur: [1.0, 1.0],
             soplo_final: 0.0,
+            soplo_suave: false,
             deslizada_final: 1.9,
             soplo_final_sonora: 0.0,
             ensordecer_final: false,
@@ -1477,10 +1481,17 @@ impl Plan {
             if ultimo.clase == Clase::Oclusiva && !ultimo.sonora {
                 // La oclusiva final se suelta con un soplo breve.
                 let fin_soplo = fin_habla + medida.unwrap_or(cl.rasgos.soplo_final) * ktr;
-                p[AH].salto(fin_habla, 50.0);
+                p[AH].salto(fin_habla, if cl.rasgos.soplo_suave { 40.0 } else { 50.0 });
                 p[AH].mantener(fin_soplo);
                 p[AH].salto(fin_soplo, 0.0);
                 p[AF].rampa(fin_habla, fin_soplo, 0.0);
+                if cl.rasgos.soplo_suave && cl.segs[n - 1].fon == Fon::T {
+                    for (k, nivel) in [(A1 + 2, 0.0), (A1 + 3, 46.0), (A1 + 4, 47.0)] {
+                        if p[k].ultimo() > nivel {
+                            p[k].salto(fin_habla, nivel);
+                        }
+                    }
+                }
                 for k in A1..=AB {
                     if p[k].ultimo() > 0.0 {
                         p[k].rampa(fin_habla, fin_soplo, 0.0);

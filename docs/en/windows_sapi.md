@@ -15,7 +15,7 @@ The voices work in 64-bit and 32-bit programs. On Windows for ARM they are only 
 
 ## Installing
 
-1. Open `TiresiasTTS-1.3.2-SAPI5.exe`.
+1. Open `TiresiasTTS-1.3.3-SAPI5.exe`.
 2. If a SmartScreen warning appears, press "More info" and then "Run anyway". It appears because the program has no commercial signature.
 3. Accept the administrator permission.
 4. At the end, leave the box to open the settings checked if you want to choose languages and voices.
@@ -25,7 +25,7 @@ The installer never closes other programs. If you update while a program is spea
 Installation without windows, for administrators:
 
 ```
-TiresiasTTS-1.3.2-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
+TiresiasTTS-1.3.3-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
 ```
 
 ## Using the voices
@@ -50,6 +50,9 @@ Changes are saved when you press OK or Apply and are heard from the next sentenc
 - Voices: check the characters.
 
 Programs will find each character in each checked language. Windows asks for administrator permission only if you change this list. At first, the language of Windows, American English and the ten voices are checked.
+
+- Check for updates: asks GitHub whether there is a new version. If there is one, it says what changes and, if you accept, downloads it, checks that it has the signature of the author, closes this window and opens the installer. The settings and the chosen voices are kept.
+- Check when this window opens: does the same on its own, every six hours at most. At first it is checked.
 
 ### Voice tab
 
@@ -76,6 +79,7 @@ Text reading, number reading, question intonation, pauses in milliseconds, emoji
 
 - Settings: `%APPDATA%\TiresiasTTS\ajustes.txt`. It is a text file with `key=value` lines. The keys are in [Parameters and voices](parametros.md).
 - Dictionary: `%APPDATA%\TiresiasTTS\diccionario.txt`.
+- Search for new versions: `%APPDATA%\TiresiasTTS\actualizaciones.txt`.
 - Program: `C:\Program Files\Tiresias TTS`.
 
 ## Uninstalling
@@ -95,6 +99,7 @@ From Settings, Apps, "Tiresias TTS SAPI 5". The uninstaller removes the voices f
 - `sapi/src/voz.rs`: the object that speaks, with `ISpTTSEngine` and `ISpObjectWithToken`.
 - `sapi/src/registro.rs`: registering and unregistering the voices.
 - `sapi/src/ventana.rs`: the settings window. The options come from the table in `comun/src/opciones.rs`.
+- `sapi/src/actualizador.rs`: the new versions. It uses WinHTTP and the cryptography of Windows.
 - `sapi/instalador/tiresias.iss`: the installer, for Inno Setup 6.
 
 `TiresiasVoces.exe` accepts these commands, with administrator permission:

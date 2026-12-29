@@ -130,7 +130,7 @@ fn niveles_de_puntuacion() {
     c.ajustes.fijar(param::PUNTUACION, 0);
     assert_eq!(leer_con(&c, "a_b (c)"), "a b, ce.");
     c.ajustes.fijar(param::PUNTUACION, 1);
-    assert_eq!(leer_con(&c, "a_b"), "a guion bajo b.");
+    assert_eq!(leer_con(&c, "a_b"), "a guion subrayado b.");
     c.ajustes.fijar(param::PUNTUACION, 2);
     assert_eq!(leer_con(&c, "(hola)"), "abrir paréntesis hola cerrar paréntesis.");
     c.ajustes.fijar(param::PUNTUACION, 3);
@@ -264,4 +264,34 @@ fn pronunciacion() {
     let mut v: Vec<Seg> = Vec::new();
     mx.fonemas("zapato", &mut v);
     assert_eq!(v[0].fon.afi(), "s");
+}
+
+#[test]
+fn palabras_de_programar_y_hache_final() {
+    let fonemas = |idioma: &str, texto: &str| -> String {
+        let mut m = tiresias::motor::Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let mut s = String::new();
+        for cl in tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter) {
+            for x in &cl.segs {
+                if x.acento == 1 {
+                    s.push('ˈ');
+                }
+                s.push_str(&format!("{:?} ", x.fon));
+            }
+        }
+        s
+    };
+    assert_eq!(leer("__init__"), "guion subrayado guion subrayado init guion subrayado guion subrayado.");
+    for idioma in ["es-ES", "es-MX"] {
+        // «wxPython» es una sola palabra, y «python» se lee como se escribe.
+        assert_eq!(fonemas(idioma, "wxPython"), fonemas(idioma, "wxpython"));
+        assert_eq!(fonemas(idioma, "python"), fonemas(idioma, "piton"));
+        // La hache muda del final no se lleva el acento.
+        for con in ["Hannah", "Sarah", "Noah", "Deborah"] {
+            let quitada = con.trim_end_matches('h').to_lowercase();
+            assert_eq!(fonemas(idioma, con), fonemas(idioma, &quitada), "{con}");
+        }
+    }
 }

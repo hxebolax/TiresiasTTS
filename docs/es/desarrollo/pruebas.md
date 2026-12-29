@@ -1,6 +1,6 @@
 # Pruebas
 
-Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.2 y qué no se ha probado todavía.
+Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.3 y qué no se ha probado todavía.
 
 English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md).
 
@@ -9,9 +9,9 @@ English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md)
 - Motor: tiene pruebas unitarias y de robustez automáticas. El resultado de la última ejecución está en [Resultado de la última ejecución](#resultado-de-la-última-ejecución).
 - Inteligibilidad: se mide con un reconocedor de voz. Es una medida de ingeniería que no sustituye a la escucha de personas. Las cifras disponibles están en [Reconocedor de voz y desviación respecto a la referencia](#reconocedor-de-voz-y-desviación-respecto-a-la-referencia).
 - Parecido con la voz de referencia: se mide con las herramientas de `pruebas/referencia`, que comparan lectura, duraciones, pausas y melodía frase a frase. Las cifras están en el mismo apartado.
-- Complemento de NVDA: tiene 234 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
-- Aplicación de Android: tiene 48 pruebas unitarias de la lógica. No tiene pruebas instrumentadas, y las comprobaciones en un dispositivo con TalkBack están pendientes.
-- Voces para Windows, Linux y macOS: tienen 28 pruebas unitarias, y guiones que hablan con SAPI 5 y con Speech Dispatcher de verdad. Véase [Pruebas de las voces para Windows, Linux y macOS](#pruebas-de-las-voces-para-windows-linux-y-macos).
+- Complemento de NVDA: tiene 235 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
+- Aplicación de Android: tiene 51 pruebas unitarias de la lógica. No tiene pruebas instrumentadas, y las comprobaciones en un dispositivo con TalkBack están pendientes.
+- Voces para Windows, Linux y macOS: tienen 32 pruebas unitarias, y guiones que hablan con SAPI 5 y con Speech Dispatcher de verdad. Véase [Pruebas de las voces para Windows, Linux y macOS](#pruebas-de-las-voces-para-windows-linux-y-macos).
 - No se han hecho pruebas con usuarios.
 
 ## Pruebas del motor
@@ -288,7 +288,7 @@ cargo test --release -p tiresias-comun -p tiresias-sapi -p tiresias-linux -p tir
 ```
 
 - `tiresias-comun`, 14 pruebas: lo que comparten las tres. Comprueban que el texto de fuera no puede dar órdenes al motor, que las marcas de palabra no cambian el sonido, la lectura del SSML, el fichero de ajustes, la velocidad pedida, y las opciones y sus letras de acceso.
-- `tiresias-sapi`, 5 pruebas: los códigos de idioma, la selección de voces, los avisos de frase, palabra y marca, y callar, saltar frases y cambiar de velocidad a mitad.
+- `tiresias-sapi`, 9 pruebas, una de ellas con la red y omitida: el actualizador (la firma del autor, las versiones y la descarga), los códigos de idioma, la selección de voces, los avisos de frase, palabra y marca, y callar, saltar frases y cambiar de velocidad a mitad.
 - `tiresias-linux`, 7 pruebas: una conversación entera con el servicio, callar a mitad, la lista de voces, las órdenes raras, la voz y el idioma, los números del servicio, y las letras y las teclas.
 - `tiresias-apple`, 2 pruebas: las listas y los ajustes, y hablar y callar.
 

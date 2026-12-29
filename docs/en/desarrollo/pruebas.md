@@ -1,6 +1,6 @@
 # Tests
 
-This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.2 and what has not been tested yet.
+This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.3 and what has not been tested yet.
 
 Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/pruebas.md).
 
@@ -9,9 +9,9 @@ Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/prueba
 - Engine: it has automatic unit tests and robustness tests. The result of the last run is in [Result of the last run](#result-of-the-last-run).
 - Intelligibility: it is measured with a speech recognizer. It is an engineering measure that does not replace listening by people. The available figures are in [Speech recognizer and deviation from the reference](#speech-recognizer-and-deviation-from-the-reference).
 - Likeness to the reference voice: it is measured with the tools in `pruebas/referencia`, which compare reading, durations, pauses and melody sentence by sentence. The figures are in the same section.
-- NVDA add-on: it has 234 automatic tests that run outside NVDA, against a simulated NVDA and the real DLL. Those who prepared this documentation have not tested it inside a real NVDA. The author has installed it in his NVDA and says he likes how it sounds.
-- Android app: it has 48 unit tests of the logic. It has no instrumented tests, and the checks on a device with TalkBack are pending.
-- Voices for Windows, Linux and macOS: they have 28 unit tests, and scripts that speak through the real SAPI 5 and Speech Dispatcher. See [Tests of the voices for Windows, Linux and macOS](#tests-of-the-voices-for-windows-linux-and-macos).
+- NVDA add-on: it has 235 automatic tests that run outside NVDA, against a simulated NVDA and the real DLL. Those who prepared this documentation have not tested it inside a real NVDA. The author has installed it in his NVDA and says he likes how it sounds.
+- Android app: it has 51 unit tests of the logic. It has no instrumented tests, and the checks on a device with TalkBack are pending.
+- Voices for Windows, Linux and macOS: they have 32 unit tests, and scripts that speak through the real SAPI 5 and Speech Dispatcher. See [Tests of the voices for Windows, Linux and macOS](#tests-of-the-voices-for-windows-linux-and-macos).
 - No tests with users have been done.
 
 ## Engine tests
@@ -288,7 +288,7 @@ cargo test --release -p tiresias-comun -p tiresias-sapi -p tiresias-linux -p tir
 ```
 
 - `tiresias-comun`, 14 tests: what the three share. They check that outside text cannot give commands to the engine, that the word marks do not change the sound, the reading of SSML, the settings file, the requested rate, and the options and their access keys.
-- `tiresias-sapi`, 5 tests: the language codes, the voice selection, the sentence, word and mark notifications, and falling silent, skipping sentences and changing the rate midway.
+- `tiresias-sapi`, 9 tests, one of them with the network and skipped: the updater (the signature of the author, the versions and the download), the language codes, the voice selection, the sentence, word and mark notifications, and falling silent, skipping sentences and changing the rate midway.
 - `tiresias-linux`, 7 tests: a whole conversation with the service, falling silent midway, the voice list, odd commands, the voice and the language, the numbers of the service, and letters and keys.
 - `tiresias-apple`, 2 tests: the lists and the settings, and speaking and falling silent.
 

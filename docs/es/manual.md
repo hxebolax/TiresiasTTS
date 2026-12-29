@@ -1,6 +1,6 @@
 # Manual de usuario de Tiresias TTS
 
-Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.2, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
+Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.3, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
 
 English version: [docs/en/manual.md](../en/manual.md).
 
@@ -42,7 +42,7 @@ Esto tiene consecuencias que conviene conocer antes de instalarlo:
 - Empieza a hablar de inmediato y se calla de inmediato.
 - Dice siempre lo mismo de la misma manera.
 - Se puede acelerar mucho sin que se rompa el sonido.
-- Funciona sin conexión. No envía ningún dato a ningún sitio.
+- Funciona sin conexión. No envía ningún dato a ningún sitio. Solo se usa la red para buscar versiones nuevas en GitHub, y se puede desactivar.
 
 Está hecho para poder sustituir a Eloquence. Su timbre, su ritmo y su melodía se han aprendido de él, y se le parece mucho, pero no es Eloquence: es un programa distinto, con código propio. La procedencia del motor se explica en el fichero [NOTICE](../../NOTICE).
 
@@ -50,7 +50,7 @@ Está hecho para poder sustituir a Eloquence. Su timbre, su ritmo y su melodía 
 
 Requisitos: NVDA 2026.1 o posterior, hasta la 2027.1, en Windows de 64 bits. Las versiones anteriores de NVDA son de 32 bits y no pueden cargar el motor.
 
-1. Localice el fichero `tiresiasTTS-1.3.2.nvda-addon` en el Explorador de archivos.
+1. Localice el fichero `tiresiasTTS-1.3.3.nvda-addon` en el Explorador de archivos.
 2. Pulse Intro sobre él.
 3. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 4. Reinicie NVDA cuando lo pida.
@@ -65,11 +65,11 @@ Estado de las pruebas: el complemento tiene pruebas automáticas, que se ejecuta
 
 ## Instalación en Android
 
-Requisitos: Android 7.0 o posterior. La aplicación no pide ningún permiso.
+Requisitos: Android 7.0 o posterior. La aplicación solo pide permisos para actualizarse: Internet e instalar aplicaciones.
 
 Aviso importante: la aplicación se ha compilado y tiene pruebas unitarias, pero no tiene pruebas instrumentadas, y su documentación da como pendientes todas las comprobaciones en un dispositivo con TalkBack. Si depende de TalkBack, haga la primera prueba en un dispositivo secundario o con otra persona cerca, porque si algo fallara podría quedarse sin voz hasta volver al motor anterior.
 
-1. Copie el fichero `TiresiasTTS-1.3.2.apk` al teléfono.
+1. Copie el fichero `TiresiasTTS-1.3.3.apk` al teléfono.
 2. Ábralo desde el gestor de archivos. Android puede pedirle que permita instalar aplicaciones desde ese origen.
 3. Abra la aplicación Tiresias TTS.
 4. Pulse el botón «Establecer Tiresias como voz del sistema». Se abren los ajustes de Android de «Salida de texto a voz».
@@ -86,7 +86,7 @@ La documentación de la aplicación, con los pasos de comprobación con TalkBack
 
 ## Instalación en Windows para otros programas
 
-Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.2-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
+Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.3-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
 
 Para NVDA no hacen falta estas voces: use el complemento.
 
@@ -510,15 +510,15 @@ Con un lector de pantalla, parte de este trabajo lo hace antes el propio lector.
 El ajuste «Nivel de puntuación» decide qué signos se dicen por su nombre:
 
 - Siempre, en cualquier nivel: los signos que tienen significado propio, como por ciento, euro, dólar, libra, yen, más, igual, menor, mayor, grados, et, arroba, almohadilla, por, dividido, copyright, marca registrada, párrafo, fracciones y superíndices.
-- Desde «alguna»: barra, barra inversa, asterisco, guion bajo, acento circunflejo, virgulilla, barra vertical, acento grave, acento agudo, diéresis, barra partida, topo y punto medio.
+- Desde «alguna»: barra, barra inversa, asterisco, guion subrayado, acento circunflejo, virgulilla, barra vertical, acento grave, acento agudo, diéresis, barra partida, topo y punto medio.
 - Desde «la mayoría»: comillas de todo tipo, paréntesis, corchetes, llaves, guion, apóstrofo, puntos suspensivos, dos puntos, punto y coma y rayas.
 - Solo en «toda»: punto, coma, exclamación e interrogación.
 
 Ejemplo con el texto «Hola (mundo): a_b #1»:
 
 - Ninguna: «hola, mundo: a b almohadilla uno».
-- Alguna: «hola, mundo: a guion bajo b almohadilla uno».
-- La mayoría: «hola abrir paréntesis mundo cerrar paréntesis dos puntos: a guion bajo b almohadilla uno».
+- Alguna: «hola, mundo: a guion subrayado b almohadilla uno».
+- La mayoría: «hola abrir paréntesis mundo cerrar paréntesis dos puntos: a guion subrayado b almohadilla uno».
 
 Aunque un signo no se nombre, sigue marcando la pausa y la entonación: los paréntesis y las rayas hacen una pausa breve, y la interrogación cambia la melodía de la frase.
 
@@ -793,7 +793,16 @@ Porque no lo pretende. Una voz por formantes no imita a una persona concreta. A 
 
 ### ¿Necesita Internet?
 
-No. Todo se calcula en el propio equipo. La aplicación de Android no pide ni siquiera el permiso de Internet.
+No. Todo se calcula en el propio equipo. Solo hace falta conexión para buscar y descargar versiones nuevas.
+
+### ¿Cómo se actualiza?
+
+- NVDA: en las opciones de NVDA, categoría «Tiresias TTS», pestaña «Actualizaciones».
+- Windows, SAPI 5: en «Ajustes de las voces de Tiresias», pestaña Voces, botón «Buscar actualizaciones».
+- Android: en la aplicación, botón «Actualizaciones». La primera vez, Android le pedirá que permita a Tiresias instalar aplicaciones. Mientras se instala, la voz puede callarse unos segundos.
+- Linux y Mac: descargue el paquete nuevo de GitHub e instálelo encima.
+
+En los tres primeros se busca también solo. Puede desactivarlo en el mismo sitio. Nunca se instala nada sin preguntar. En SAPI 5 y en Android, el actualizador está desde la versión 1.3.3: para llegar a ella hay que descargarla a mano.
 
 ### ¿Envía datos a alguien?
 

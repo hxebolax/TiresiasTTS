@@ -639,7 +639,7 @@ impl Idioma for Euskera {
         self.nombre
     }
     fn rasgos(&self) -> Rasgos {
-        Rasgos { ajuste: Some(ajuste), tonos: Some(&super::es::TONOS_ES), adelanto: 0.4, valle: 60.0, plantillas: Some(&PLANTILLAS), colas: crate::colas::de("es-ES"), soplo_final: 50.0, signos: &[("θ", "s̻"), ("dz", "ts̻")], ..Rasgos::default() }
+        Rasgos { ajuste: Some(ajuste), tonos: Some(&super::es::TONOS_ES), adelanto: 0.4, valle: 60.0, plantillas: Some(&PLANTILLAS), colas: crate::colas::de("es-ES"), soplo_final: 50.0, soplo_suave: true, signos: &[("θ", "s̻"), ("dz", "ts̻")], ..Rasgos::default() }
     }
     fn palabras(&self) -> &'static Palabras {
         &PALABRAS

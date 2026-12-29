@@ -17,7 +17,7 @@ Qué se sube a GitHub en cada caso:
   ``tiresiasTTS-X.Y.Z.nvda-addon`` y su manifiesto
   ``tiresiasTTS-actualizacion.json``::
 
-      python firmar.py manifiesto dist/tiresiasTTS-1.3.2.nvda-addon \
+      python firmar.py manifiesto dist/tiresiasTTS-1.3.3.nvda-addon \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 - Traducciones o manuales nuevos sin publicar otra versión (etiqueta
@@ -25,7 +25,13 @@ Qué se sube a GitHub en cada caso:
   paquete ``tiresiasTTS_recursos.zip`` (lo genera ``construir.py --recursos N``)
   y su manifiesto ``tiresiasTTS-recursos.json``::
 
-      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.2
+      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.3
+
+- Voces de SAPI 5 (la misma etiqueta ``vX.Y.Z``): el instalador y su manifiesto
+  ``TiresiasTTS-SAPI5-actualizacion.txt``::
+
+      python firmar.py sapi dist/TiresiasTTS-1.3.3-SAPI5.exe \
+          --novedades-es "Qué cambia." --novedades-en "What changes."
 
 La clave privada NO está en el repositorio ni debe estarlo. Por defecto se lee
 de ``~/.limpianvda/clave_firma.json``, la misma del complemento Limpia NVDA del
@@ -58,6 +64,7 @@ CLAVE_POR_DEFECTO = Path.home() / ".limpianvda" / "clave_firma.json"
 NOMBRE_COMPLEMENTO = "tiresiasTTS"
 MANIFIESTO_VERSION = f"{NOMBRE_COMPLEMENTO}-actualizacion.json"
 MANIFIESTO_RECURSOS = f"{NOMBRE_COMPLEMENTO}-recursos.json"
+MANIFIESTO_SAPI = "TiresiasTTS-SAPI5-actualizacion.txt"
 PAQUETE_RECURSOS = f"{NOMBRE_COMPLEMENTO}_recursos.zip"
 BITS = 3072
 EXPONENTE = 65537
@@ -158,16 +165,21 @@ def clave_publica_en_base64(modulo: int) -> str:
 
 # ── Firma ──────────────────────────────────────────────────────────────────
 
-def firmar(info: dict, clave: tuple[int, int, int]) -> dict:
-	"""Devuelve una copia del manifiesto con su campo «firma» (RSA PKCS#1 v1.5 con SHA-256)."""
-	complemento = _modulo_del_complemento()
+def _firma(mensaje: bytes, clave: tuple[int, int, int]) -> str:
+	"""La firma de ``mensaje`` en base64: RSA PKCS#1 v1.5 con SHA-256."""
 	modulo, _publico, privado = clave
-	sin_firma = {campo: valor for campo, valor in info.items() if campo != "firma"}
 	longitud = (modulo.bit_length() + 7) // 8
-	resumen = complemento._INFO_DIGEST_SHA256 + hashlib.sha256(complemento.carga(sin_firma)).digest()
+	resumen = _modulo_del_complemento()._INFO_DIGEST_SHA256 + hashlib.sha256(mensaje).digest()
 	bloque = b"\x00\x01" + b"\xff" * (longitud - len(resumen) - 3) + b"\x00" + resumen
-	firma = pow(int.from_bytes(bloque, "big"), privado, modulo).to_bytes(longitud, "big")
-	firmado = dict(sin_firma, firma=base64.b64encode(firma).decode("ascii"))
+	return base64.b64encode(pow(int.from_bytes(bloque, "big"), privado, modulo).to_bytes(longitud, "big")).decode("ascii")
+
+
+def firmar(info: dict, clave: tuple[int, int, int]) -> dict:
+	"""Devuelve una copia del manifiesto con su campo «firma»."""
+	complemento = _modulo_del_complemento()
+	modulo = clave[0]
+	sin_firma = {campo: valor for campo, valor in info.items() if campo != "firma"}
+	firmado = dict(sin_firma, firma=_firma(complemento.carga(sin_firma), clave))
 	if not complemento.firma_valida(firmado, clave_publica_en_base64(modulo)):
 		raise ErrorFirma("La firma recién hecha no se verifica: la clave privada está dañada.")
 	return firmado
@@ -222,6 +234,26 @@ def manifiesto_de_version(paquete: Path, novedades: dict[str, str] | None = None
 	if limpias:
 		info["novedades"] = limpias
 	return info
+
+
+def manifiesto_de_sapi(instalador: Path, novedades: dict[str, str], clave: tuple[int, int, int]) -> str:
+	"""Manifiesto firmado del instalador de SAPI 5: una línea «firma=» y, debajo, lo que firma.
+
+	Lo lee ``sapi/src/actualizador.rs``.
+	"""
+	instalador = Path(instalador)
+	encontrado = re.fullmatch(r"TiresiasTTS-(\d+(?:\.\d+){1,3})-SAPI5\.exe", instalador.name)
+	if not encontrado or not instalador.is_file():
+		raise ErrorFirma("El instalador debe existir y llamarse TiresiasTTS-X.Y.Z-SAPI5.exe.")
+	campos = {
+		"programa": "TiresiasTTS-SAPI5",
+		"version": encontrado.group(1),
+		"tamano": instalador.stat().st_size,
+		"sha256": _sha256(instalador),
+		**{idioma: " ".join(texto.split()) for idioma, texto in novedades.items()},
+	}
+	carga = "".join(f"{campo}={valor}\n" for campo, valor in campos.items())
+	return f"firma={_firma(carga.encode('utf-8'), clave)}\n{carga}"
 
 
 def serie(version: str) -> str:
@@ -283,8 +315,14 @@ def main(argv: list[str] | None = None) -> int:
 	recursos = ordenes.add_parser("recursos", help="Firma un paquete de traducciones y manuales.")
 	recursos.add_argument("paquete", type=Path)
 	recursos.add_argument("salida", type=Path, nargs="?", help=f"Por defecto, {MANIFIESTO_RECURSOS} junto al paquete.")
-	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.2 → serie 1.3).")
+	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.3 → serie 1.3).")
 	recursos.add_argument("--clave", type=Path, default=CLAVE_POR_DEFECTO)
+
+	sapi = ordenes.add_parser("sapi", help="Firma el instalador de las voces de SAPI 5.")
+	sapi.add_argument("paquete", type=Path)
+	sapi.add_argument("--novedades-es", default="", help="Qué cambia en la versión, en español.")
+	sapi.add_argument("--novedades-en", default="", help="Qué cambia en la versión, en inglés.")
+	sapi.add_argument("--clave", type=Path, default=CLAVE_POR_DEFECTO)
 
 	verificar = ordenes.add_parser("verificar", help="Comprueba que el complemento aceptaría un manifiesto firmado.")
 	verificar.add_argument("manifiesto", type=Path)
@@ -313,6 +351,12 @@ def main(argv: list[str] | None = None) -> int:
 			print("Firma válida: el complemento aceptará este manifiesto.")
 			return 0
 		clave = leer_clave(argumentos.clave)
+		if argumentos.orden == "sapi":
+			novedades = {"es": argumentos.novedades_es, "en": argumentos.novedades_en}
+			salida = argumentos.paquete.with_name(MANIFIESTO_SAPI)
+			salida.write_text(manifiesto_de_sapi(argumentos.paquete, novedades, clave), encoding="utf-8", newline="\n")
+			print(f"Manifiesto firmado: {salida}")
+			return 0
 		if argumentos.orden == "manifiesto":
 			info = manifiesto_de_version(argumentos.paquete, {"es": argumentos.novedades_es, "en": argumentos.novedades_en})
 			salida = argumentos.salida or argumentos.paquete.with_name(MANIFIESTO_VERSION)

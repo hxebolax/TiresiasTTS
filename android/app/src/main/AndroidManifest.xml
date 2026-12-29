@@ -3,10 +3,14 @@
 	SPDX-License-Identifier: GPL-2.0-or-later
 	Copyright (C) 2026 Héctor J. Benítez Corredera
 
-	Tiresias TTS. Sin ningún permiso (tampoco INTERNET): el motor funciona sin conexión y no envía ningún dato.
+	Tiresias TTS. El motor funciona sin conexión y no envía ningún dato: los dos permisos son solo para las actualizaciones.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools">
+
+	<!-- Buscar y descargar de GitHub las versiones nuevas de la app, y abrirlas con el instalador de Android, que pide confirmación -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
 	<!-- Para que la app vea los motores de voz instalados (Android 11 y posteriores) -->
 	<queries>
@@ -17,8 +21,7 @@
 
 	<!--
 		La biblioteca androidx.core añade por su cuenta un permiso interno para receptores
-		registrados en código. La app no registra ninguno, así que se quita: el APK no
-		declara ni pide ningún permiso.
+		registrados en código. La app no registra ninguno, así que se quita.
 	-->
 	<permission
 		android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -99,6 +102,17 @@
 			android:name=".interfaz.AyudaActivity"
 			android:exported="false"
 			android:parentActivityName=".interfaz.PrincipalActivity" />
+
+		<!-- Da al instalador de Android el APK descargado, y nada más -->
+		<provider
+			android:name="androidx.core.content.FileProvider"
+			android:authorities="${applicationId}.ficheros"
+			android:exported="false"
+			android:grantUriPermissions="true">
+			<meta-data
+				android:name="android.support.FILE_PROVIDER_PATHS"
+				android:resource="@xml/ficheros_compartidos" />
+		</provider>
 
 		<!-- Actividades sin interfaz que Android pide a todo motor de voz: responden y terminan al instante -->
 		<activity

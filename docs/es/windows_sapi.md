@@ -15,7 +15,7 @@ Las voces funcionan en programas de 64 y de 32 bits. En Windows para ARM solo se
 
 ## Instalar
 
-1. Abra `TiresiasTTS-1.3.2-SAPI5.exe`.
+1. Abra `TiresiasTTS-1.3.3-SAPI5.exe`.
 2. Si aparece un aviso de SmartScreen, pulse «Más información» y después «Ejecutar de todas formas». Aparece porque el programa no lleva firma comercial.
 3. Acepte el permiso de administrador.
 4. Al terminar, deje marcada la casilla de abrir los ajustes si quiere elegir idiomas y voces.
@@ -25,7 +25,7 @@ El instalador nunca cierra otros programas. Si actualiza mientras un programa es
 Instalación sin ventanas, para administradores:
 
 ```
-TiresiasTTS-1.3.2-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
+TiresiasTTS-1.3.3-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
 ```
 
 ## Usar las voces
@@ -50,6 +50,9 @@ Los cambios se guardan al pulsar Aceptar o Aplicar y se oyen desde la frase sigu
 - Voces: marque los personajes.
 
 Los programas verán cada personaje en cada idioma marcado. Windows pide permiso de administrador solo si cambia esta lista. Al principio están marcados el idioma de Windows, el inglés de Estados Unidos y las diez voces.
+
+- Buscar actualizaciones: pregunta a GitHub si hay una versión nueva. Si la hay, dice qué cambia y, si acepta, la descarga, comprueba que lleva la firma del autor, cierra esta ventana y abre el instalador. Se conservan los ajustes y las voces elegidas.
+- Buscar al abrir esta ventana: hace lo mismo por su cuenta, como mucho cada seis horas. Al principio está marcada.
 
 ### Pestaña Voz
 
@@ -76,6 +79,7 @@ Lectura del texto, lectura de números, entonación de las preguntas, pausas en 
 
 - Ajustes: `%APPDATA%\TiresiasTTS\ajustes.txt`. Es un fichero de texto con líneas `clave=valor`. Las claves están en [Parámetros y voces](parametros.md).
 - Diccionario: `%APPDATA%\TiresiasTTS\diccionario.txt`.
+- Búsqueda de versiones nuevas: `%APPDATA%\TiresiasTTS\actualizaciones.txt`.
 - Programa: `C:\Program Files\Tiresias TTS`.
 
 ## Desinstalar
@@ -95,6 +99,7 @@ Desde Configuración, Aplicaciones, «Tiresias TTS SAPI 5». El desinstalador qu
 - `sapi/src/voz.rs`: el objeto que habla, con `ISpTTSEngine` e `ISpObjectWithToken`.
 - `sapi/src/registro.rs`: el alta y la baja de las voces.
 - `sapi/src/ventana.rs`: la ventana de ajustes. Las opciones salen de la tabla de `comun/src/opciones.rs`.
+- `sapi/src/actualizador.rs`: las versiones nuevas. Usa WinHTTP y la criptografía de Windows.
 - `sapi/instalador/tiresias.iss`: el instalador, para Inno Setup 6.
 
 `TiresiasVoces.exe` admite estas órdenes, con permiso de administrador:

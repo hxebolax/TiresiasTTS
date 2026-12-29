@@ -10,6 +10,8 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 #[cfg(windows)]
+mod actualizador;
+#[cfg(windows)]
 mod ventana;
 
 #[cfg(windows)]

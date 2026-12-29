@@ -3,6 +3,7 @@
 //! de Windows, cada uno con su etiqueta delante, para que cualquier lector de
 //! pantalla los lea sin ayuda.
 
+use crate::actualizador;
 use std::cell::RefCell;
 use std::ffi::c_void;
 use std::path::PathBuf;
@@ -15,7 +16,7 @@ use tiresias_sapi::com::ancha;
 use tiresias_comun::opciones::{self, Que, Textos, Valores, PESTANAS};
 use tiresias_sapi::registro::{en_espanol, Seleccion, SISTEMA};
 
-type Ventana = *mut c_void;
+pub type Ventana = *mut c_void;
 
 #[link(name = "user32")]
 extern "system" {
@@ -33,6 +34,7 @@ extern "system" {
     fn TranslateMessage(m: *const Mensaje) -> i32;
     fn DispatchMessageW(m: *const Mensaje) -> isize;
     fn DestroyWindow(v: Ventana) -> i32;
+    fn IsWindowEnabled(v: Ventana) -> i32;
 }
 
 #[link(name = "comctl32")]
@@ -161,6 +163,8 @@ const VOCES_ID: i32 = 102;
 const PROBAR: i32 = 201;
 const DICCIO: i32 = 202;
 const FABRICA: i32 = 203;
+const ACTUALIZAR: i32 = 204;
+const AL_ABRIR: i32 = 205;
 /// Los controles de las opciones van desde aquí, por orden.
 const OPCION: i32 = 1000;
 /// Las flechas de los números, a esta distancia de su cuadro.
@@ -177,6 +181,8 @@ struct Estado {
     /// Elemento con el foco en la lista de idiomas y en la de voces.
     foco: [usize; 2],
     sonido: Vec<u8>,
+    /// Si se buscan versiones nuevas al abrir esta ventana.
+    al_abrir: bool,
 }
 
 thread_local! {
@@ -189,14 +195,14 @@ fn con<T>(f: impl FnOnce(&mut Estado) -> T) -> Option<T> {
     ESTADO.with(|e| e.try_borrow_mut().ok()?.as_mut().map(f))
 }
 
-fn t(x: Textos) -> &'static str {
+pub fn t(x: Textos) -> &'static str {
     x[!en_espanol() as usize]
 }
 
-const TITULO: Textos = ["Voces de Tiresias TTS para Windows", "Tiresias TTS voices for Windows"];
+pub const TITULO: Textos = ["Voces de Tiresias TTS para Windows", "Tiresias TTS voices for Windows"];
 
-fn mensaje(padre: Ventana, texto: &str, icono: u32) {
-    unsafe { MessageBoxW(padre, ancha(texto).as_ptr(), ancha(t(TITULO)).as_ptr(), icono) };
+pub fn mensaje(padre: Ventana, texto: &str, icono: u32) -> i32 {
+    unsafe { MessageBoxW(padre, ancha(texto).as_ptr(), ancha(t(TITULO)).as_ptr(), icono) }
 }
 
 // ---------------------------------------------------------------- plantillas
@@ -256,11 +262,13 @@ fn plantilla_de_voces() -> Vec<u32> {
     let mut p = Plantilla::nueva();
     let textos: [(Textos, i32); 2] = [(["I&diomas de las voces", "&Languages of the voices"], IDIOMAS), (["&Voces", "&Voices"], VOCES_ID)];
     for (i, (texto, id)) in textos.into_iter().enumerate() {
-        let y = 5 + 101 * i as i16;
+        let y = 5 + 91 * i as i16;
         p.control("Static", t(texto), -1, 0, [7, y, 256, 9]);
         // LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER
-        p.control("SysListView32", t(texto).replace('&', "").as_str(), id, PARADA | BORDE | 0x400D, [7, y + 10, 256, 86]);
+        p.control("SysListView32", t(texto).replace('&', "").as_str(), id, PARADA | BORDE | 0x400D, [7, y + 10, 256, 76]);
     }
+    p.control("Button", t(["Buscar act&ualizaciones", "Check for &updates"]), ACTUALIZAR, PARADA, [7, 190, 100, 14]);
+    p.control("Button", t(["Bu&scar al abrir esta ventana", "Che&ck when this window opens"]), AL_ABRIR, PARADA | 3, [115, 191, 148, 12]);
     p.botones();
     p.lista()
 }
@@ -314,9 +322,9 @@ unsafe fn marcar(v: Ventana, id: i32, i: usize, estado: u32, cuales: u32) {
 
 /// Pone en los controles de una página lo que hay en el estado.
 unsafe fn rellenar(v: Ventana, pagina: usize) {
-    let Some((valores, sel, foco)) = con(|e| {
+    let Some((valores, sel, foco, al_abrir)) = con(|e| {
         e.rellenando = true;
-        (Valores::de(&e.preferencias), e.seleccion.clone(), e.foco)
+        (Valores::de(&e.preferencias), e.seleccion.clone(), e.foco, e.al_abrir)
     }) else {
         return;
     };
@@ -327,6 +335,7 @@ unsafe fn rellenar(v: Ventana, pagina: usize) {
         for (i, x) in VOCES.iter().enumerate() {
             marcar(v, VOCES_ID, i, if sel.voces.iter().any(|s| s == x.id) { 0x2000 } else { 0x1000 }, 0xF000);
         }
+        SendDlgItemMessageW(v, AL_ABRIR, 0xF1, al_abrir as usize, 0);
         marcar(v, IDIOMAS, foco[0], 3, 3);
         marcar(v, VOCES_ID, foco[1], 3, 3);
     } else {
@@ -385,7 +394,8 @@ unsafe fn recoger() {
                 voces: VOCES.iter().enumerate().filter(|x| si(VOCES_ID, x.0)).map(|x| x.1.id.to_string()).collect(),
             };
             let f = [foco(IDIOMAS), foco(VOCES_ID)];
-            con(|e| (e.seleccion, e.foco) = (s, f));
+            let al_abrir = SendDlgItemMessageW(v, AL_ABRIR, 0xF0, 0, 0) == 1;
+            con(|e| (e.seleccion, e.foco, e.al_abrir) = (s, f, al_abrir));
         } else {
             for (i, op) in PESTANAS[k - 1].opciones.iter().enumerate() {
                 let id = OPCION + i as i32;
@@ -449,14 +459,14 @@ fn onda(m: &[i16], hz: u32) -> Vec<u8> {
     b
 }
 
-fn ruta(nombre: &str) -> std::io::Result<PathBuf> {
+pub fn ruta(nombre: &str) -> std::io::Result<PathBuf> {
     let c = carpeta().ok_or_else(|| std::io::Error::from_raw_os_error(3))?;
     std::fs::create_dir_all(&c)?;
     Ok(c.join(nombre))
 }
 
 /// Escribe el fichero de una vez: o queda el nuevo entero o sigue el de antes.
-fn escribir(nombre: &str, texto: &str) -> std::io::Result<()> {
+pub fn escribir(nombre: &str, texto: &str) -> std::io::Result<()> {
     let r = ruta(nombre)?;
     let nuevo = r.with_extension("nuevo");
     std::fs::write(&nuevo, texto)?;
@@ -464,7 +474,7 @@ fn escribir(nombre: &str, texto: &str) -> std::io::Result<()> {
 }
 
 /// Abre un fichero o un programa. Con `espera`, espera a que termine y devuelve su código.
-fn ejecutar(padre: Ventana, verbo: &str, fichero: &str, argumentos: &str, espera: bool) -> std::io::Result<u32> {
+pub fn ejecutar(padre: Ventana, verbo: &str, fichero: &str, argumentos: &str, espera: bool) -> std::io::Result<u32> {
     let (verbo, fichero, argumentos) = (ancha(verbo), ancha(fichero), ancha(argumentos));
     let mut x = Ejecutar {
         tam: size_of::<Ejecutar>() as u32,
@@ -523,7 +533,7 @@ unsafe fn guardar(padre: Ventana) -> bool {
         mensaje(padre, t(["Marque al menos un idioma y una voz en la pestaña Voces.", "Check at least one language and one voice in the Voices tab."]), 0x30);
         return false;
     }
-    if let Err(e) = escribir(AJUSTES, &texto) {
+    if let Err(e) = escribir(AJUSTES, &texto).and_then(|_| actualizador::fijar_al_abrir(con(|e| e.al_abrir) != Some(false))) {
         mensaje(padre, &format!("{} {e}", t(["No se pudieron guardar los ajustes.", "The settings could not be saved."])), 0x10);
         return false;
     }
@@ -547,6 +557,14 @@ unsafe fn guardar(padre: Ventana) -> bool {
     // 1223: la persona ha dicho que no.
     mensaje(padre, &if fallo.raw_os_error() == Some(1223) { aviso.to_string() } else { format!("{aviso}\n{fallo}") }, 0x30);
     false
+}
+
+/// Propone la versión nueva. Si se empieza a instalar, este programa termina,
+/// porque el instalador tiene que sustituirlo.
+unsafe fn proponer(padre: Ventana, nueva: &actualizador::Version) {
+    if actualizador::instalar(padre, nueva, || guardar(padre)) {
+        std::process::exit(0);
+    }
 }
 
 unsafe fn de_fabrica(v: Ventana) {
@@ -604,6 +622,8 @@ fn ayuda_de(pagina: Ventana, id: i32) -> Option<&'static str> {
         VOCES_ID => ["Los personajes que verán los programas. Cada uno aparece una vez por cada idioma marcado.", "The characters that programs will show. Each one appears once for each checked language."],
         PROBAR => ["Dice una frase con estos ajustes, con el idioma y la voz en los que está la selección de la pestaña Voces. No guarda nada.", "Speaks a sentence with these settings, in the language and the voice selected in the Voices tab. It does not save anything."],
         DICCIO => ["Abre el diccionario en el editor de texto. Tiene una palabra por línea, un igual y cómo debe sonar.", "Opens the dictionary in the text editor. It has one word per line, an equals sign and how it should sound."],
+        ACTUALIZAR => ["Pregunta a GitHub si hay una versión nueva de estas voces. Si la hay, dice qué cambia y ofrece descargarla e instalarla.", "Asks GitHub whether there is a new version of these voices. If there is one, it says what changes and offers to download and install it."],
+        AL_ABRIR => ["Si está marcada, al abrir esta ventana se busca si hay una versión nueva, como mucho una vez cada seis horas. No se instala nada sin preguntar.", "If checked, opening this window looks for a new version, every six hours at most. Nothing is installed without asking."],
         FABRICA => ["Devuelve todos los ajustes a sus valores de fábrica, tras preguntar.", "Returns all the settings to their factory values, after asking."],
         _ => PESTANAS.get(k.checked_sub(1)?)?.opciones.get(usize::try_from(id - OPCION).ok()?)?.ayuda,
     }))
@@ -630,9 +650,25 @@ unsafe extern "system" fn atender(v: Ventana, m: u32, w: usize, l: isize) -> isi
                 PROBAR => probar(),
                 DICCIO => abrir_diccionario(GetParent(v)),
                 FABRICA => de_fabrica(v),
+                ACTUALIZAR => {
+                    if let Some(nueva) = actualizador::buscar_a_mano(GetParent(v)) {
+                        proponer(GetParent(v), &nueva);
+                    }
+                }
+                AL_ABRIR => cambiado(v),
                 // Casilla pulsada (0), opción elegida (1) o texto cambiado (0x300).
                 _ if id >= OPCION && matches!(aviso, 0 | 1 | 0x300) => cambiado(v),
                 _ => {}
+            }
+            0
+        }
+        // La búsqueda del principio ha encontrado algo. Con otro mensaje abierto, se deja para otra vez.
+        actualizador::HAY_NUEVA => {
+            let padre = GetParent(v);
+            if IsWindowEnabled(padre) != 0 {
+                if let Some(nueva) = actualizador::encontrada() {
+                    proponer(padre, &nueva);
+                }
             }
             0
         }
@@ -667,7 +703,7 @@ pub fn abrir() {
         en(idiomas::lista().iter().position(|i| seleccion.idiomas.first().is_some_and(|s| s == i.codigo())).unwrap_or(0)),
         en(VOCES.iter().position(|x| seleccion.voces.first().is_some_and(|s| s == x.id)).unwrap_or(0)),
     ];
-    let estado = Estado { preferencias, registrada: seleccion.clone(), seleccion, paginas: [null_mut(); 4], rellenando: false, foco, sonido: Vec::new() };
+    let estado = Estado { preferencias, registrada: seleccion.clone(), seleccion, paginas: [null_mut(); 4], rellenando: false, foco, sonido: Vec::new(), al_abrir: actualizador::al_abrir() };
     ESTADO.with(|e| *e.borrow_mut() = Some(estado));
     let titulos: Vec<Vec<u16>> = [["Voces", "Voices"]].into_iter().chain(PESTANAS.iter().map(|p| p.titulo)).map(|x| ancha(t(x))).collect();
     let plantillas: Vec<Vec<u32>> = [plantilla_de_voces()].into_iter().chain(PESTANAS.iter().map(|p| plantilla_de(p.opciones))).collect();
@@ -707,6 +743,9 @@ pub fn abrir() {
         if v.is_null() || v as isize == -1 {
             mensaje(null_mut(), t(["No se pudo abrir la ventana de ajustes.", "The settings window could not be opened."]), 0x10);
             return;
+        }
+        if let Some(pagina) = con(|e| e.paginas[0]).filter(|p| !p.is_null()) {
+            actualizador::buscar_sin_molestar(pagina);
         }
         let mut m = std::mem::zeroed::<Mensaje>();
         while GetMessageW(&mut m, null_mut(), 0, 0) > 0 {

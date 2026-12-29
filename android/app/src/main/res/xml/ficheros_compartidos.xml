@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo único que la app comparte: el APK descargado, con el instalador de Android -->
+<paths>
+	<cache-path
+		name="actualizaciones"
+		path="actualizaciones/" />
+</paths>

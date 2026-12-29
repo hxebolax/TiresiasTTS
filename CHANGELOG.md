@@ -6,6 +6,64 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.3 - 2026-12-29
+
+Las voces SAPI 5 y la aplicación de Android se actualizan desde el propio programa, como ya hacía el complemento de NVDA. Quien tenga una versión anterior de cualquiera de las dos debe descargar esta a mano; las siguientes ya le avisarán. Además, varias palabras en español suenan como en Reloq-C.
+
+### Español
+
+- «wxPython», escrito de cualquier manera, se lee como una sola palabra, y «python» se lee como se escribe, «píton».
+- El signo de «__init__» o «mi_variable» se llama «guion subrayado» y no «guion bajo».
+- La hache muda del final ya no se lleva el acento: «Sarah» suena «sára» y no «sará»; igual «Noah», «Deborah» o «Hannah».
+- La «t», la «k» y la «p» finales, como en «init», «robot» o «clic», se sueltan con un soplo más flojo. También en catalán, gallego y euskera.
+
+### Aplicación de Android
+
+- Botón «Actualizaciones» en la pantalla principal: busca en GitHub si hay una versión nueva, dice qué cambia, la descarga con su progreso y abre el instalador de Android. Si se corta la conexión, sigue donde estaba.
+- Al abrir la app también busca, como mucho cada seis horas. Se puede desactivar, y se puede omitir una versión.
+- Antes de instalar comprueba que el fichero es el publicado y que lleva la misma firma que la app instalada.
+- Por eso la app pide ahora dos permisos: Internet e instalar aplicaciones. La voz sigue funcionando sin conexión, y no se envía ningún dato de la persona.
+
+### Voces SAPI 5 para Windows
+
+- Botón «Buscar actualizaciones» y casilla «Buscar al abrir esta ventana» en la pestaña Voces de los ajustes. Descarga el instalador, comprueba la firma del autor y lo abre. Conserva los ajustes y las voces elegidas.
+
+### Limitaciones conocidas
+
+- Linux y macOS no tienen actualizador: se instala el paquete nuevo encima.
+- Las demás son las mismas que en la 1.3.0.
+
+---
+
+## 1.3.3 - 2026-12-29 (English)
+
+The SAPI 5 voices and the Android app are updated from the program itself, as the NVDA add-on already did. Those who have an earlier version of either of them must download this one by hand; the following ones will be offered. Besides, several Spanish words sound as in Reloq-C.
+
+### Spanish
+
+- "wxPython", however it is written, is read as a single word, and "python" is read as it is spelt, "píton".
+- The sign in "__init__" or "mi_variable" is called "guion subrayado" instead of "guion bajo".
+- A silent "h" at the end no longer moves the stress: "Sarah" sounds "sára" and not "sará"; the same with "Noah", "Deborah" or "Hannah".
+- Final "t", "k" and "p", as in "init", "robot" or "clic", are released with a softer breath. Also in Catalan, Galician and Basque.
+
+### Android app
+
+- "Updates" button on the main screen: it looks on GitHub for a new version, says what changes, downloads it showing the progress and opens the Android installer. If the connection drops, it continues where it was.
+- It also looks when the app opens, every six hours at most. This can be turned off, and a version can be skipped.
+- Before installing, it checks that the file is the published one and that it has the same signature as the installed app.
+- That is why the app now asks for two permissions: Internet and installing apps. The voice still works offline, and no personal data is sent.
+
+### SAPI 5 voices for Windows
+
+- "Check for updates" button and "Check when this window opens" check box in the Voices tab of the settings. It downloads the installer, checks the signature of the author and opens it. It keeps the settings and the chosen voices.
+
+### Known limitations
+
+- Linux and macOS have no updater: the new package is installed on top.
+- The others are the same as in 1.3.0.
+
+---
+
 ## 1.3.2 - 2026-12-29
 
 Dos correcciones pedidas por quienes usan Tiresias.

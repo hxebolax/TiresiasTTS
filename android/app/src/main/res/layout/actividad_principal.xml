@@ -182,6 +182,10 @@
 				android:text="@string/titulo_informacion"
 				android:textAppearance="@style/Texto.Encabezado" />
 			<Button
+				android:id="@+id/boton_actualizaciones"
+				style="@style/Boton.Seccion"
+				android:text="@string/seccion_actualizaciones" />
+			<Button
 				android:id="@+id/boton_ayuda"
 				style="@style/Boton.Seccion"
 				android:text="@string/seccion_ayuda" />

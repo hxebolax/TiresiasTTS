@@ -15,10 +15,12 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.SwitchPreferenceCompat
+import es.tiresias.tts.BuildConfig
 import es.tiresias.tts.R
 import es.tiresias.tts.accesibilidad.DeslizadorAjuste
 import es.tiresias.tts.accesibilidad.avisar
 import es.tiresias.tts.accesibilidad.confirmar
+import es.tiresias.tts.actualizaciones.GestorActualizaciones
 import es.tiresias.tts.datos.Almacen
 import es.tiresias.tts.datos.AlmacenPreferencias
 import es.tiresias.tts.datos.Claves
@@ -30,6 +32,8 @@ import es.tiresias.tts.motor.Reproductor
 
 /** Una pantalla de ajustes. Cuál es llega en el extra [SECCION] y da título a la pantalla. */
 class AjustesActivity : ActividadBase() {
+
+	internal val actualizaciones = GestorActualizaciones(this)
 
 	override fun onCreate(estado: Bundle?) {
 		super.onCreate(estado)
@@ -57,6 +61,9 @@ class AjustesActivity : ActividadBase() {
 		/** Cómo se entiende la app con Android y TalkBack. */
 		const val SISTEMA = "sistema"
 
+		/** Buscar versiones nuevas de la app. */
+		const val ACTUALIZACIONES = "actualizaciones"
+
 		fun intencion(contexto: Context, seccion: String): Intent =
 			Intent(contexto, AjustesActivity::class.java).putExtra(SECCION, seccion)
 
@@ -65,6 +72,7 @@ class AjustesActivity : ActividadBase() {
 			LECTURA -> R.string.seccion_lectura
 			AVANZADOS -> R.string.seccion_avanzados
 			SISTEMA -> R.string.seccion_sistema
+			ACTUALIZACIONES -> R.string.seccion_actualizaciones
 			else -> R.string.seccion_voz
 		}
 	}
@@ -97,6 +105,7 @@ class AjustesFragment : PreferenceFragmentCompat() {
 		claves.clear()
 		val pantalla = preferenceManager.createPreferenceScreen(contexto)
 		preferenceScreen = pantalla
+		if (arguments?.getString(AjustesActivity.SECCION) == AjustesActivity.ACTUALIZACIONES) return actualizaciones(pantalla)
 		// Primera fila de cada pantalla: oír el resultado sin salir de ella
 		pantalla.addPreference(
 			Preference(contexto).apply {
@@ -121,6 +130,36 @@ class AjustesFragment : PreferenceFragmentCompat() {
 	}
 
 	// --- Pantallas -----------------------------------------------------------------
+
+	private fun actualizaciones(pantalla: PreferenceGroup) {
+		pantalla.addPreference(
+			Preference(contexto).apply {
+				key = "buscar_ahora"
+				isPersistent = false
+				isIconSpaceReserved = false
+				setTitle(R.string.act_buscar_ahora)
+				summary = getString(R.string.act_version_instalada, BuildConfig.VERSION_NAME)
+				setOnPreferenceClickListener {
+					(requireActivity() as AjustesActivity).actualizaciones.buscarAhora()
+					true
+				}
+			},
+		)
+		pantalla.addPreference(
+			SwitchPreferenceCompat(contexto).apply {
+				key = "buscar_al_abrir"
+				isPersistent = false
+				isIconSpaceReserved = false
+				setTitle(R.string.act_al_abrir)
+				setSummary(R.string.resumen_act_al_abrir)
+				isChecked = GestorActualizaciones.automatica(contexto)
+				setOnPreferenceChangeListener { _, si ->
+					GestorActualizaciones.fijarAutomatica(contexto, si as Boolean)
+					true
+				}
+			},
+		)
+	}
 
 	private fun voz(grupo: PreferenceGroup) {
 		val idiomas = Motor.idiomas

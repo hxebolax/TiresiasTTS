@@ -131,3 +131,23 @@ fn el_roce_tras_nasal_entra_de_golpe() {
         }
     }
 }
+
+/// «robot», «init»: al soltarse la «t» final queda un soplo flojo, sin apenas
+/// chasquido, como en la voz de referencia.
+#[test]
+fn la_te_final_se_suelta_con_un_soplo_flojo() {
+    for idioma in ["es-ES", "es-MX", "gl-ES", "eu-ES", "ca-ES"] {
+        let mut m = Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let cl = &tiresias::texto::analizar("robot", &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+        let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+        let cuadros: Vec<_> = (0..plan.duracion_ms as usize).map(|t| plan.cuadro(t as f32)).collect();
+        let sorda = cuadros.iter().rposition(|q| q.av > 5.0).unwrap();
+        let soplo: Vec<_> = cuadros[sorda + 1..].iter().filter(|q| q.ah > 1.0).collect();
+        assert!(!soplo.is_empty(), "{idioma}");
+        for q in &soplo {
+            assert!(q.ah <= 40.5 && q.a.iter().all(|&a| a <= 47.5), "{idioma}: {} y {:?}", q.ah, q.a);
+        }
+    }
+}

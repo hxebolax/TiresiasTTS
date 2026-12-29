@@ -1805,7 +1805,7 @@ impl Idioma for Catalan {
         // Sin aspiración y con ritmo silábico; la reducción vocálica ya la
         // hacen las reglas, no el ritmo.
         // La «t», la «c» y la «p» finales («dit», «sac») se sueltan con un soplo breve.
-        Rasgos { tonos: Some(&TONOS), plantillas: Some(&PLANTILLAS), colas: crate::colas::de("ca-ES"), soplo_final: 50.0, ..Rasgos::default() }
+        Rasgos { tonos: Some(&TONOS), plantillas: Some(&PLANTILLAS), colas: crate::colas::de("ca-ES"), soplo_final: 50.0, soplo_suave: true, ..Rasgos::default() }
     }
     fn palabras(&self) -> &'static Palabras {
         &PALABRAS

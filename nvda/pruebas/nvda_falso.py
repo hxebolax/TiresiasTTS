@@ -784,7 +784,7 @@ class Estado:
 		self.temporizadores: list[TemporizadorFalso] = []
 		#: Carpeta que devuelve addonHandler.getCodeAddon().path.
 		self.carpeta_complemento = str(CARPETA_COMPLEMENTO)
-		self.version_complemento = "1.3.2"
+		self.version_complemento = "1.3.3"
 		#: Complementos instalados (addonHandler.getAvailableAddons) y paquetes instalados en la prueba.
 		self.complementos: list = []
 		self.instalaciones: list = []

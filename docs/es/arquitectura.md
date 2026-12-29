@@ -1,6 +1,6 @@
 # Arquitectura
 
-Este documento explica cómo funciona por dentro el motor de Tiresias TTS, versión 1.3.2: sus capas, el camino que sigue un texto hasta convertirse en sonido, el modelo acústico, la entonación, las duraciones, la latencia y la cancelación. Todo lo que se afirma procede de la lectura del código de la carpeta `nucleo/src`.
+Este documento explica cómo funciona por dentro el motor de Tiresias TTS, versión 1.3.3: sus capas, el camino que sigue un texto hasta convertirse en sonido, el modelo acústico, la entonación, las duraciones, la latencia y la cancelación. Todo lo que se afirma procede de la lectura del código de la carpeta `nucleo/src`.
 
 English version: [docs/en/arquitectura.md](../en/arquitectura.md).
 

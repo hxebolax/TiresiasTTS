@@ -19,6 +19,7 @@ import es.tiresias.tts.R
 import es.tiresias.tts.accesibilidad.Deslizador
 import es.tiresias.tts.accesibilidad.elegirUno
 import es.tiresias.tts.accesibilidad.mensaje
+import es.tiresias.tts.actualizaciones.GestorActualizaciones
 import es.tiresias.tts.datos.Almacen
 import es.tiresias.tts.datos.Claves
 import es.tiresias.tts.datos.Escala
@@ -36,6 +37,8 @@ import es.tiresias.tts.motor.Reproductor
  * de los botones de «Más ajustes».
  */
 class PrincipalActivity : ActividadBase() {
+
+	private val actualizaciones = GestorActualizaciones(this)
 
 	private lateinit var estadoMotor: TextView
 	private lateinit var botonEstablecer: Button
@@ -103,6 +106,7 @@ class PrincipalActivity : ActividadBase() {
 			R.id.boton_lectura to AjustesActivity.LECTURA,
 			R.id.boton_avanzados to AjustesActivity.AVANZADOS,
 			R.id.boton_sistema to AjustesActivity.SISTEMA,
+			R.id.boton_actualizaciones to AjustesActivity.ACTUALIZACIONES,
 		)
 		for ((id, seccion) in secciones) {
 			findViewById<Button>(id).setOnClickListener { startActivity(AjustesActivity.intencion(this, seccion)) }
@@ -111,6 +115,8 @@ class PrincipalActivity : ActividadBase() {
 		findViewById<Button>(R.id.boton_perfiles).setOnClickListener { startActivity(Intent(this, PerfilesActivity::class.java)) }
 		findViewById<Button>(R.id.boton_ayuda).setOnClickListener { startActivity(AyudaActivity.intencion(this, acercaDe = false)) }
 		findViewById<Button>(R.id.boton_acerca).setOnClickListener { startActivity(AyudaActivity.intencion(this, acercaDe = true)) }
+		// Al girar la pantalla no se vuelve a buscar
+		if (estado == null) actualizaciones.alIniciar()
 	}
 
 	override fun onStart() {

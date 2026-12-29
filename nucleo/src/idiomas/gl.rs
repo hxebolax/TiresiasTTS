@@ -987,7 +987,7 @@ impl Idioma for Gallego {
     }
     fn rasgos(&self) -> Rasgos {
         // Sin aspiración y con ritmo silábico.
-        Rasgos { tonos: Some(&super::es::TONOS_ES), adelanto: 0.8, valle: 60.0, plantillas: Some(&PLANTILLAS), colas: crate::colas::de("es-ES"), soplo_final: 50.0, ..Rasgos::default() }
+        Rasgos { tonos: Some(&super::es::TONOS_ES), adelanto: 0.8, valle: 60.0, plantillas: Some(&PLANTILLAS), colas: crate::colas::de("es-ES"), soplo_final: 50.0, soplo_suave: true, ..Rasgos::default() }
     }
     fn palabras(&self) -> &'static Palabras {
         &PALABRAS

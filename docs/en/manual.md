@@ -1,6 +1,6 @@
 # Tiresias TTS user manual
 
-This manual explains how to install and use Tiresias TTS, version 1.3.2, with NVDA, with Android, with other Windows programs, with Linux, with macOS and from the command line. It is written to be read with a screen reader: you can move through it by jumping from heading to heading.
+This manual explains how to install and use Tiresias TTS, version 1.3.3, with NVDA, with Android, with other Windows programs, with Linux, with macOS and from the command line. It is written to be read with a screen reader: you can move through it by jumping from heading to heading.
 
 Versión en español: [docs/es/manual.md](../es/manual.md).
 
@@ -42,7 +42,7 @@ This has consequences that are worth knowing before you install it:
 - It starts speaking immediately and falls silent immediately.
 - It always says the same thing in the same way.
 - It can be sped up a lot without the sound breaking up.
-- It works offline. It does not send any data anywhere.
+- It works offline. It does not send any data anywhere. The network is only used to look for new versions on GitHub, and that can be turned off.
 
 It is made to be able to replace Eloquence. Its timbre, rhythm and melody were learned from it, and it is very much like it, but it is not Eloquence: it is a different program, with its own code. The origin of the engine is explained in the [NOTICE](../../NOTICE) file (in Spanish).
 
@@ -50,7 +50,7 @@ It is made to be able to replace Eloquence. Its timbre, rhythm and melody were l
 
 Requirements: NVDA 2026.1 or later, up to 2027.1, on 64-bit Windows. Earlier NVDA versions are 32-bit and cannot load the engine.
 
-1. Find the file `tiresiasTTS-1.3.2.nvda-addon` in File Explorer.
+1. Find the file `tiresiasTTS-1.3.3.nvda-addon` in File Explorer.
 2. Press Enter on it.
 3. NVDA asks whether you want to install the add-on. Answer yes.
 4. Restart NVDA when asked.
@@ -65,11 +65,11 @@ Test status: the add-on has automated tests, which run outside NVDA. Those who p
 
 ## Installation in Android
 
-Requirements: Android 7.0 or later. The app does not ask for any permission.
+Requirements: Android 7.0 or later. The app only asks for permissions to update itself: Internet and installing apps.
 
 Important warning: the app has been built and has unit tests, but it has no instrumented tests, and its documentation lists every check on a device with TalkBack as pending. If you depend on TalkBack, do the first test on a secondary device or with another person nearby, because if something failed you could be left without speech until you go back to the previous engine.
 
-1. Copy the file `TiresiasTTS-1.3.2.apk` to the phone.
+1. Copy the file `TiresiasTTS-1.3.3.apk` to the phone.
 2. Open it from the file manager. Android may ask you to allow installing apps from that source.
 3. Open the Tiresias TTS app.
 4. Press the "Set Tiresias as the system voice" button. The Android "Text-to-speech output" settings open.
@@ -86,7 +86,7 @@ The documentation of the app, with the steps for checking it with TalkBack, is i
 
 ## Installation in Windows for other programs
 
-Requirements: Windows 10 or later, 64-bit. The installer `TiresiasTTS-1.3.2-SAPI5.exe` registers SAPI 5 voices for 64-bit and 32-bit programs, and the languages, the voices and the settings are chosen in the "Tiresias voice settings" program. The steps are in the [guide to the voices for Windows](windows_sapi.md).
+Requirements: Windows 10 or later, 64-bit. The installer `TiresiasTTS-1.3.3-SAPI5.exe` registers SAPI 5 voices for 64-bit and 32-bit programs, and the languages, the voices and the settings are chosen in the "Tiresias voice settings" program. The steps are in the [guide to the voices for Windows](windows_sapi.md).
 
 NVDA does not need these voices: use the add-on.
 
@@ -517,8 +517,8 @@ The punctuation level setting decides which signs are spoken by name:
 Example with the text "Hola (mundo): a_b #1":
 
 - None: "hola, mundo: a b almohadilla uno".
-- Some: "hola, mundo: a guion bajo b almohadilla uno".
-- Most: "hola abrir paréntesis mundo cerrar paréntesis dos puntos: a guion bajo b almohadilla uno".
+- Some: "hola, mundo: a guion subrayado b almohadilla uno".
+- Most: "hola abrir paréntesis mundo cerrar paréntesis dos puntos: a guion subrayado b almohadilla uno".
 
 Even if a sign is not named, it still marks the pause and the intonation: parentheses and dashes make a short pause, and the question mark changes the melody of the sentence.
 
@@ -795,7 +795,16 @@ Because it does not try to. A formant voice does not imitate a particular person
 
 ### Does it need the Internet?
 
-No. Everything is calculated on the device itself. The Android app does not even ask for the Internet permission.
+No. Everything is calculated on the device itself. A connection is only needed to look for and download new versions.
+
+### How is it updated?
+
+- NVDA: in the NVDA settings, "Tiresias TTS" category, "Updates" tab.
+- Windows, SAPI 5: in "Tiresias voice settings", Voices tab, "Check for updates" button.
+- Android: in the app, "Updates" button. The first time, Android will ask you to allow Tiresias to install apps. While it is being installed, the voice may go silent for a few seconds.
+- Linux and Mac: download the new package from GitHub and install it on top.
+
+The first three also look for updates on their own. You can turn that off in the same place. Nothing is ever installed without asking. In SAPI 5 and Android, the updater is there from version 1.3.3: to get to it, it has to be downloaded by hand.
 
 ### Does it send data to anyone?
 

@@ -550,6 +550,11 @@ fn corte_mente(w: &[char]) -> Option<usize> {
 /// `letras` es la palabra escrita (decide el acento cuando no hay tilde) y
 /// `acento` el valor que recibe la sílaba tónica (1 principal, 2 secundario).
 fn silabear(mut u: Vec<Uni>, letras: &[char], acento: u8, out: &mut Vec<Seg>) {
+    // «Sarah», «Noah», «Deborah»: la hache muda del final no cuenta para el acento.
+    let letras = match letras {
+        [antes @ .., 'h'] if antes.last().is_some_and(|&c| es_vocal_letra(c)) => antes,
+        _ => letras,
+    };
     let ultima_letra = letras.last().copied();
     let n = u.len();
     // nucleo[i] = la unidad i es núcleo silábico.
@@ -913,6 +918,7 @@ impl Idioma for Espanol {
                 plantillas: Some(&PLANTILLAS_MX),
                 colas: crate::colas::de("es-MX"),
                 soplo_final: SOPLO_FINAL,
+                soplo_suave: true,
                 ajuste: Some(ajuste_americano),
                 // La voz de referencia renueva los valores cada milisegundo
                 // en el español de América y cada cinco en el de España.
@@ -925,6 +931,7 @@ impl Idioma for Espanol {
             plantillas: Some(&PLANTILLAS_ES),
             colas: crate::colas::de("es-ES"),
             soplo_final: SOPLO_FINAL,
+            soplo_suave: true,
             ..Default::default()
         }
     }
@@ -1134,7 +1141,7 @@ impl Idioma for Espanol {
             ';' => "punto y coma",
             ':' => "dos puntos",
             '-' => "guion",
-            '_' => "guion bajo",
+            '_' => "guion subrayado",
             '/' => {
                 if self.d.diagonal {
                     "diagonal"

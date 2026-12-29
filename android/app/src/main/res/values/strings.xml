@@ -14,7 +14,7 @@
 	<string name="aceptar">Aceptar</string>
 	<string name="acerca_autor" tools:ignore="TypographyDashes,TypographyOther">Copyright (C) 2026 Héctor J. Benítez Corredera.\n\nTiresias TTS es software libre: puedes redistribuirlo y modificarlo bajo los términos de la Licencia Pública General de GNU, publicada por la Free Software Foundation, en su versión 2 o, si lo prefieres, en cualquier versión posterior (GPL-2.0-or-later).\n\nSe distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de comerciabilidad o de adecuación a un propósito particular. Consulta la Licencia Pública General de GNU para más detalles: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</string>
 	<string name="acerca_licencias">Unicode CLDR: los nombres de los emojis y de los símbolos proceden de Unicode CLDR (Common Locale Data Repository), copyright © 1991–2026 Unicode, Inc., y se usan bajo la licencia Unicode License v3 (Unicode-3.0): https://www.unicode.org/license.txt\n\nAndroidX (Jetpack): bibliotecas core, appcompat, activity, fragment, lifecycle, recyclerview y preference, copyright © The Android Open Source Project, bajo la licencia Apache 2.0.\n\nMaterial Components for Android, copyright © Google LLC, bajo la licencia Apache 2.0.\n\nKotlin y kotlinx.coroutines, copyright © JetBrains s.r.o., bajo la licencia Apache 2.0.\n\nLa biblioteca nativa incluye las cajas de Rust jni, jni-sys, combine, cesu8, bytes, memchr, log, cfg-if y thiserror, bajo las licencias MIT o Apache 2.0.\n\nLicencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0</string>
-	<string name="acerca_privacidad">Tiresias TTS funciona por completo sin conexión. La aplicación no pide ningún permiso, ni siquiera el de Internet, así que no puede enviar nada: el texto que lee, tus ajustes y tu diccionario no salen nunca del dispositivo.</string>
+	<string name="acerca_privacidad">La voz de Tiresias TTS funciona por completo sin conexión. El texto que lee, tus ajustes y tu diccionario no salen nunca del dispositivo. Solo se conecta a GitHub para buscar y descargar versiones nuevas de la app, y no envía ningún dato tuyo. Puedes desactivar la búsqueda en «Actualizaciones».</string>
 	<string name="acerca_titulo_autor">Autor y licencia</string>
 	<string name="acerca_titulo_licencias">Avisos de terceros</string>
 	<string name="acerca_titulo_privacidad">Privacidad</string>
@@ -272,7 +272,7 @@
 		<item>Un perfil es un conjunto de ajustes con nombre. Tiresias trae varios de ejemplo: «Como Eloquence en NVDA», para principiantes, para leer libros, para navegar deprisa y para programar. Guarda tus ajustes actuales como perfil y cárgalo cuando quieras; cargar un perfil no cambia el diccionario. Los perfiles y las copias de seguridad de versiones anteriores se traducen solos a los ajustes de ahora. También puedes cambiarle el nombre o borrarlo.</item>
 		<item>En «Perfiles y copia de seguridad», abre «Más opciones». «Exportar toda la configuración a un fichero» guarda los ajustes, el diccionario y los perfiles en un fichero que eliges tú. «Importar toda la configuración de un fichero» los recupera, en este dispositivo o en otro. «Restablecer los valores de fábrica» devuelve todos los ajustes a su valor inicial y conserva el diccionario y los perfiles.</item>
 		<item>Tiresias habla también en la pantalla de bloqueo nada más reiniciar el teléfono, antes de desbloquearlo por primera vez, con la voz y los ajustes que elegiste.</item>
-		<item>Tiresias no pide ningún permiso y no se conecta a Internet. El texto que lee, tus ajustes y tu diccionario no salen del dispositivo.</item>
+		<item>El texto que lee Tiresias, tus ajustes y tu diccionario no salen del dispositivo. Solo se conecta a GitHub para buscar versiones nuevas de la app. Puedes desactivarlo en «Actualizaciones».</item>
 	</string-array>
 	<string-array name="manual_titulos">
 		<item>Qué es Tiresias TTS</item>
@@ -330,4 +330,40 @@
 		<item>La mayoría</item>
 		<item>Toda</item>
 	</string-array>
+
+	<!-- Actualizaciones -->
+	<string name="act_titulo">Actualización</string>
+	<string name="seccion_actualizaciones">Actualizaciones</string>
+	<string name="act_buscar_ahora">Buscar actualizaciones ahora</string>
+	<string name="act_version_instalada">Tienes la versión %1$s.</string>
+	<string name="act_al_abrir">Buscar actualizaciones al abrir la app</string>
+	<string name="resumen_act_al_abrir">Como mucho cada 6 horas. Nunca se instala nada sin preguntar.</string>
+	<string name="act_buscando">Preguntando a GitHub por la última versión…</string>
+	<string name="act_al_dia">Tienes la última versión, la %1$s.</string>
+	<string name="act_disponible">Nueva versión de Tiresias TTS: %1$s</string>
+	<string name="act_texto">Tienes la versión %1$s y ya está disponible la %2$s. La descarga ocupa %3$s. Mientras se instala, la voz puede callarse unos segundos. Tus ajustes se conservan.</string>
+	<string name="act_novedades">Novedades</string>
+	<string name="act_actualizar">Actualizar</string>
+	<string name="act_mas_tarde">Más tarde</string>
+	<string name="act_omitir">Omitir esta versión</string>
+	<string name="act_conectando">Conectando con GitHub…</string>
+	<string name="act_descargando">Descargando la versión %1$s</string>
+	<string name="act_progreso">%1$d %% (%2$s de %3$s)</string>
+	<string name="act_cancelada">Descarga cancelada</string>
+	<string name="act_actualizada">Tiresias TTS se ha actualizado a la versión %1$s</string>
+	<string name="act_pedir_permiso">Para instalar la actualización, Android necesita que permitas a Tiresias TTS instalar aplicaciones. Pulsa «Abrir ajustes», activa el permiso y vuelve atrás: la instalación seguirá sola.</string>
+	<string name="act_abrir_ajustes">Abrir ajustes</string>
+	<string name="act_sin_permiso">Sin ese permiso no se puede instalar la actualización. Puedes volver a intentarlo en «Actualizaciones».</string>
+	<string name="act_error_buscar">No se pudo buscar si hay una versión nueva. %1$s</string>
+	<string name="act_error_actualizar">No se pudo actualizar. %1$s</string>
+	<string name="act_sin_conexion">No hay conexión con GitHub.</string>
+	<string name="act_sin_versiones">Todavía no hay ninguna versión publicada.</string>
+	<string name="act_limite">GitHub ha recibido demasiadas consultas desde tu conexión. Inténtalo dentro de una hora.</string>
+	<string name="act_respuesta_no_valida">GitHub ha dado una respuesta que no se entiende.</string>
+	<string name="act_sin_apk">La última versión no trae la app de Android.</string>
+	<string name="act_cortes">La conexión se corta una y otra vez.</string>
+	<string name="act_no_coincide">El fichero descargado no es el publicado y no se instalará.</string>
+	<string name="act_otra_firma">La app descargada no tiene la firma de Tiresias y no se instalará.</string>
+	<string name="act_sin_instalador">No se encuentra el instalador de aplicaciones de Android.</string>
+	<string name="act_inesperado">Ha ocurrido un error inesperado.</string>
 </resources>

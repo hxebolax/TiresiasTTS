@@ -16,19 +16,19 @@ Los programas no dependen de ninguna biblioteca del sistema, así que valen para
 ### Debian, Ubuntu y derivadas
 
 ```
-sudo apt install ./tiresias-tts_1.3.2_amd64.deb
+sudo apt install ./tiresias-tts_1.3.3_amd64.deb
 ```
 
-En ARM, el fichero es `tiresias-tts_1.3.2_arm64.deb`.
+En ARM, el fichero es `tiresias-tts_1.3.3_arm64.deb`.
 
 ### Fedora, Arch, openSUSE y las demás
 
 ```
-tar xzf tiresias-tts-1.3.2-linux-x86_64.tar.gz
+tar xzf tiresias-tts-1.3.3-linux-x86_64.tar.gz
 ```
 
 ```
-cd tiresias-tts-1.3.2-linux-x86_64
+cd tiresias-tts-1.3.3-linux-x86_64
 ```
 
 ```

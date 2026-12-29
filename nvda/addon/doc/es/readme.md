@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.2.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.3.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,13 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.3
+
+- «wxPython», escrito de cualquier manera, se lee como una sola palabra, y «python» se lee como se escribe, «píton».
+- El signo de «__init__» o «mi_variable» se llama «guion subrayado» y no «guion bajo».
+- La hache muda del final ya no se lleva el acento: «Sarah» suena «sára» y no «sará»; igual «Noah», «Deborah» o «Hannah».
+- La «t», la «k» y la «p» finales, como en «init», «robot» o «clic», se sueltan con un soplo más flojo. También en catalán, gallego y euskera.
 
 ### Versión 1.3.2
 
