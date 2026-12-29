@@ -174,7 +174,7 @@
 	<string name="resumen_forzar_idioma">Ignores the language requested by the system and by apps.</string>
 	<string name="resumen_frecuencia_muestreo">Sound quality. High values sound crisper and give the device a little more work. The change is heard from the next sentence.</string>
 	<string name="resumen_graves">50 is neutral. Lower it if the voice booms; raise it if it sounds thin on small speakers.</string>
-	<string name="resumen_idioma">Used for the voice test and when an app asks for no language or for one Tiresias does not have.</string>
+	<string name="resumen_idioma">The variant you choose is used whenever that language is read, also with TalkBack. Texts in other languages are read in their own.</string>
 	<string name="resumen_lectura_emojis">What the voice does with emojis. Without the skin tone you hear “waving hand” instead of “waving hand: dark skin tone”.</string>
 	<string name="resumen_marcas_palabra">Lets reading apps highlight the word being spoken. Turn it off if you notice that some sentence is read oddly.</string>
 	<string name="resumen_modo_pausas">With “Do not shorten”, the pauses of punctuation have their natural length, also at the end of the text. With “Shorten all pauses” only a very short gap is left and there is no silence at the end. With “Custom” they last what you choose in “Advanced voice settings”.</string>

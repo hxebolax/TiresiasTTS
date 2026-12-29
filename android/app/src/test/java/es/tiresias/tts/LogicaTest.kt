@@ -142,6 +142,16 @@ class LogicaTest {
 	}
 
 	@Test
+	fun laVarianteElegidaMandaEnSuIdioma() {
+		// Teléfono en español de México y español de España elegido en la app
+		assertEquals("es-ES", CodigosIdioma.conElegido("es-MX", "es-ES"))
+		assertEquals("en-GB", CodigosIdioma.conElegido("en-US", "en-GB"))
+		assertEquals("en-US", CodigosIdioma.conElegido("en-US", "es-ES"))
+		// Sin elección se dice lo que se pide
+		assertEquals("es-MX", CodigosIdioma.conElegido("es-MX", null))
+	}
+
+	@Test
 	fun resolverSinPaisUsaElPreferido() {
 		assertEquals(CodigosIdioma.Resuelto("es-ES", CodigosIdioma.DISPONIBLE), CodigosIdioma.resolver("spa", "", idiomas))
 		assertEquals(CodigosIdioma.Resuelto("es-MX", CodigosIdioma.DISPONIBLE), CodigosIdioma.resolver("spa", null, idiomas, "es-MX"))

@@ -56,18 +56,18 @@ compilar.bat nucleo
 
 ## Etiquetas
 
-Cada versión publicada lleva una etiqueta de Git con la letra uve y el número de versión, por ejemplo `v1.3.1`. La etiqueta señala la confirmación exacta de la que salieron los ficheros publicados.
+Cada versión publicada lleva una etiqueta de Git con la letra uve y el número de versión, por ejemplo `v1.3.2`. La etiqueta señala la confirmación exacta de la que salieron los ficheros publicados.
 
-Crear la etiqueta de la versión 1.3.1:
+Crear la etiqueta de la versión 1.3.2:
 
 ```
-git tag -a v1.3.1 -m "Tiresias TTS 1.3.1"
+git tag -a v1.3.2 -m "Tiresias TTS 1.3.2"
 ```
 
 Subirla:
 
 ```
-git push origin v1.3.1
+git push origin v1.3.2
 ```
 
 Una etiqueta publicada no se cambia. Si hay que corregir algo, se publica una versión nueva.
@@ -156,13 +156,13 @@ gh run download --dir dist\ci
 Firme el manifiesto del actualizador del complemento. Sin él, los usuarios no reciben la actualización:
 
 ```
-python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.1.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.2.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 Adjunte todos los ficheros a una «release» de la etiqueta, con el apartado de la versión del registro de cambios en `notas.txt`:
 
 ```
-gh release create v1.3.1 --title "Tiresias TTS 1.3.1" --notes-file notas.txt FICHEROS
+gh release create v1.3.2 --title "Tiresias TTS 1.3.2" --notes-file notas.txt FICHEROS
 ```
 
 Los ficheros son: el complemento, `tiresiasTTS-actualizacion.json`, la APK, el instalador de SAPI 5, los dos .deb, los dos .tar.gz y el .zip de Mac. Los nombres no se cambian: el actualizador y los README dependen de ellos.

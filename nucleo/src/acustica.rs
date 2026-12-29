@@ -792,7 +792,19 @@ fn por_plantilla(p: &mut [Pista], h: &crate::plantillas::Plantilla, s: f32, dur:
     // Las ganancias siguen al roce: si el del sonido anterior se va apagando,
     // no cambian hasta que calla.
     let apaga = af0 > 0.0 && v(val::AF + 1) > 0.0 && v(val::AF + 2) <= 0.0;
-    let tg = if apaga && h[val::AF + 3] < NADA { (s + v(val::AF + 3) * ktr).min(te) } else { (s + tr).min(te) };
+    let mut tg = if apaga && h[val::AF + 3] < NADA { (s + v(val::AF + 3) * ktr).min(te) } else { (s + tr).min(te) };
+    if af0 <= 0.0 {
+        // Tras un sonido sin roce entran a la vez que él, aunque los formantes sigan
+        // moviéndose: si no, la jota de «Ángel» empieza muda y parece una «k».
+        let n = (0..val::N_AF).take_while(|&k| h[val::AF + 3 * k] < NADA).count();
+        let tope = (0..n).map(|k| v(val::AF + 3 * k + 1).max(v(val::AF + 3 * k + 2))).fold(0.0, f32::max);
+        let llega = (0..n).find_map(|k| {
+            let j = val::AF + 3 * k;
+            let acaba = if k + 1 < n { s + v(j + 3) * ktr } else { te };
+            (v(j + 1) >= tope - 3.0).then_some(s + v(j) * ktr).or((v(j + 2) >= tope - 3.0).then_some(acaba))
+        });
+        tg = tg.min(llega.unwrap_or(tg));
+    }
     for k in 0..6 {
         let g = v(val::GS + k);
         if g != p[A1 + k].ultimo() {

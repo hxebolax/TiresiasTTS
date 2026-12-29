@@ -157,6 +157,9 @@ object Almacen {
 	/** Idioma predeterminado del usuario (código del motor, «es-ES»). */
 	fun idiomaPredeterminado(): String = texto(Claves.IDIOMA)
 
+	/** El idioma elegido en la app, o null si sigue al del sistema. */
+	fun idiomaElegido(): String? = if (ajustes.contains(Claves.IDIOMA)) idiomaPredeterminado() else null
+
 	/** Personaje que el usuario quiere para un idioma: el preferido de ese idioma o, si no eligió, el general. */
 	fun personajePara(idioma: String): String = texto(Claves.personajeDe(idioma)).ifEmpty { texto(Claves.PERSONAJE) }
 

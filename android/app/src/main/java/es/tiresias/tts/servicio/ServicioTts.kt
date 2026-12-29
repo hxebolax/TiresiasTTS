@@ -98,7 +98,8 @@ class ServicioTts : TextToSpeechService() {
 	/**
 	 * Por cada idioma del motor, una voz con el nombre del idioma («es-ES»),
 	 * que habla con el personaje que el usuario tenga elegido en la app, y una
-	 * por cada personaje («es-ES-atlas»). Todas locales (sin red) y de
+	 * por cada personaje («es-ES-atlas»). La general sigue también a la variante
+	 * elegida en la app (véase [general]). Todas locales (sin red) y de
 	 * respuesta inmediata. Sale de lo que enumera la biblioteca nativa.
 	 */
 	private val voces: List<Voice> by lazy {
@@ -144,12 +145,22 @@ class ServicioTts : TextToSpeechService() {
 	private fun vozDe(peticion: SynthesisRequest): Pair<String, String> {
 		val predeterminado = Almacen.idiomaPredeterminado()
 		if (Almacen.activo(Claves.FORZAR_IDIOMA)) return predeterminado to Almacen.personajePara(predeterminado)
-		vozValida(peticion.voiceName)?.let { return it }
+		// La voz general de un idioma sigue a la app; la de un personaje se ha pedido a propósito.
+		// Android da siempre un nombre de voz: el de la variante del teléfono si nadie ha elegido otra
+		val nombre: String? = peticion.voiceName
+		if (nombre?.trim() in idiomas()) return general(nombre!!.trim())
+		vozValida(nombre)?.let { return it }
 		// Si piden un idioma que el motor no tiene, se habla en el predeterminado: mejor que quedarse mudo
 		val variante: String? = peticion.variant
 		val idioma = resolver(peticion.language, peticion.country, dialecto(variante))?.codigo ?: predeterminado
-		val personaje = variante?.lowercase(Locale.ROOT)?.takeIf { esPersonaje(it) } ?: Almacen.personajePara(idioma)
+		val personaje = variante?.lowercase(Locale.ROOT)?.takeIf { esPersonaje(it) } ?: return general(idioma)
 		return idioma to personaje
+	}
+
+	/** Lo que se dice con la voz general de [idioma]: la variante y el personaje elegidos en la app. */
+	private fun general(idioma: String): Pair<String, String> {
+		val suyo = CodigosIdioma.conElegido(idioma, Almacen.idiomaElegido())
+		return suyo to Almacen.personajePara(suyo)
 	}
 
 	override fun onSynthesizeText(request: SynthesisRequest?, callback: SynthesisCallback?) {

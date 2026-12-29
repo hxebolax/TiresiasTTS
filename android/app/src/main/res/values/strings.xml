@@ -175,7 +175,7 @@
 	<string name="resumen_forzar_idioma">No hace caso del idioma que pidan el sistema y las aplicaciones.</string>
 	<string name="resumen_frecuencia_muestreo">Calidad del sonido. Los valores altos suenan más nítidos y dan algo más de trabajo al dispositivo. El cambio se oye a partir de la frase siguiente.</string>
 	<string name="resumen_graves">50 es neutro. Bájalos si la voz retumba; súbelos si suena delgada en altavoces pequeños.</string>
-	<string name="resumen_idioma">Se usa en la prueba de voz y cuando una aplicación no pide ningún idioma o pide uno que Tiresias no tiene.</string>
+	<string name="resumen_idioma">La variante que elija se usa siempre que se lea ese idioma, también con TalkBack. Los textos en otros idiomas se leen en el suyo.</string>
 	<string name="resumen_lectura_emojis">Qué hace la voz con los emojis. Sin el tono de piel se oye «mano saludando» en vez de «mano saludando: tono de piel oscuro».</string>
 	<string name="resumen_marcas_palabra">Permite que las aplicaciones de lectura resalten la palabra que suena. Desactívalo si notas que alguna frase se lee de forma extraña.</string>
 	<string name="resumen_modo_pausas">Con «No acortar», las pausas de la puntuación tienen su duración natural, también al final del texto. Con «Acortar todas las pausas» queda solo una separación muy breve y ningún silencio al final. Con «Personalizadas» duran lo que elijas en «Ajustes avanzados de la voz».</string>

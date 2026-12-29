@@ -27,7 +27,7 @@ cd /d "%~dp0"
 
 set "RAIZ=%~dp0"
 set "ENTORNO=%RAIZ%entorno"
-set "VERSION=1.3.1"
+set "VERSION=1.3.2"
 
 rem Rust propio del proyecto, si existe; si no, el del sistema.
 if exist "%ENTORNO%\rust\cargo\bin\cargo.exe" (

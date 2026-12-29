@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.1.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.2.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,11 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.2
+
+- La jota tras ene suena como jota y no como una «k»: «Ángel», «monja», «naranja», «en general». También es más clara al empezar palabra: «jueves», «Jesús».
+- En los demás idiomas, varias consonantes con soplo, como la efe, empiezan con toda su fuerza, como en Eloquence.
 
 ### Versión 1.3.1
 

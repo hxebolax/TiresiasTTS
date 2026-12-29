@@ -112,3 +112,22 @@ fn nivel_y_determinismo() {
         assert!((inicio as f32) < fm as f32 * 0.015, "la voz tarda {inicio} muestras en empezar a {fm} Hz");
     }
 }
+
+/// La jota tras ene entra de golpe: si crece poco a poco, «Ángel» suena «Anquel».
+#[test]
+fn el_roce_tras_nasal_entra_de_golpe() {
+    for idioma in ["es-ES", "es-MX", "gl-ES"] {
+        for texto in ["Ángel", "monja", "en general"] {
+            let mut m = Motor::nuevo();
+            assert!(m.config.fijar_idioma(idioma));
+            let c = &m.config;
+            let cl = &tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+            let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+            let cuadros: Vec<_> = (0..plan.duracion_ms as usize).map(|t| plan.cuadro(t as f32)).collect();
+            let entra = cuadros.iter().position(|q| q.af > 20.0).expect("sin roce");
+            let q = &cuadros[entra + 15];
+            let nivel = q.a.iter().fold(q.ab, |x, &y| x.max(y));
+            assert!(nivel > 50.0, "{idioma} «{texto}»: {nivel} dB a los 15 ms");
+        }
+    }
+}

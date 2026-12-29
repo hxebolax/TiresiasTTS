@@ -119,6 +119,15 @@ object CodigosIdioma {
 	fun local(codigo: String): Locale = crearLocal(base(codigo), pais(codigo), variante(codigo))
 
 	/**
+	 * La variante que se dice cuando se pide [pedido] y el usuario ha elegido
+	 * [elegido] en la app (null: no ha elegido). Dentro de su idioma manda la
+	 * elegida: TalkBack pide siempre la del teléfono («es-MX»). Otro idioma se
+	 * dice como se pide.
+	 */
+	fun conElegido(pedido: String, elegido: String?): String =
+		if (elegido != null && base(elegido) == base(pedido)) elegido else pedido
+
+	/**
 	 * Busca el idioma del motor para lo que pide Android.
 	 *
 	 * [admitidos] son los códigos del motor («es-ES», «es-MX», «ca-ES-valencia»...). [preferido]

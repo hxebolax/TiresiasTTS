@@ -6,6 +6,44 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.2 - 2026-12-29
+
+Dos correcciones pedidas por quienes usan Tiresias.
+
+### Voz
+
+- Español, gallego y las demás lenguas con ese sonido: la jota tras ene («Ángel», «monja», «naranja», «en general», «urgente») empezaba casi muda y parecía una «k». Ahora entra de golpe, como en Reloq-C.
+- El mismo arreglo hace más claras otras consonantes con soplo cuando no van detrás de otra igual, sobre todo al empezar palabra: «jueves» o «gerente» en español, «false» en inglés, «schafft» en alemán, «fondation» en francés. Lo que se aparta de Reloq-C el comienzo del soplo baja en los once idiomas medidos; en francés, de 3,14 a 1,78 decibelios, y en alemán, de 2,92 a 1,76.
+
+### Aplicación de Android
+
+- La variante elegida en la app se usa siempre que se lea ese idioma, también con TalkBack. Antes, con el teléfono en español de México y «Español (España)» elegido en la app, TalkBack seguía hablando con la de México. Los textos en otros idiomas se leen en el suyo, y una voz con nombre elegida en TalkBack («es-MX-atlas») se respeta.
+
+### Limitaciones conocidas
+
+- Son las mismas que en la 1.3.0.
+
+---
+
+## 1.3.2 - 2026-12-29 (English)
+
+Two fixes requested by those who use Tiresias.
+
+### Voice
+
+- Spanish, Galician and the other languages with that sound: "j" after "n" ("Ángel", "monja", "naranja", "en general", "urgente") started almost silent and resembled a "k". Now it starts at once, as in Reloq-C.
+- The same fix makes other breathy consonants clearer when they do not follow another one, above all at the start of a word: "jueves" or "gerente" in Spanish, "false" in English, "schafft" in German, "fondation" in French. The deviation from Reloq-C at the start of the breath is lower in the eleven languages measured; in French, from 3.14 to 1.78 decibels, and in German, from 2.92 to 1.76.
+
+### Android app
+
+- The variant chosen in the app is used whenever that language is read, also with TalkBack. Before, with the phone in Mexican Spanish and "Spanish (Spain)" chosen in the app, TalkBack kept speaking with the Mexican one. Texts in other languages are read in their own, and a voice with a name chosen in TalkBack ("es-MX-atlas") is respected.
+
+### Known limitations
+
+- They are the same as in 1.3.0.
+
+---
+
 ## 1.3.1 - 2026-12-29
 
 Correcciones pedidas por quienes han probado la 1.3.0. Cambia cómo se leen algunas palabras en español, gallego, euskera, catalán, francés y portugués.

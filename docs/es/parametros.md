@@ -1,6 +1,6 @@
 # Parámetros y voces
 
-Referencia de todos los parámetros numéricos del motor de Tiresias TTS, versión 1.3.1, y de sus voces. Los datos proceden de `nucleo/src/voces.rs` y de la salida de `tiresias-cli --parametros` y `tiresias-cli --voces`. Los efectos descritos proceden de la lectura del código de `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` y `nucleo/src/sintetizador.rs`.
+Referencia de todos los parámetros numéricos del motor de Tiresias TTS, versión 1.3.2, y de sus voces. Los datos proceden de `nucleo/src/voces.rs` y de la salida de `tiresias-cli --parametros` y `tiresias-cli --voces`. Los efectos descritos proceden de la lectura del código de `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` y `nucleo/src/sintetizador.rs`.
 
 English version: [docs/en/parametros.md](../en/parametros.md).
 
