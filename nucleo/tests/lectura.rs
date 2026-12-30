@@ -83,3 +83,26 @@ fn el_deletreo_tiene_su_velocidad() {
     let frase = "Hola, buenos días.";
     assert_eq!(dura(50, frase), dura(200, frase));
 }
+
+/// NVDA manda la palabra «y» con dos espacios y una marca detrás. Como palabra es
+/// la conjunción; como carácter, «i griega». En los dos casos el tono baja.
+#[test]
+fn una_letra_sola_como_palabra_y_como_caracter() {
+    let lee = |idioma: &str, texto: &str| {
+        let mut m = Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let cl = tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter);
+        let con_voz = cl.into_iter().find(|x| !x.segs.is_empty()).expect("algo se dice");
+        assert_eq!(con_voz.tonema, tiresias::acustica::Tonema::Punto, "{idioma} {texto:?}");
+        con_voz.segs.len()
+    };
+    for idioma in ["es-ES", "es-MX"] {
+        assert_eq!(lee(idioma, "\u{1b}{c=0}y  \u{1b}{i=1}"), 1);
+        assert_eq!(lee(idioma, "\u{1b}{c=0}Y  \u{1b}{i=1}"), 1);
+        assert_eq!(lee(idioma, "\u{1b}{c=0}a  \u{1b}{i=1}"), 1);
+        assert_eq!(lee(idioma, "\u{1b}{c=1}y\u{1b}{c=0}\u{1b}{i=1}"), 7);
+        assert_eq!(lee(idioma, "y  \u{1b}{i=1}"), 7, "sin avisar, su nombre");
+        lee(idioma, "5  \u{1b}{i=1}");
+    }
+}

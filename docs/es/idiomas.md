@@ -1,6 +1,6 @@
 # Idiomas y variantes
 
-Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.5: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
+Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.6: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
 
 English version: [docs/en/idiomas.md](../en/idiomas.md).
 

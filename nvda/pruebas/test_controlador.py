@@ -805,6 +805,27 @@ def test_traduccion_de_ordenes(sint, ordenes):
 	)
 
 
+def test_letra_sola_como_palabra(sint, ordenes):
+	"""Al escribir por palabras, la «y» es la conjunción; por caracteres, «i griega»."""
+	marca = ordenes.IndexCommand(1)
+
+	def texto(*secuencia):
+		return sint._traducir([*secuencia, marca])[0]
+
+	assert texto("y  ") == f"{ESC}{{c=0}}y  {ESC}{{i=1}}"
+	caracter = texto(ordenes.CharacterModeCommand(True), "y", ordenes.CharacterModeCommand(False))
+	assert caracter == f"{ESC}{{c=1}}y{ESC}{{c=0}}{ESC}{{i=1}}"
+	assert texto("pan y vino  ") == f"pan y vino  {ESC}{{i=1}}"
+	assert texto("5  ") == f"5  {ESC}{{i=1}}"
+	seccion = sys.modules["config"].conf["speech"][sint.name]
+	antes = seccion["useSpellingFunctionality"]
+	seccion["useSpellingFunctionality"] = False
+	try:
+		assert texto("y  ") == f"y  {ESC}{{i=1}}", "sin aviso de NVDA, se dice el nombre"
+	finally:
+		seccion["useSpellingFunctionality"] = antes
+
+
 def test_cambio_de_idioma(sint, ordenes):
 	def codigo(idioma):
 		return sint._traducir([ordenes.LangChangeCommand(idioma)])[0]

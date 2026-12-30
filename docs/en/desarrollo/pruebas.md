@@ -1,6 +1,6 @@
 # Tests
 
-This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.5 and what has not been tested yet.
+This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.6 and what has not been tested yet.
 
 Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/pruebas.md).
 
@@ -83,7 +83,7 @@ Run of December 29, 2026, on Windows 11, with Rust 1.92.0, with this command:
 cargo test --release -p tiresias --no-fail-fast
 ```
 
-Result: 290 tests in total: 288 passed, none failed and 2 skipped on purpose.
+Result: 292 tests in total: 290 passed, none failed and 2 skipped on purpose.
 
 - Unit tests of the library: 168 passed and 2 skipped.
 - `tests/abreviaturas.rs`: 10 passed.
@@ -92,9 +92,9 @@ Result: 290 tests in total: 288 passed, none failed and 2 skipped on purpose.
 - `tests/dialogos.rs`: 11 passed.
 - `tests/duraciones.rs`: 1 passed. It checks how long each sound lasts in thousands of sentences in eleven languages.
 - `tests/espanol.rs`: 19 passed.
-- `tests/lectura.rs`: 4 passed.
+- `tests/lectura.rs`: 5 passed.
 - `tests/lecturas.rs`: 31 passed.
-- `tests/melodia.rs`: 3 passed.
+- `tests/melodia.rs`: 4 passed.
 - `tests/numeros.rs`: 15 passed.
 - `tests/robustez.rs`: 11 passed.
 

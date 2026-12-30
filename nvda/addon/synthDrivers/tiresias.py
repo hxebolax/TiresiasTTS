@@ -1451,10 +1451,29 @@ class SynthDriver(_SynthDriverBase):
 			valido = self._idioma_valido[codigo] = _motor.idioma_disponible(codigo)
 		return codigo if valido else ""
 
+	def _es_palabra_de_una_letra(self, secuencia) -> bool:
+		"""¿Es una letra sola que NVDA lee como palabra, como la «y» al escribir por palabras?
+
+		Al moverse por caracteres, NVDA avisa con CharacterModeCommand. Si se le ha
+		quitado esa función, no se puede distinguir y la letra se dice por su nombre.
+		"""
+		if any(isinstance(elemento, CharacterModeCommand) for elemento in secuencia):
+			return False
+		texto = "".join(elemento for elemento in secuencia if isinstance(elemento, str)).strip()
+		if len(texto) != 1 or not texto.isalpha():
+			return False
+		try:
+			return bool(config.conf["speech"][self.name]["useSpellingFunctionality"])
+		except Exception:
+			log.debugWarning("Tiresias: no se pudo leer la función de deletreo", exc_info=True)
+			return True
+
 	def _traducir(self, secuencia) -> tuple[str, list[int]]:
 		"""Convierte una secuencia de NVDA en texto con órdenes y sus índices."""
 		partes: list[str] = []
 		indices: list[int] = []
+		if self._es_palabra_de_una_letra(secuencia):
+			partes.append(_orden("c", 0))
 		for elemento in secuencia:
 			if isinstance(elemento, str):
 				partes.append(limpiar_texto(elemento))

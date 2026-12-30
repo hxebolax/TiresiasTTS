@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.5.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.6.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,13 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.6
+
+- Complemento de NVDA: al escribir por palabras, la «y» suelta ya no se dice «i griega», sino como en «pan y vino», igual que en Eloquence. Lo mismo con las palabras de una letra en catalán, gallego, italiano y portugués. Al moverse por caracteres se sigue diciendo su nombre.
+- «Los puritanos de todo y los»: cuando la frase termina en la misma palabra pequeña, la primera ya no se lleva el acento de la que va detrás. Mejora en español, francés, inglés e italiano.
+- Español: «la», «las», «una», «unos» y «unas» llevan acento cuando la frase o el renglón acaba en ellas, como en Reloq-C.
+- Una letra o un número que se dice solo, como la «a» al escribir por palabras, ya no sube de tono: baja como en Eloquence.
 
 ### Versión 1.3.5
 

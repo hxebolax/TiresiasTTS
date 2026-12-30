@@ -6,7 +6,7 @@ No intenta sonar como una persona. Intenta responder al instante, decir siempre 
 
 English version: [README.en.md](README.en.md).
 
-- Versión: 1.3.5.
+- Versión: 1.3.6.
 - Descargas: [última versión publicada](https://github.com/hxebolax/TiresiasTTS/releases/latest).
 - Autor: Héctor J. Benítez Corredera.
 - Licencia: software libre, GNU GPL versión 2 o posterior. Es gratis.
@@ -22,12 +22,12 @@ Este documento tiene dos partes:
 
 Todos los ficheros están en la página de [la última versión](https://github.com/hxebolax/TiresiasTTS/releases/latest), en el apartado «Assets». Elija según dónde vaya a usar la voz:
 
-- NVDA en Windows: `tiresiasTTS-1.3.5.nvda-addon`.
-- JAWS, Balabolka y cualquier otro programa de Windows que use voces SAPI 5: `TiresiasTTS-1.3.5-SAPI5.exe`.
-- Teléfono o tableta Android: `TiresiasTTS-1.3.5.apk`.
-- Linux Debian, Ubuntu y derivadas: `tiresias-tts_1.3.5_amd64.deb`. Para equipos ARM, como Raspberry Pi: `tiresias-tts_1.3.5_arm64.deb`.
-- Otras distribuciones de Linux: `tiresias-tts-1.3.5-linux-x86_64.tar.gz` o `tiresias-tts-1.3.5-linux-aarch64.tar.gz`.
-- Mac: `tiresias-tts-1.3.5-macos.zip`.
+- NVDA en Windows: `tiresiasTTS-1.3.6.nvda-addon`.
+- JAWS, Balabolka y cualquier otro programa de Windows que use voces SAPI 5: `TiresiasTTS-1.3.6-SAPI5.exe`.
+- Teléfono o tableta Android: `TiresiasTTS-1.3.6.apk`.
+- Linux Debian, Ubuntu y derivadas: `tiresias-tts_1.3.6_amd64.deb`. Para equipos ARM, como Raspberry Pi: `tiresias-tts_1.3.6_arm64.deb`.
+- Otras distribuciones de Linux: `tiresias-tts-1.3.6-linux-x86_64.tar.gz` o `tiresias-tts-1.3.6-linux-aarch64.tar.gz`.
+- Mac: `tiresias-tts-1.3.6-macos.zip`.
 
 En Windows puede instalar a la vez el complemento de NVDA y las voces SAPI 5: no se estorban.
 
@@ -66,7 +66,7 @@ Qué necesita: NVDA 2026.1 o posterior, de 64 bits.
 
 Cómo se instala:
 
-1. Descargue `tiresiasTTS-1.3.5.nvda-addon` y pulse Intro sobre él en el Explorador de archivos.
+1. Descargue `tiresiasTTS-1.3.6.nvda-addon` y pulse Intro sobre él en el Explorador de archivos.
 2. Responda que sí cuando NVDA pregunte si quiere instalarlo y reinicie NVDA cuando lo pida.
 3. Pulse NVDA+Control+S, elija «Tiresias TTS» y pulse Intro.
 
@@ -91,7 +91,7 @@ Qué necesita: Windows 10 u 11 de 64 bits. Las voces funcionan en programas de 6
 
 Cómo se instala:
 
-1. Descargue `TiresiasTTS-1.3.5-SAPI5.exe` y ábralo.
+1. Descargue `TiresiasTTS-1.3.6-SAPI5.exe` y ábralo.
 2. El programa no lleva firma comercial, así que Windows puede mostrar un aviso azul de SmartScreen. Pulse «Más información» y después «Ejecutar de todas formas».
 3. Acepte el permiso de administrador y siga los pasos.
 4. En el programa donde quiera usarlas, elija una voz que empiece por «Tiresias TTS».
@@ -113,7 +113,7 @@ Qué necesita: Android 7.0 o posterior.
 
 Cómo se instala:
 
-1. Descargue `TiresiasTTS-1.3.5.apk` en el teléfono y ábralo. Android le pedirá permiso para instalar aplicaciones de esa procedencia.
+1. Descargue `TiresiasTTS-1.3.6.apk` en el teléfono y ábralo. Android le pedirá permiso para instalar aplicaciones de esa procedencia.
 2. Abra la aplicación Tiresias TTS y pulse «Establecer Tiresias como voz del sistema».
 3. En los ajustes que se abren, en «Motor preferido», elija Tiresias TTS.
 
@@ -133,7 +133,7 @@ Qué necesita: una distribución con Speech Dispatcher 0.11 o posterior, que es 
 Cómo se instala en Debian, Ubuntu y derivadas, desde la carpeta de la descarga:
 
 ```
-sudo apt install ./tiresias-tts_1.3.5_amd64.deb
+sudo apt install ./tiresias-tts_1.3.6_amd64.deb
 ```
 
 En las demás distribuciones, descomprima el `.tar.gz` y, dentro de su carpeta:
@@ -159,7 +159,7 @@ Qué necesita: macOS 13 o posterior, con procesador Apple o Intel.
 
 Cómo se instala:
 
-1. Descargue `tiresias-tts-1.3.5-macos.zip`, ábralo y copie «Tiresias TTS» en la carpeta Aplicaciones.
+1. Descargue `tiresias-tts-1.3.6-macos.zip`, ábralo y copie «Tiresias TTS» en la carpeta Aplicaciones.
 2. Ábrala. La primera vez macOS avisa de que no conoce al desarrollador: abra Ajustes del Sistema, Privacidad y seguridad, y pulse «Abrir igualmente».
 3. Busque las voces que empiezan por «Tiresias» en Ajustes del Sistema, Accesibilidad, VoiceOver, Voz.
 

@@ -13,7 +13,7 @@ Es la versión más nueva y la menos probada: en un servidor con macOS 15 el sis
 
 ## Instalar
 
-1. Abra `tiresias-tts-1.3.5-macos.zip`. Se crea una carpeta con la app.
+1. Abra `tiresias-tts-1.3.6-macos.zip`. Se crea una carpeta con la app.
 2. Copie «Tiresias TTS» en la carpeta Aplicaciones.
 3. Abra la app. macOS avisará de que no conoce al desarrollador y no la abrirá.
 4. Vaya a Ajustes del Sistema, Privacidad y seguridad, y pulse «Abrir igualmente». Confirme con su contraseña.

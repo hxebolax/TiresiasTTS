@@ -1,6 +1,6 @@
 # Interfaz C
 
-Referencia de la interfaz en C del motor de Tiresias TTS, versión 1.3.5. Con ella se puede usar el motor desde C, C++, Python, C#, Kotlin o cualquier lenguaje capaz de llamar a una biblioteca dinámica. Es la interfaz que usa el complemento de NVDA.
+Referencia de la interfaz en C del motor de Tiresias TTS, versión 1.3.6. Con ella se puede usar el motor desde C, C++, Python, C#, Kotlin o cualquier lenguaje capaz de llamar a una biblioteca dinámica. Es la interfaz que usa el complemento de NVDA.
 
 English version: [docs/en/api_c.md](../en/api_c.md).
 
@@ -118,7 +118,7 @@ Destruye un motor. No debe haber ninguna síntesis en curso, y el puntero no deb
 const char *trs_version(void);
 ```
 
-Devuelve la versión del motor, por ejemplo «1.3.5».
+Devuelve la versión del motor, por ejemplo «1.3.6».
 
 ### Parámetros
 
@@ -144,7 +144,7 @@ Devuelve el valor actual de un parámetro, o −1 si no existe.
 int trs_num_parametros(void);
 ```
 
-Devuelve el número de parámetros configurables. En la versión 1.3.5 son 35.
+Devuelve el número de parámetros configurables. En la versión 1.3.6 son 35.
 
 #### trs_info_parametro
 
@@ -164,7 +164,7 @@ Sirve para construir una pantalla de ajustes sin escribir la lista a mano. Atenc
 int trs_num_voces(void);
 ```
 
-Devuelve el número de voces. En la versión 1.3.5 son 10.
+Devuelve el número de voces. En la versión 1.3.6 son 10.
 
 #### trs_voz_id, trs_voz_nombre, trs_voz_descripcion
 
@@ -329,7 +329,7 @@ El texto que se pasa a `trs_sintetizar` puede llevar órdenes. Una orden se escr
 - `ESC{g=N}`: volumen relativo en tanto por ciento.
 - `ESC{l=xx}`: cambio de idioma, por ejemplo «en» o «es-MX». Con el valor vacío, vuelve al idioma configurado.
 - `ESC{p=N}`: pausa de N milisegundos.
-- `ESC{c=1}`: activa el deletreo. `ESC{c=0}` lo desactiva.
+- `ESC{c=1}`: activa el deletreo. `ESC{c=0}` lo desactiva. Con `ESC{c=0}` delante, una letra sola que también es una palabra se lee como tal: «y» es la conjunción y no «i griega».
 
 Importante: quien llama debe quitar del texto del usuario los caracteres ESC que pudiera traer. Si no lo hace, un documento podría dar órdenes al motor.
 

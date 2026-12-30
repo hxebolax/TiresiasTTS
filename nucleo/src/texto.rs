@@ -729,6 +729,8 @@ struct Analizador<'a> {
     idioma: &'static dyn Idioma,
     local: Local,
     modo_caracter: bool,
+    /// Se ha pedido con `ESC{c=0}` que una letra sola se lea como palabra.
+    por_palabras: bool,
     cl: Clausula,
     /// Palabras de la cláusula en curso.
     dichas: Vec<Dicha>,
@@ -975,7 +977,8 @@ impl<'a> Analizador<'a> {
             // mayor y lleva su acento.
             let entera = self.dichas[k].letra
                 || self.idioma.fuerte_con_guion() && (self.dichas[k].colgante || self.dichas.get(k + 1).is_some_and(|p| p.compuesta) && !self.dichas[k].compuesta);
-            let debe = f.decidir(&vistas, k, entorno).unwrap_or(es as u8).max(entera as u8);
+            let al_final = k > 0 && k + 1 == vistas.len() && tonema != Tonema::Continua && self.idioma.fuerte_al_final(&self.dichas[k].palabra);
+            let debe = f.decidir(&vistas, k, entorno).unwrap_or(es as u8).max((entera || al_final) as u8);
             if (debe > 0) != es {
                 self.cambiar_fuerza(k, debe > 0);
             }
@@ -1677,6 +1680,7 @@ impl<'a> Analizador<'a> {
             "c" => {
                 self.cerrar(Tonema::Continua, 0.0);
                 self.modo_caracter = num != 0;
+                self.por_palabras = !self.modo_caracter;
             }
             _ => {}
         }
@@ -2443,8 +2447,9 @@ impl<'a> Analizador<'a> {
         let mut i = 0;
         while i < n {
             let ch = c[i];
-            if solo_pendiente == Some(ch) {
-                self.suelta(ch, Tonema::Continua, 0.0);
+            if solo_pendiente == Some(ch) && !(self.por_palabras && palabra_de_una_letra(self.idioma.codigo(), ch)) {
+                // No le sigue nada: baja como al final de una frase.
+                self.suelta(ch, Tonema::Punto, 0.0);
                 solo_pendiente = None;
                 i += 1;
                 continue;
@@ -3302,6 +3307,21 @@ fn emoticono(tok: &str) -> Option<&'static str> {
     TABLA.iter().find(|(t, _)| *t == tok).map(|(_, e)| *e)
 }
 
+/// Letras que en su idioma son también una palabra y se dicen de otra manera que
+/// su nombre: la «y» de «pan y vino», la «è» italiana. Quien sabe que se ha
+/// escrito una palabra lo pide con `ESC{c=0}`.
+fn palabra_de_una_letra(codigo: &str, letra: char) -> bool {
+    let l = letra.to_lowercase().next().unwrap_or(letra);
+    match &codigo[..2] {
+        "es" => l == 'y',
+        "ca" => matches!(l, 'a' | 'i' | 'o'),
+        "gl" => matches!(l, 'a' | 'e' | 'o' | 'á' | 'é' | 'ó'),
+        "it" => matches!(l, 'a' | 'e' | 'i' | 'o' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù'),
+        "pt" => matches!(l, 'a' | 'e' | 'o' | 'à' | 'é' | 'ó'),
+        _ => false,
+    }
+}
+
 pub fn analizar(texto: &str, aj: &Ajustes, idioma: &'static dyn Idioma, dicc: &Diccionario, modo_caracter: bool) -> Vec<Clausula> {
     let mut a = Analizador {
         aj,
@@ -3310,6 +3330,7 @@ pub fn analizar(texto: &str, aj: &Ajustes, idioma: &'static dyn Idioma, dicc: &D
         idioma,
         local: Local::default(),
         modo_caracter,
+        por_palabras: false,
         cl: Clausula::nueva(Tonema::Punto),
         dichas: Vec::new(),
         previa: String::new(),
@@ -3347,6 +3368,7 @@ pub fn normalizar(texto: &str, aj: &Ajustes, idioma: &'static dyn Idioma, dicc: 
         idioma,
         local: Local::default(),
         modo_caracter,
+        por_palabras: false,
         cl: Clausula::nueva(Tonema::Punto),
         dichas: Vec::new(),
         previa: String::new(),

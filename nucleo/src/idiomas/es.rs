@@ -1095,6 +1095,12 @@ impl Idioma for Espanol {
         Some(if self.d.americano { &CLASES_MX } else { &CLASES_ES })
     }
     /// «No», «muy», «uno», «dentro»... van con acento o sin él según la frase.
+    /// «Compra las», o un renglón que acaba en «la»: el artículo lleva acento si
+    /// no le sigue nada. «El» y «un» no.
+    fn fuerte_al_final(&self, palabra: &str) -> bool {
+        matches!(palabra, "la" | "las" | "una" | "unos" | "unas")
+    }
+
     fn fuerza(&self) -> Option<&'static crate::fuerza::Fuerza> {
         if self.d.americano { crate::fuerza::es_mx() } else { crate::fuerza::es() }
     }

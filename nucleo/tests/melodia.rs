@@ -79,3 +79,31 @@ fn inflexion_tono_y_velocidad() {
     let v = f0(&cfg, "La casa es bonita.");
     assert!(cerca(maximo(&v), 249.0, 3.0) && cerca(*v.last().unwrap(), 118.4, 2.0), "{} {}", maximo(&v), v.last().unwrap());
 }
+
+/// «Los puritanos de todo y los»: que la frase acabe en «los» no da fuerza al
+/// primer «Los», que subía el tono y dejaba «puritanos» sin su acento.
+#[test]
+fn el_articulo_repetido_al_final_no_acentua_al_primero() {
+    for (idioma, frase, suelta) in [
+        ("es-ES", "Los puritanos de todo y los", "Los puritanos de todo"),
+        ("es-MX", "Las casas y las", "Las casas"),
+    ] {
+        let mut m = tiresias::motor::Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let primero = |t: &str| {
+            let cl = tiresias::texto::analizar(t, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter);
+            cl[0].segs.iter().find(|s| s.fon.es_nucleo()).expect("vocal").acento
+        };
+        assert_eq!(primero(frase), 0, "{idioma} {frase}");
+        assert_eq!(primero(suelta), 0, "{idioma} {suelta}");
+        // El último sí lleva acento: «las casas y las», pero no «el perro y el».
+        let ultimo = |t: &str| {
+            let cl = tiresias::texto::analizar(t, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter);
+            cl[0].segs.iter().rev().find(|s| s.fon.es_nucleo()).expect("vocal").acento
+        };
+        assert_eq!(ultimo("Las casas y las"), 1, "{idioma}");
+        assert_eq!(ultimo("Vino a ver la"), 1, "{idioma}");
+        assert_eq!(ultimo("El perro y el"), 0, "{idioma}");
+    }
+}

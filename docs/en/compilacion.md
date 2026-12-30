@@ -1,6 +1,6 @@
 # Building
 
-This guide explains how to build Tiresias TTS, version 1.3.5: the engine, the command line tool, the NVDA add-on, the SAPI 5 voices, the Android app, the Linux module and the Mac app. Everything is done from the command line, with no graphical environments, so the whole process can be followed with a screen reader.
+This guide explains how to build Tiresias TTS, version 1.3.6: the engine, the command line tool, the NVDA add-on, the SAPI 5 voices, the Android app, the Linux module and the Mac app. Everything is done from the command line, with no graphical environments, so the whole process can be followed with a screen reader.
 
 Versión en español: [docs/es/compilacion.md](../es/compilacion.md).
 
@@ -166,7 +166,7 @@ Builds and copies to `dist\windows` the DLL, the import library (with the name `
 compilar.bat sapi
 ```
 
-Builds the SAPI 5 voices for 64 and 32 bits and the settings program, leaves them in `dist\sapi` and, if Inno Setup 6 is present, makes the installer `dist\TiresiasTTS-1.3.5-SAPI5.exe`. See [SAPI 5 voices](windows_sapi.md).
+Builds the SAPI 5 voices for 64 and 32 bits and the settings program, leaves them in `dist\sapi` and, if Inno Setup 6 is present, makes the installer `dist\TiresiasTTS-1.3.6-SAPI5.exe`. See [SAPI 5 voices](windows_sapi.md).
 
 #### linux
 
@@ -287,7 +287,7 @@ compilar_nvda.bat complemento
 
 Commands of `compilar_nvda.bat`:
 
-- `complemento`: builds `dist\tiresiasTTS-1.3.5.nvda-addon`. It is the default command. If `target\release\tiresias.dll` is missing, it builds the engine first.
+- `complemento`: builds `dist\tiresiasTTS-1.3.6.nvda-addon`. It is the default command. If `target\release\tiresias.dll` is missing, it builds the engine first.
 - `pruebas`: runs the automatic tests of the add-on against the real DLL.
 - `todo`: runs the tests and, if they pass, builds the add-on.
 - `limpiar`: deletes the generated add-on and the temporary files of the tests.
@@ -331,7 +331,7 @@ On a Mac, from the root:
 apple/compilar.sh
 ```
 
-It builds the engine for Apple Silicon and for Intel, the app and the speech extension, signs them locally and leaves `dist/tiresias-tts-1.3.5-macos.zip`. There is no Xcode project: everything is in that script. With the name of a certificate as an argument, it signs with it:
+It builds the engine for Apple Silicon and for Intel, the app and the speech extension, signs them locally and leaves `dist/tiresias-tts-1.3.6-macos.zip`. There is no Xcode project: everything is in that script. With the name of a certificate as an argument, it signs with it:
 
 ```
 apple/compilar.sh "Apple Development"
@@ -349,7 +349,7 @@ compilar_android.bat apk
 
 With no arguments, `compilar_android.bat` shows a numbered menu. Its commands:
 
-- `apk`: builds the signed APK and copies it to `dist\TiresiasTTS-1.3.5.apk`. When it finishes, it checks the signature and the 16 KB alignment.
+- `apk`: builds the signed APK and copies it to `dist\TiresiasTTS-1.3.6.apk`. When it finishes, it checks the signature and the 16 KB alignment.
 - `instalar`: installs the signed APK on the phone connected by USB.
 - `todo`: builds the signed APK and installs it.
 - `pruebas`: runs the unit tests of the app.
@@ -402,9 +402,9 @@ After `compilar.bat todo`:
 - `dist\windows\tiresias.lib`
 - `dist\windows\tiresias.h`
 - `dist\windows\tiresias-cli.exe`
-- `dist\tiresiasTTS-1.3.5.nvda-addon`
-- `dist\sapi` and `dist\TiresiasTTS-1.3.5-SAPI5.exe`
-- `dist\TiresiasTTS-1.3.5.apk`
+- `dist\tiresiasTTS-1.3.6.nvda-addon`
+- `dist\sapi` and `dist\TiresiasTTS-1.3.6-SAPI5.exe`
+- `dist\TiresiasTTS-1.3.6.apk`
 - the Linux packages, if WSL is present
 - the `dist\muestras` folder
 

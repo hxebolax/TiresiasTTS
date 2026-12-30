@@ -1,6 +1,6 @@
 # C interface
 
-Reference for the C interface of the Tiresias TTS engine, version 1.3.5. With it you can use the engine from C, C++, Python, C#, Kotlin or any language that can call a dynamic library. It is the interface used by the NVDA add-on.
+Reference for the C interface of the Tiresias TTS engine, version 1.3.6. With it you can use the engine from C, C++, Python, C#, Kotlin or any language that can call a dynamic library. It is the interface used by the NVDA add-on.
 
 Versión en español: [docs/es/api_c.md](../es/api_c.md).
 
@@ -118,7 +118,7 @@ Destroys an engine. There must be no synthesis in progress, and the pointer must
 const char *trs_version(void);
 ```
 
-Returns the version of the engine, for example "1.3.5".
+Returns the version of the engine, for example "1.3.6".
 
 ### Parameters
 
@@ -144,7 +144,7 @@ Returns the current value of a parameter, or −1 if it does not exist.
 int trs_num_parametros(void);
 ```
 
-Returns the number of configurable parameters. In version 1.3.5 there are 35.
+Returns the number of configurable parameters. In version 1.3.6 there are 35.
 
 #### trs_info_parametro
 
@@ -164,7 +164,7 @@ It is useful for building a settings screen without writing the list by hand. No
 int trs_num_voces(void);
 ```
 
-Returns the number of voices. In version 1.3.5 there are 10.
+Returns the number of voices. In version 1.3.6 there are 10.
 
 #### trs_voz_id, trs_voz_nombre, trs_voz_descripcion
 
@@ -329,7 +329,7 @@ The text passed to `trs_sintetizar` can carry commands. A command is written wit
 - `ESC{g=N}`: relative volume as a percentage.
 - `ESC{l=xx}`: language change, for example "en" or "es-MX". With an empty value, it goes back to the configured language.
 - `ESC{p=N}`: pause of N milliseconds.
-- `ESC{c=1}`: turns spelling on. `ESC{c=0}` turns it off.
+- `ESC{c=1}`: turns spelling on. `ESC{c=0}` turns it off. With `ESC{c=0}` before it, a single letter that is also a word is read as that word: Spanish "y" is the conjunction and not "i griega".
 
 Important: the caller must remove from the user's text any ESC characters it might contain. If it does not, a document could give commands to the engine.
 

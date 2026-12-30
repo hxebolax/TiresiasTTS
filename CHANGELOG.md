@@ -6,6 +6,26 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.6 - 2026-12-30
+
+Letras y palabras pequeñas sueltas, y el tono de las frases que acaban en ellas.
+
+### Español
+
+- Complemento de NVDA: al escribir por palabras, la «y» suelta ya no se dice «i griega», sino como en «pan y vino», igual que en IBMTTS. Lo mismo con las palabras de una letra en catalán, gallego, italiano y portugués. Al moverse por caracteres se sigue diciendo su nombre.
+- «Los puritanos de todo y los»: cuando la frase termina en la misma palabra pequeña, la primera ya no se lleva el acento de la que va detrás. Mejora en español, francés, inglés e italiano.
+- Español: «la», «las», «una», «unos» y «unas» llevan acento cuando la frase o el renglón acaba en ellas, como en Reloq-C.
+- Una letra o un número que se dice solo, como la «a» al escribir por palabras, ya no sube de tono: baja como en IBMTTS.
+
+### English
+
+Single letters and small words, and the pitch of phrases that end in them.
+
+- NVDA add-on: when typed words are spoken, a Spanish "y" on its own is no longer read as "i griega" but as in "pan y vino", as in IBMTTS. The same goes for one-letter words in Catalan, Galician, Italian and Portuguese. Moving by character still says the name of the letter.
+- Spanish "Los puritanos de todo y los": when the phrase ends in the same small word, the first one no longer takes the stress of the word after it. Improved in Spanish, French, English and Italian.
+- Spanish: "la", "las", "una", "unos" and "unas" are stressed when the phrase or the line ends in them, as in Reloq-C.
+- A letter or number said on its own, such as "a" when typed words are spoken, no longer rises in pitch: it falls, as in IBMTTS.
+
 ## 1.3.5 - 2026-12-30
 
 El tono de las palabras sueltas en español.

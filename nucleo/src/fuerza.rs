@@ -115,6 +115,9 @@ impl Fuerza {
             // nicht...») y no ante un punto ni ante una coma.
             Tonema::Suspensivos => 5,
         };
+        // Si el árbol pregunta si la última es ella misma, es para saber si está al
+        // final. En «los niños y los», eso no vale para el primer «los».
+        let ultima = if k + 1 < n && c[n - 1].numero == c[k].numero { NADA } else { numero(Some(n - 1)) };
         // Los mismos rasgos y en el mismo orden que en `entrenar_fuerza.py`.
         let r: [u16; N_RASGOS] = [
             numero(a),
@@ -134,7 +137,7 @@ impl Fuerza {
             e.sigue as u16,
             a.map_or(2, |a| c[a].fuerte as u16),
             numero(Some(0)),
-            numero(Some(n - 1)),
+            ultima,
             numero(Some(k)),
             clase(Some(k)),
             grupo(Some(k)),

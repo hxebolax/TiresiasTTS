@@ -260,6 +260,11 @@ pub trait Idioma: Send + Sync {
         !self.codigo().starts_with("fr")
     }
 
+    /// ¿Lleva acento esta palabra pequeña si la cláusula acaba en ella?
+    fn fuerte_al_final(&self, _palabra: &str) -> bool {
+        false
+    }
+
     /// Cuándo van fuertes las palabras pequeñas (véase `fuerza`).
     fn fuerza(&self) -> Option<&'static crate::fuerza::Fuerza> {
         None
