@@ -6,6 +6,28 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.4 - 2026-12-30
+
+Correcciones de la voz en español, casi todas pedidas por quienes usan Tiresias.
+
+### Español
+
+- La última vocal de los apellidos y palabras acabados en «r» o «l», como «Alcántar», «Héctor», «dólar» o «túnel», dura lo que en Reloq-C, en España y en América, con cualquier signo detrás. En «Alcántar» duraba la mitad y el final sonaba cortado.
+- La «d» final tras «l» o «n», como en «build», «gold» o «stand», se apaga suave como la de «verdad». En el español de España acababa en una explosión con aire que la hacía sonar a «p».
+- Las palabras de una sílaba dichas solas, como «build», «web», «red», «test», «plan» o «club», duran lo que en Reloq-C, en España y en América. Dentro de una frase no cambia nada.
+- En español, gallego, euskera y catalán, la «p», la «t» y la «k» conservan su explosión a cualquier velocidad, como en Reloq-C. Con la voz rápida se perdía la del principio: «tiene» sonaba a «iene», y la letra «t», a «e».
+- Las letras y las palabras de una sílaba acabadas en vocal que se dicen solas, como «e», «te», «ya», «tú» o «hoy», suben y bajan de tono como en Reloq-C. En el español de América salían planas, y las vocales, muy graves.
+
+### English
+
+Fixes to the Spanish voice, most of them requested by those who use Tiresias.
+
+- The last vowel of names and words ending in "r" or "l", such as "Alcántar", "Héctor", "dólar" or "túnel", lasts as long as in Reloq-C, in Spain and in America, whatever sign follows. In "Alcántar" it lasted half as long and the ending sounded cut off.
+- The final "d" after "l" or "n", as in "build", "gold" or "stand", fades out softly like the one in "verdad". In the Spanish of Spain it ended in a breathy burst that made it sound like a "p".
+- One-syllable words said on their own, such as "build", "web", "red", "test", "plan" or "club", last as long as in Reloq-C, in Spain and in America. Nothing changes inside a sentence.
+- In Spanish, Galician, Basque and Catalan, "p", "t" and "k" keep their burst at any speed, as in Reloq-C. With fast speech the initial one was lost: "tiene" sounded like "iene", and the letter "t" like "e".
+- Letters and one-syllable words ending in a vowel said on their own, such as "e", "te", "ya", "tú" or "hoy", rise and fall in pitch as in Reloq-C. In the Spanish of America they came out flat, and the vowels very low.
+
 ## 1.3.3 - 2026-12-29
 
 Las voces SAPI 5 y la aplicación de Android se actualizan desde el propio programa, como ya hacía el complemento de NVDA. Quien tenga una versión anterior de cualquiera de las dos debe descargar esta a mano; las siguientes ya le avisarán. Además, varias palabras en español suenan como en Reloq-C.

@@ -1,6 +1,6 @@
 # Architecture
 
-This document explains how the Tiresias TTS engine, version 1.3.3, works inside: its layers, the path a text follows until it becomes sound, the acoustic model, the intonation, the durations, the latency and the cancellation. Everything stated here comes from reading the code in the `nucleo/src` folder.
+This document explains how the Tiresias TTS engine, version 1.3.4, works inside: its layers, the path a text follows until it becomes sound, the acoustic model, the intonation, the durations, the latency and the cancellation. Everything stated here comes from reading the code in the `nucleo/src` folder.
 
 Versión en español: [docs/es/arquitectura.md](../es/arquitectura.md).
 
@@ -176,6 +176,8 @@ The `rasgos` function of each language returns a `Rasgos` structure, defined in 
 - `paso_ms`: how many milliseconds pass between changes of the values of the voice.
 - `tono`: how much higher the voice speaks in that language. In French, a little.
 - `ajuste`: a function that receives each phoneme and can change its general acoustic data.
+- `vocal_suelta` and `vocal_final`: how long the vowel of a one-syllable word said on its own lasts ("web"), and the last unstressed vowel of the sentence ("Alcántar"), where the measured rule is worth more than the template.
+- `explosion_minima` and `pico_suelto`: the least the burst of "p", "t" and "k" lasts with fast speech, and the highest pitch of a lone syllable.
 - A series of values for the general rules of duration and sources: aspiration of the stops, proportion of stressed and unstressed vowels, lengthening before a pause, final releases and devoicing. They only take part in sounds without a template and in singing.
 
 One consequence worth knowing: in some languages, certain sound variants internally use a "borrowed" phoneme of the inventory, with other acoustic data. In those cases the `--fonemas` option shows the symbol of the borrowed phoneme. It is a diagnostic output.

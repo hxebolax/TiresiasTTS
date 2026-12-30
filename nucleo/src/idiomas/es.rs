@@ -893,6 +893,197 @@ fn ajuste_americano(f: Fon, d: &mut DatosFon) {
     }
 }
 
+/// Vocal de una palabra de una sílaba dicha sola, en ms, según la consonante
+/// que la cierra: «a», «e», «i», «o» y «u» tras una consonante sonora
+/// («bal», «bel»...), en la voz de referencia. `racimo`: le sigue otra
+/// consonante («build», «test»).
+fn cierre_suelto(americano: bool, cierre: Fon, racimo: Option<Fon>) -> Option<[f32; 5]> {
+    // Ante otra consonante, en América cuenta si esa es sonora.
+    let sonora = matches!(racimo, Some(Fon::D | Fon::Dh | Fon::B | Fon::Bv | Fon::G | Fon::Gh | Fon::M | Fon::N | Fon::L));
+    Some(match (americano, cierre, racimo.is_some()) {
+        (false, Fon::L, false) => [162.0, 148.0, 133.0, 148.0, 133.0],
+        (false, Fon::N, false) => [157.0, 141.0, 126.0, 131.0, 116.0],
+        (false, Fon::M, false) => [162.0, 146.0, 131.0, 146.0, 131.0],
+        (false, Fon::S | Fon::Sh, false) => [112.0, 100.0, 88.0, 100.0, 88.0],
+        (false, Fon::Th | Fon::K | Fon::T, false) => [112.0, 100.0, 88.0, 90.0, 78.0],
+        (false, Fon::P, false) => [112.0, 90.0, 78.0, 105.0, 93.0],
+        (false, Fon::F, false) => [112.0, 105.0, 93.0, 105.0, 93.0],
+        (false, Fon::R, false) => [179.0, 137.0, 120.0, 137.0, 120.0],
+        (false, Fon::Dh | Fon::Gh, false) => [147.0, 133.0, 118.0, 123.0, 108.0],
+        (false, Fon::Bv, false) => [147.0, 123.0, 108.0, 138.0, 123.0],
+        (false, Fon::Jj | Fon::Ly, false) => [97.0, 95.0, 83.0, 85.0, 73.0],
+        (false, Fon::L, true) => [153.0, 139.0, 125.0, 139.0, 125.0],
+        (false, Fon::N | Fon::M, true) => [143.0, 113.0, 101.0, 129.0, 115.0],
+        (false, Fon::Ng, true) => [138.0, 108.0, 96.0, 114.0, 100.0],
+        (false, Fon::R, true) => [149.0, 109.0, 95.0, 109.0, 95.0],
+        (false, Fon::S, true) => [91.0, 81.0, 71.0, 81.0, 71.0],
+        (false, Fon::K | Fon::T, true) => [91.0, 81.0, 71.0, 71.0, 61.0],
+        (false, Fon::P, true) => [91.0, 71.0, 61.0, 86.0, 76.0],
+        (false, Fon::F, true) => [91.0, 86.0, 76.0, 86.0, 76.0],
+        (true, Fon::L, false) => [148.0, 140.0, 133.0, 140.0, 133.0],
+        (true, Fon::N, false) => [193.0, 182.0, 172.0, 172.0, 162.0],
+        (true, Fon::M, false) => [198.0, 187.0, 177.0, 187.0, 177.0],
+        (true, Fon::S, false) => [116.0, 110.0, 103.0, 110.0, 103.0],
+        (true, Fon::K | Fon::T | Fon::Sh, false) => [116.0, 110.0, 103.0, 100.0, 93.0],
+        (true, Fon::P, false) => [116.0, 100.0, 93.0, 115.0, 108.0],
+        (true, Fon::F, false) => [116.0, 115.0, 108.0, 115.0, 108.0],
+        (true, Fon::R, false) => [170.0, 136.0, 127.0, 136.0, 127.0],
+        (true, Fon::Dh | Fon::Gh, false) => [157.0, 148.0, 140.0, 138.0, 130.0],
+        (true, Fon::Bv, false) => [157.0, 138.0, 130.0, 153.0, 145.0],
+        (true, Fon::Jj | Fon::Ly, false) => [101.0, 105.0, 98.0, 95.0, 88.0],
+        (true, Fon::L, true) if sonora => [147.0, 139.0, 132.0, 139.0, 132.0],
+        (true, Fon::L, true) => [139.0, 132.0, 125.0, 132.0, 125.0],
+        (true, Fon::N | Fon::M, true) => [175.0, 166.0, 157.0, 166.0, 157.0],
+        (true, Fon::Ng, true) => [170.0, 161.0, 152.0, 151.0, 142.0],
+        (true, Fon::R, true) if sonora => [141.0, 109.0, 101.0, 109.0, 101.0],
+        (true, Fon::R, true) => [113.0, 82.0, 76.0, 82.0, 76.0],
+        (true, Fon::S, true) => [95.0, 89.0, 83.0, 89.0, 83.0],
+        (true, Fon::K | Fon::T, true) => [95.0, 89.0, 83.0, 79.0, 73.0],
+        (true, Fon::P, true) => [95.0, 79.0, 73.0, 94.0, 88.0],
+        (true, Fon::F, true) => [95.0, 94.0, 88.0, 94.0, 88.0],
+        _ => return None,
+    })
+}
+
+/// Duración en ms de la vocal de una palabra trabada de una sílaba dicha sola
+/// («web», «red», «build»). La voz de referencia la saca de dos cosas: la
+/// consonante que la cierra y cómo empieza la palabra.
+fn vocal_suelta(americano: bool, segs: &[Seg], i: usize) -> Option<f32> {
+    let v = match segs[i].fon {
+        Fon::A => 0,
+        Fon::E => 1,
+        Fon::I => 2,
+        Fon::O => 3,
+        Fon::U => 4,
+        _ => return None,
+    };
+    let cierre = match segs.get(i + 1)?.fon {
+        Fon::Rr => Fon::R,
+        f => f,
+    };
+    let racimo = segs.get(i + 2).map(|s| s.fon);
+    let ms = cierre_suelto(americano, cierre, racimo)?[v];
+    let sorda = |f: Fon| matches!(f, Fon::P | Fon::T | Fon::K | Fon::F | Fon::Th | Fon::S | Fon::Sh | Fon::Ch | Fon::X | Fon::H);
+    // La «ll» final («bell») se comporta como una sorda.
+    let breve = sorda(cierre) || matches!(cierre, Fon::Jj | Fon::Ly);
+    let nasal = matches!(cierre, Fon::N | Fon::M) && racimo.is_none();
+    if i == 0 {
+        // «al», «es», «ex»: sin consonante delante.
+        return Some(ms * match cierre {
+            _ if americano && nasal => 1.0,
+            _ if americano => 1.06,
+            Fon::R => 0.78,
+            _ if nasal => 0.88,
+            _ if breve => 1.24,
+            _ => 0.94,
+        });
+    }
+    let previa = segs[i - 1].fon;
+    let ms = match previa {
+        _ if !americano && racimo.is_some() && sorda(cierre) && (sorda(previa) || previa == Fon::Jj) => ms + 14.0,
+        _ if americano && breve && sorda(previa) => ms - 13.0,
+        Fon::R | Fon::Rr if americano => ms * if matches!(cierre, Fon::L | Fon::N | Fon::M | Fon::Ng) { 1.21 } else { 1.25 },
+        _ => ms,
+    };
+    // «flan», «tren», «bien», o tres consonantes al final: algo más breve.
+    let largo = i > 1 || segs.len() > i + 3;
+    let ms = if !largo { ms } else if nasal { ms * 0.883 } else { ms * 0.935 };
+    // «plan», «club», «clip»: en el español de España, todavía más.
+    let tras_pl = !americano && previa == Fon::L && i > 1 && matches!(segs[i - 2].fon, Fon::P | Fon::K);
+    Some(if !tras_pl { ms } else if breve { ms - 22.0 } else { ms - 28.0 })
+}
+
+/// Duración en ms de la vocal átona que cierra la frase ante «r» o «l» finales
+/// («Alcántar», «Héctor», «túnel»). En la voz de referencia depende de lo que
+/// lleva delante, de si la palabra es llana y de si la frase queda en el aire
+/// (`larga`): una coma alarga «azúcar», pero no «Júpiter».
+fn vocal_final(americano: bool, segs: &[Seg], i: usize, larga: bool) -> Option<f32> {
+    let v = match segs[i].fon {
+        Fon::A => 0,
+        Fon::E => 1,
+        Fon::I => 2,
+        Fon::O => 3,
+        Fon::U => 4,
+        _ => return None,
+    };
+    let erre = match segs.get(i + 1)?.fon {
+        Fon::R | Fon::Rr => true,
+        Fon::L => false,
+        _ => return None,
+    };
+    if i + 2 != segs.len() {
+        return None;
+    }
+    let inicio = segs[..=i].iter().rposition(|s| s.ini_palabra)?;
+    let tonica = inicio + segs[inicio..i].iter().position(|s| s.acento == 1)?;
+    if tonica + 1 >= i {
+        return None; // Vocales en hiato: «sentíos».
+    }
+    let llana = !segs[tonica + 1..i].iter().any(|s| s.fon.es_nucleo());
+    let previa = segs[i - 1].fon;
+    // La consonante de delante de la previa, si forman grupo.
+    let antes = (i - 2 > tonica).then(|| segs[i - 2].fon);
+    let oclusiva = |f: Fon| matches!(f, Fon::P | Fon::T | Fon::K | Fon::B | Fon::Bv | Fon::D | Fon::Dh | Fon::G | Fon::Gh | Fon::F);
+    let vibrante = matches!(previa, Fon::R | Fon::Rr);
+    // 0: tras consonante sonora (en América, solo tras erre); 1: tras las
+    // demás; 2: tras «ch», semivocal o un grupo («Óscar»); 3: tras «tr», «br»...
+    let caso = match antes {
+        _ if matches!(previa, Fon::Ch | Fon::J | Fon::W) => 2,
+        Some(a) if oclusiva(a) && vibrante => if llana || americano { 3 } else { 2 },
+        Some(a) if oclusiva(a) && previa == Fon::L => 2,
+        Some(Fon::S) if oclusiva(previa) => 2,
+        _ if vibrante && (llana || americano) => 0,
+        _ if americano || !llana => 1,
+        _ if matches!(previa, Fon::B | Fon::Bv | Fon::D | Fon::Dh | Fon::G | Fon::Gh | Fon::M | Fon::N | Fon::Ny) => 0,
+        _ => 1,
+    };
+    let larga = larga && llana;
+    let ms = FINALES[americano as usize][!erre as usize][caso][larga as usize][v];
+    // Ante «r», la lengua que viene de los dientes tarda más en llegar a la
+    // «o» y a la «u», y los labios de la «f», a la «i».
+    Some(ms + match (previa, v) {
+        _ if !erre || larga => 0.0,
+        (Fon::S | Fon::Th, 3 | 4) => 7.0,
+        (Fon::T, 3) => 4.0,
+        (Fon::F, 2) => 7.0,
+        _ => 0.0,
+    })
+}
+
+/// Medidas de [`vocal_final`] en la voz de referencia: España y América; «r» y
+/// «l»; los cuatro casos de lo que va delante; frase cerrada y en el aire; y
+/// «a», «e», «i», «o» y «u».
+const FINALES: [[[[[f32; 5]; 2]; 4]; 2]; 2] = [
+    [
+        [
+            [[70.0, 45.0, 45.0, 45.0, 45.0], [121.0, 94.0, 89.0, 94.0, 89.0]],
+            [[61.0, 36.0, 41.0, 36.0, 41.0], [90.0, 65.0, 72.0, 65.0, 72.0]],
+            [[56.0, 31.0, 36.0, 31.0, 36.0], [84.0, 59.0, 65.0, 59.0, 65.0]],
+            [[65.0, 45.0, 45.0, 45.0, 45.0], [114.0, 86.0, 82.0, 86.0, 82.0]],
+        ],
+        [
+            [[80.0, 79.0, 76.0, 79.0, 76.0], [112.0, 110.0, 106.0, 110.0, 106.0]],
+            [[60.0, 60.0, 64.0, 60.0, 64.0], [85.0, 85.0, 91.0, 85.0, 91.0]],
+            [[56.0, 56.0, 60.0, 56.0, 60.0], [80.0, 80.0, 85.0, 80.0, 85.0]],
+            [[75.0, 74.0, 71.0, 74.0, 71.0], [105.0, 103.0, 100.0, 103.0, 100.0]],
+        ],
+    ],
+    [
+        [
+            [[70.0, 48.0, 48.0, 48.0, 48.0], [119.0, 99.0, 92.0, 99.0, 92.0]],
+            [[65.0, 43.0, 38.0, 43.0, 38.0], [95.0, 74.0, 68.0, 74.0, 68.0]],
+            [[60.0, 38.0, 34.0, 38.0, 34.0], [89.0, 67.0, 62.0, 67.0, 62.0]],
+            [[65.0, 45.0, 45.0, 45.0, 45.0], [111.0, 91.0, 84.0, 91.0, 84.0]],
+        ],
+        [
+            [[75.0, 78.0, 73.0, 78.0, 73.0], [105.0, 109.0, 103.0, 109.0, 103.0]],
+            [[60.0, 62.0, 59.0, 62.0, 59.0], [85.0, 88.0, 83.0, 88.0, 83.0]],
+            [[56.0, 58.0, 55.0, 58.0, 55.0], [80.0, 83.0, 78.0, 83.0, 78.0]],
+            [[70.0, 73.0, 69.0, 73.0, 69.0], [99.0, 102.0, 97.0, 102.0, 97.0]],
+        ],
+    ],
+];
+
 impl Idioma for Espanol {
     fn codigo(&self) -> &'static str {
         self.codigo
@@ -920,6 +1111,10 @@ impl Idioma for Espanol {
                 soplo_final: SOPLO_FINAL,
                 soplo_suave: true,
                 ajuste: Some(ajuste_americano),
+                vocal_suelta: Some(|s, i| vocal_suelta(true, s, i)),
+                vocal_final: Some(|s, i, larga| vocal_final(true, s, i, larga)),
+                explosion_minima: 5.0,
+                pico_suelto: 109.9,
                 // La voz de referencia renueva los valores cada milisegundo
                 // en el español de América y cada cinco en el de España.
                 paso_ms: 1.0,
@@ -930,6 +1125,10 @@ impl Idioma for Espanol {
             tonos: Some(&TONOS_ES),
             plantillas: Some(&PLANTILLAS_ES),
             colas: crate::colas::de("es-ES"),
+            vocal_suelta: Some(|s, i| vocal_suelta(false, s, i)),
+            vocal_final: Some(|s, i, larga| vocal_final(false, s, i, larga)),
+            explosion_minima: 5.0,
+            pico_suelto: 69.7,
             soplo_final: SOPLO_FINAL,
             soplo_suave: true,
             ..Default::default()

@@ -1,6 +1,6 @@
 # Compilación
 
-Esta guía explica cómo compilar Tiresias TTS, versión 1.3.3: el motor, la herramienta de línea de órdenes, el complemento de NVDA, las voces SAPI 5, la aplicación de Android, el módulo de Linux y la app de Mac. Todo se hace desde la línea de órdenes, sin entornos gráficos, de modo que el proceso completo se puede seguir con un lector de pantalla.
+Esta guía explica cómo compilar Tiresias TTS, versión 1.3.4: el motor, la herramienta de línea de órdenes, el complemento de NVDA, las voces SAPI 5, la aplicación de Android, el módulo de Linux y la app de Mac. Todo se hace desde la línea de órdenes, sin entornos gráficos, de modo que el proceso completo se puede seguir con un lector de pantalla.
 
 English version: [docs/en/compilacion.md](../en/compilacion.md).
 
@@ -166,7 +166,7 @@ Compila y copia a `dist\windows` la DLL, la biblioteca de importación (con el n
 compilar.bat sapi
 ```
 
-Compila las voces SAPI 5 para 64 y 32 bits y el programa de ajustes, los deja en `dist\sapi` y, si está Inno Setup 6, hace el instalador `dist\TiresiasTTS-1.3.3-SAPI5.exe`. Véase [Voces SAPI 5](windows_sapi.md).
+Compila las voces SAPI 5 para 64 y 32 bits y el programa de ajustes, los deja en `dist\sapi` y, si está Inno Setup 6, hace el instalador `dist\TiresiasTTS-1.3.4-SAPI5.exe`. Véase [Voces SAPI 5](windows_sapi.md).
 
 #### linux
 
@@ -287,7 +287,7 @@ compilar_nvda.bat complemento
 
 Órdenes de `compilar_nvda.bat`:
 
-- `complemento`: construye `dist\tiresiasTTS-1.3.3.nvda-addon`. Es la orden por defecto. Si falta `target\release\tiresias.dll`, compila antes el motor.
+- `complemento`: construye `dist\tiresiasTTS-1.3.4.nvda-addon`. Es la orden por defecto. Si falta `target\release\tiresias.dll`, compila antes el motor.
 - `pruebas`: ejecuta las pruebas automáticas del complemento contra la DLL real.
 - `todo`: ejecuta las pruebas y, si pasan, construye el complemento.
 - `limpiar`: borra el complemento generado y los temporales de las pruebas.
@@ -331,7 +331,7 @@ En un Mac, desde la raíz:
 apple/compilar.sh
 ```
 
-Compila el motor para Apple Silicon y para Intel, la app y la extensión de voz, las firma en local y deja `dist/tiresias-tts-1.3.3-macos.zip`. No hay proyecto de Xcode: todo está en ese guion. Con el nombre de un certificado como argumento, firma con él:
+Compila el motor para Apple Silicon y para Intel, la app y la extensión de voz, las firma en local y deja `dist/tiresias-tts-1.3.4-macos.zip`. No hay proyecto de Xcode: todo está en ese guion. Con el nombre de un certificado como argumento, firma con él:
 
 ```
 apple/compilar.sh "Apple Development"
@@ -349,7 +349,7 @@ compilar_android.bat apk
 
 Sin argumentos, `compilar_android.bat` muestra un menú numerado. Sus órdenes:
 
-- `apk`: compila el APK firmado y lo copia a `dist\TiresiasTTS-1.3.3.apk`. Al terminar comprueba la firma y la alineación a 16 KB.
+- `apk`: compila el APK firmado y lo copia a `dist\TiresiasTTS-1.3.4.apk`. Al terminar comprueba la firma y la alineación a 16 KB.
 - `instalar`: instala el APK firmado en el teléfono conectado por USB.
 - `todo`: compila el APK firmado y lo instala.
 - `pruebas`: pasa las pruebas unitarias de la aplicación.
@@ -402,9 +402,9 @@ Después de `compilar.bat todo`:
 - `dist\windows\tiresias.lib`
 - `dist\windows\tiresias.h`
 - `dist\windows\tiresias-cli.exe`
-- `dist\tiresiasTTS-1.3.3.nvda-addon`
-- `dist\sapi` y `dist\TiresiasTTS-1.3.3-SAPI5.exe`
-- `dist\TiresiasTTS-1.3.3.apk`
+- `dist\tiresiasTTS-1.3.4.nvda-addon`
+- `dist\sapi` y `dist\TiresiasTTS-1.3.4-SAPI5.exe`
+- `dist\TiresiasTTS-1.3.4.apk`
 - los paquetes de Linux, si hay WSL
 - la carpeta `dist\muestras`
 

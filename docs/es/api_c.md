@@ -1,6 +1,6 @@
 # Interfaz C
 
-Referencia de la interfaz en C del motor de Tiresias TTS, versión 1.3.3. Con ella se puede usar el motor desde C, C++, Python, C#, Kotlin o cualquier lenguaje capaz de llamar a una biblioteca dinámica. Es la interfaz que usa el complemento de NVDA.
+Referencia de la interfaz en C del motor de Tiresias TTS, versión 1.3.4. Con ella se puede usar el motor desde C, C++, Python, C#, Kotlin o cualquier lenguaje capaz de llamar a una biblioteca dinámica. Es la interfaz que usa el complemento de NVDA.
 
 English version: [docs/en/api_c.md](../en/api_c.md).
 
@@ -118,7 +118,7 @@ Destruye un motor. No debe haber ninguna síntesis en curso, y el puntero no deb
 const char *trs_version(void);
 ```
 
-Devuelve la versión del motor, por ejemplo «1.3.3».
+Devuelve la versión del motor, por ejemplo «1.3.4».
 
 ### Parámetros
 
@@ -144,7 +144,7 @@ Devuelve el valor actual de un parámetro, o −1 si no existe.
 int trs_num_parametros(void);
 ```
 
-Devuelve el número de parámetros configurables. En la versión 1.3.3 son 35.
+Devuelve el número de parámetros configurables. En la versión 1.3.4 son 35.
 
 #### trs_info_parametro
 
@@ -164,7 +164,7 @@ Sirve para construir una pantalla de ajustes sin escribir la lista a mano. Atenc
 int trs_num_voces(void);
 ```
 
-Devuelve el número de voces. En la versión 1.3.3 son 10.
+Devuelve el número de voces. En la versión 1.3.4 son 10.
 
 #### trs_voz_id, trs_voz_nombre, trs_voz_descripcion
 

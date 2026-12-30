@@ -1,6 +1,6 @@
 # Manual de usuario de Tiresias TTS
 
-Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.3, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
+Este manual explica cómo instalar y usar Tiresias TTS, versión 1.3.4, con NVDA, con Android, con otros programas de Windows, con Linux, con macOS y desde la línea de órdenes. Está escrito para leerse con un lector de pantalla: puede moverse por él saltando de encabezado en encabezado.
 
 English version: [docs/en/manual.md](../en/manual.md).
 
@@ -50,7 +50,7 @@ Está hecho para poder sustituir a Eloquence. Su timbre, su ritmo y su melodía 
 
 Requisitos: NVDA 2026.1 o posterior, hasta la 2027.1, en Windows de 64 bits. Las versiones anteriores de NVDA son de 32 bits y no pueden cargar el motor.
 
-1. Localice el fichero `tiresiasTTS-1.3.3.nvda-addon` en el Explorador de archivos.
+1. Localice el fichero `tiresiasTTS-1.3.4.nvda-addon` en el Explorador de archivos.
 2. Pulse Intro sobre él.
 3. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 4. Reinicie NVDA cuando lo pida.
@@ -69,7 +69,7 @@ Requisitos: Android 7.0 o posterior. La aplicación solo pide permisos para actu
 
 Aviso importante: la aplicación se ha compilado y tiene pruebas unitarias, pero no tiene pruebas instrumentadas, y su documentación da como pendientes todas las comprobaciones en un dispositivo con TalkBack. Si depende de TalkBack, haga la primera prueba en un dispositivo secundario o con otra persona cerca, porque si algo fallara podría quedarse sin voz hasta volver al motor anterior.
 
-1. Copie el fichero `TiresiasTTS-1.3.3.apk` al teléfono.
+1. Copie el fichero `TiresiasTTS-1.3.4.apk` al teléfono.
 2. Ábralo desde el gestor de archivos. Android puede pedirle que permita instalar aplicaciones desde ese origen.
 3. Abra la aplicación Tiresias TTS.
 4. Pulse el botón «Establecer Tiresias como voz del sistema». Se abren los ajustes de Android de «Salida de texto a voz».
@@ -86,7 +86,7 @@ La documentación de la aplicación, con los pasos de comprobación con TalkBack
 
 ## Instalación en Windows para otros programas
 
-Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.3-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
+Requisitos: Windows 10 o posterior, de 64 bits. El instalador `TiresiasTTS-1.3.4-SAPI5.exe` da de alta voces SAPI 5 para los programas de 64 y de 32 bits, y los idiomas, las voces y los ajustes se eligen en el programa «Ajustes de las voces de Tiresias». Los pasos están en la [guía de las voces para Windows](windows_sapi.md).
 
 Para NVDA no hacen falta estas voces: use el complemento.
 

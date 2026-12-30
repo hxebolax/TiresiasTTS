@@ -584,6 +584,9 @@ impl Tonos {
                 ini_seg[k] + (u - k as f32) * (ini_seg[k + 1] - ini_seg[k])
             }
         };
+        if let Some(pts) = silaba_suelta(cl, ini_seg) {
+            return Some(pts);
+        }
         let (figuras, indice, cuantas) = (self.u32(12)?, self.u32(16)?, self.u32(20)?);
         let mut pts: Vec<(f32, f32)> = Vec::new();
         let mut zonas = zonas(cl, &self.acentos(cl), &dur, self.u32(24)?.clamp(1, 2) as u8);
@@ -626,6 +629,36 @@ impl Tonos {
         }
         if pts.is_empty() { None } else { Some(pts) }
     }
+}
+
+/// Melodía de una palabra de una sílaba acabada en vocal o en semivocal que se
+/// dice sola, como una letra al deletrear («te», «e», «hoy»). Es siempre la
+/// misma: sube durante el primer tercio de la vocal, baja en el segundo y se
+/// apaga al acabar. Sin consonante delante, empieza ya arriba.
+fn silaba_suelta(cl: &Clausula, ini_seg: &[f32]) -> Option<Vec<(f32, f32)>> {
+    let pico = cl.rasgos.pico_suelto;
+    let m = &cl.matiz;
+    let con_matiz = m.sigue || m.punto_y_coma || m.inciso || m.sube || m.suben || m.coletilla || m.ante_coletilla || m.interior;
+    if pico <= 0.0 || con_matiz {
+        return None;
+    }
+    let exclama = cl.tonema == Tonema::Exclamacion;
+    // El pico y los dos niveles por los que cae.
+    let (pico, codo, suelo) = match cl.tonema {
+        Tonema::Punto | Tonema::DosPuntos => (pico, -0.3, -40.6),
+        Tonema::Exclamacion => (170.0, -10.5, -50.7),
+        _ => return None,
+    };
+    let v = cl.segs.iter().position(|s| s.fon.es_nucleo())?;
+    let libre = cl.segs[v + 1..].iter().all(|s| !s.fon.es_nucleo() && cl.dato(s.fon).clase == Clase::Deslizada);
+    if !libre || cl.segs.iter().any(|s| s.fon.es_silencio()) || cl.segs[1..].iter().any(|s| s.ini_palabra) {
+        return None;
+    }
+    const ARRANQUE: f32 = 49.8;
+    let (ini, largo) = (ini_seg[v], ini_seg[cl.segs.len()] - ini_seg[v]);
+    let sube = if v > 0 { ini_seg[1] } else { 0.0 };
+    let de = if v > 0 || exclama { ARRANQUE } else { pico };
+    Some(vec![(0.0, de), (sube, de), (ini + 0.35 * largo, pico), (ini + 0.7 * largo, codo), (ini + 0.99 * largo, suelo)])
 }
 
 /// Nivel en que acaba como poco una pregunta que tiene que subir.

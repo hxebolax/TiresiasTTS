@@ -23,7 +23,7 @@ Tiresias TTS is a formant speech synthesizer designed for blind people who use a
 
 ## Installation
 
-1. Open the file `tiresiasTTS-1.3.3.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
+1. Open the file `tiresiasTTS-1.3.4.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
 2. NVDA asks whether you want to install the add-on. Answer yes.
 3. Restart NVDA when asked.
 
@@ -301,6 +301,13 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Emoji names come from Unicode CLDR, under the Unicode License v3 (Unicode-3.0).
 
 ## History
+
+### Version 1.3.4
+
+- Spanish: the last vowel of names and words ending in "r" or "l", such as "Alcántar", "Héctor", "dólar" or "túnel", lasts as long as in Reloq-C. In "Alcántar" it lasted half as long and the ending sounded cut off.
+- Spanish: "t", "p" and "k" are no longer lost with fast speech: "tiene" sounded like "iene", and the letter "t" like "e". Also in Galician, Basque and Catalan.
+- Spanish: the final "d" of "build", "gold" or "stand" fades out softly. In the Spanish of Spain it sounded like a "p".
+- Spanish: letters and one-syllable words said on their own, such as "e", "te", "web" or "plan", have the length and the pitch they have in Reloq-C.
 
 ### Version 1.3.3
 

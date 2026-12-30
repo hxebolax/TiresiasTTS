@@ -484,6 +484,7 @@ es-ES	4	0	0	64	u
 es-ES	21	0	0	34	j
 es-ES	24	0	0	52	p
 es-ES	26	0	0	54	t
+es-ES	27	0	0	37	d
 es-ES	28	0	0	53	k
 es-ES	30	0	0	38	β
 es-ES	31	0	0	37	ð

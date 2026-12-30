@@ -1,6 +1,6 @@
 # Arquitectura
 
-Este documento explica cómo funciona por dentro el motor de Tiresias TTS, versión 1.3.3: sus capas, el camino que sigue un texto hasta convertirse en sonido, el modelo acústico, la entonación, las duraciones, la latencia y la cancelación. Todo lo que se afirma procede de la lectura del código de la carpeta `nucleo/src`.
+Este documento explica cómo funciona por dentro el motor de Tiresias TTS, versión 1.3.4: sus capas, el camino que sigue un texto hasta convertirse en sonido, el modelo acústico, la entonación, las duraciones, la latencia y la cancelación. Todo lo que se afirma procede de la lectura del código de la carpeta `nucleo/src`.
 
 English version: [docs/en/arquitectura.md](../en/arquitectura.md).
 
@@ -176,6 +176,8 @@ La función `rasgos` de cada idioma devuelve una estructura `Rasgos`, definida e
 - `paso_ms`: cada cuántos milisegundos cambian los valores de la voz.
 - `tono`: lo que la voz habla más aguda en ese idioma. En francés, algo más.
 - `ajuste`: una función que recibe cada fonema y puede cambiar sus datos acústicos generales.
+- `vocal_suelta` y `vocal_final`: lo que dura la vocal de una palabra de una sílaba dicha sola («web») y la última vocal átona de la frase («Alcántar»), cuando la regla medida vale más que la plantilla.
+- `explosion_minima` y `pico_suelto`: lo menos que dura la explosión de «p», «t» y «k» con la voz rápida, y el tono más alto de una sílaba suelta.
 - Una serie de valores para las reglas generales de duración y de fuentes: aspiración de las oclusivas, proporción de tónicas y átonas, alargamientos ante pausa, soplos finales y ensordecimientos. Solo intervienen en los sonidos sin plantilla y en el canto.
 
 Una consecuencia que conviene conocer: en algunos idiomas, ciertas variantes de sonido usan internamente un fonema «prestado» del inventario, con otros datos acústicos. La opción `--fonemas` muestra en esos casos el símbolo del fonema prestado. Es una salida de diagnóstico.

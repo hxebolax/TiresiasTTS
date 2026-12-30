@@ -55,6 +55,22 @@ pub struct Rasgos {
     /// Ajuste de los datos acústicos de un fonema para este idioma
     /// (objetivos, duraciones, amplitudes). Se aplica sobre la tabla común.
     pub ajuste: Option<fn(Fon, &mut DatosFon)>,
+    /// Duración en ms de la vocal de una palabra de una sola sílaba que se
+    /// dice sola («web», «build»): recibe los sonidos y el puesto de la vocal.
+    /// Donde devuelve algo, vale en lugar de la duración aprendida.
+    pub vocal_suelta: Option<fn(&[Seg], usize) -> Option<f32>>,
+    /// Duración en ms de la última vocal de la frase cuando es átona y la
+    /// cierra una consonante («Alcántar», «túnel»): recibe los sonidos, el
+    /// puesto de la vocal y si la frase queda en el aire (coma, pregunta o
+    /// puntos suspensivos). Donde devuelve algo, vale en lugar de la aprendida.
+    pub vocal_final: Option<fn(&[Seg], usize, bool) -> Option<f32>>,
+    /// Lo menos que dura, en ms, la explosión de «p», «t» y «k» por mucha
+    /// velocidad que haya. Más breve que un cuadro de la voz (`paso_ms`) puede
+    /// caer entre dos y no oírse: «tiene» suena a «iene». 0 = sin mínimo.
+    pub explosion_minima: f32,
+    /// Nivel más alto de la melodía de una palabra de una sílaba acabada en
+    /// vocal que se dice sola («te», «e», «hoy»). 0 = lo que diga `tonos`.
+    pub pico_suelto: f32,
     /// Duración de la aspiración tras oclusiva sorda, en ms: ante vocal
     /// tónica (o a principio de palabra) y ante vocal átona.
     pub vot: [f32; 2],
@@ -129,6 +145,10 @@ impl Default for Rasgos {
             adelanto: 0.0,
             valle: 0.0,
             ajuste: None,
+            vocal_suelta: None,
+            vocal_final: None,
+            explosion_minima: 0.0,
+            pico_suelto: 0.0,
             vot: [45.0, 22.0],
             final_tonica: [1.9, 1.6, 1.1],
             final_atona: 0.3,
@@ -530,19 +550,32 @@ fn duraciones(cl: &Clausula, aj: &Ajustes, plantillas: Option<&Contextos>) -> Ve
     let ultimo_nucleo = cl.segs.iter().rposition(es_nucleo);
     let nucleos = cl.segs.iter().filter(|s| es_nucleo(s)).count();
     let frontera = cl.tonema != Tonema::Continua;
+    let en_el_aire = !matches!(cl.tonema, Tonema::Punto | Tonema::DosPuntos | Tonema::Exclamacion);
     let mut out = Vec::with_capacity(n);
     for i in 0..n {
         let s = &cl.segs[i];
         let d = cl.dato(s.fon);
         let clase = d.clase;
-        if let Some(ms) = plantillas.and_then(|(j, ctx)| j.duracion(s.fon, &ctx[i])) {
+        // La palabra suelta de una sílaba lleva su propia medida, y se alarga
+        // ante una coma o en una pregunta.
+        let suelta = (nucleos == 1 && frontera && s.acento == 1)
+            .then(|| cl.rasgos.vocal_suelta.and_then(|f| f(&cl.segs, i)))
+            .flatten()
+            .map(|ms| if en_el_aire { ms * 1.095 } else { ms });
+        let ultima = (nucleos > 1 && frontera && s.acento == 0 && ultimo_nucleo == Some(i))
+            .then(|| cl.rasgos.vocal_final.and_then(|f| f(&cl.segs, i, en_el_aire)))
+            .flatten();
+        if let Some(ms) = suelta.or(ultima).or_else(|| plantillas.and_then(|(j, ctx)| j.duracion(s.fon, &ctx[i]))) {
             // Los ajustes del usuario siguen contando.
             let k = match clase {
                 Clase::Vocal if s.acento == 1 => 1.0 + (enfasis - 1.0) * 0.4,
                 Clase::Vocal | Clase::Deslizada => 1.0,
                 _ => 1.0 + 0.15 * claridad,
             };
-            out.push((ms * k / tempo).max(4.0));
+            // La que abre la voz necesita sitio para su explosión entera.
+            let abre = clase == Clase::Oclusiva && !d.sonora && (i == 0 || cl.dato(cl.segs[i - 1].fon).clase == Clase::Silencio);
+            let minimo = if abre && cl.rasgos.explosion_minima > 0.0 { cl.rasgos.explosion_minima + 3.0 } else { 4.0 };
+            out.push((ms * k / tempo).max(minimo));
             continue;
         }
         // Sin duración aprendida (un sonido de otra lengua): las reglas generales.
@@ -721,14 +754,15 @@ fn ganancias(p: &mut [Pista], d: &DatosFon, desde: f32, hasta: Option<f32>) {
 
 /// Dibuja en las pistas un sonido con su plantilla (véase `plantillas::val`).
 /// `s` y `dur` son el comienzo y la duración en ms; `ktr` acorta los tiempos
-/// propios de la plantilla igual que la velocidad acorta el sonido.
-fn por_plantilla(p: &mut [Pista], h: &crate::plantillas::Plantilla, s: f32, dur: f32, ktr: f32, re: Realce, sonante: bool) {
+/// propios de la plantilla igual que la velocidad acorta el sonido, y `ex_min`
+/// es lo menos que dura su explosión, si la tiene.
+fn por_plantilla(p: &mut [Pista], h: &crate::plantillas::Plantilla, s: f32, dur: f32, ktr: f32, ex_min: f32, re: Realce, sonante: bool) {
     use crate::plantillas::{val, NADA};
     let v = |k: usize| h[k] as f32;
     let fin = s + dur;
     // Explosión al final del sonido y transición al principio. Si el sonido
     // ha quedado muy breve, ninguna de las dos se come a la otra.
-    let ex = (v(val::EX) * ktr).min(dur * 0.7);
+    let ex = (v(val::EX) * ktr).max(ex_min.min(v(val::EX))).min(dur * 0.7);
     let te = fin - ex;
     let tr = (v(val::TR) * ktr).min(dur);
 
@@ -910,7 +944,8 @@ impl Plan {
                 p[RE].salto(s, perfil.realce.roce);
             }
             if let Some(h) = plantillas.as_ref().and_then(|(j, ctx)| (cl.rasgos.elegir)(j, seg.fon, &ctx[i])) {
-                por_plantilla(&mut p, &h, s, dur, ktr, perfil.realce, sonante);
+                let ex_min = if d.clase == Clase::Oclusiva && !d.sonora { cl.rasgos.explosion_minima } else { 0.0 };
+                por_plantilla(&mut p, &h, s, dur, ktr, ex_min, perfil.realce, sonante);
                 vot = 0.0;
                 continue;
             }

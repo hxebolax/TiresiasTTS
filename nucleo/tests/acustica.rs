@@ -151,3 +151,120 @@ fn la_te_final_se_suelta_con_un_soplo_flojo() {
         }
     }
 }
+
+/// «build», «stand»: la «d» final tras «l» o «n» se apaga como la de
+/// «verdad», sin la explosión con aire que la hacía sonar a «p».
+#[test]
+fn la_de_final_tras_consonante_no_explota() {
+    for idioma in ["es-ES", "es-MX", "gl-ES"] {
+        for palabra in ["build", "gold", "stand", "verdad"] {
+            let mut m = Motor::nuevo();
+            assert!(m.config.fijar_idioma(idioma));
+            let c = &m.config;
+            let cl = &tiresias::texto::analizar(palabra, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+            let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+            let fin = plan.duracion_ms as usize;
+            for t in fin.saturating_sub(50)..fin {
+                let q = plan.cuadro(t as f32);
+                assert!(q.ah < 1.0 && q.av < 25.0, "{idioma} {palabra} a {t} ms: voz {} y soplo {}", q.av, q.ah);
+            }
+        }
+    }
+}
+
+/// La vocal de una palabra de una sílaba dicha sola dura lo que en la voz de
+/// referencia, y lo aprendido sigue valiendo dentro de una frase.
+#[test]
+fn la_vocal_de_un_monosilabo_suelto() {
+    let vocal = |idioma: &str, texto: &str| -> f32 {
+        let mut m = Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let cl = &tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+        let i = cl.segs.iter().position(|s| s.acento == 1).unwrap();
+        let plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+        plan.inicios[i + 1] - plan.inicios[i]
+    };
+    let casos: [(&str, &[(&str, f32)]); 2] = [
+        ("es-ES", &[("build", 117.0), ("field", 130.0), ("gold", 139.0), ("web", 123.0), ("red", 133.0), ("test", 95.0), ("box", 71.0), ("plan", 110.0), ("club", 87.0), ("build?", 128.0)]),
+        ("es-MX", &[("build", 124.0), ("gold", 139.0), ("web", 138.0), ("red", 184.0), ("test", 77.0), ("plan", 170.0), ("tren", 199.0)]),
+    ];
+    for (idioma, lista) in casos {
+        for (palabra, ms) in lista {
+            let v = vocal(idioma, palabra);
+            assert!((v - ms).abs() <= 6.0, "{idioma} {palabra}: {v} ms y no {ms}");
+        }
+    }
+    assert!(vocal("es-ES", "el build nuevo") < 90.0);
+}
+
+/// Por mucha velocidad que haya, la «p», la «t» y la «k» que abren la voz
+/// conservan su explosión: sin ella «tiene» suena a «iene» y la letra «t», a «e».
+#[test]
+fn la_explosion_no_se_pierde_a_gran_velocidad() {
+    for idioma in ["es-ES", "es-MX", "gl-ES", "eu-ES", "ca-ES"] {
+        for velocidad in [50, 90, 110, 130, 160, 200, 250] {
+            for palabra in ["tiene", "te", "pe", "casa", "patata"] {
+                let mut m = Motor::nuevo();
+                assert!(m.config.fijar_idioma(idioma));
+                m.config.ajustes.fijar(tiresias::voces::param::VELOCIDAD, velocidad);
+                let c = &m.config;
+                let cl = &tiresias::texto::analizar(palabra, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+                let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+                let fin = plan.inicios[1];
+                // Se mira cada cinco milisegundos, como los renueva la voz de España.
+                let ruido = (0..).map(|k| k as f32 * 5.0).take_while(|&t| t < fin).filter(|&t| plan.cuadro(t).af > 30.0).count();
+                assert!(ruido > 0, "{idioma} {palabra} a {velocidad}: la explosión no se oye");
+            }
+        }
+    }
+}
+
+/// «e», «te», «ya»: una sílaba suelta sube y baja como en la voz de referencia.
+#[test]
+fn la_melodia_de_una_silaba_suelta() {
+    // Hz al empezar, en el pico y al acabar.
+    let casos = [
+        ("es-ES", "e", [111.7, 111.7, 72.5]),
+        ("es-ES", "te", [104.6, 111.7, 72.5]),
+        ("es-MX", "e", [126.0, 126.0, 72.5]),
+        ("es-MX", "te", [104.6, 126.0, 72.5]),
+        ("es-MX", "ya", [104.6, 126.0, 72.5]),
+        ("es-MX", "¡oh!", [104.6, 147.4, 68.9]),
+    ];
+    for (idioma, palabra, hz) in casos {
+        let mut m = Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let cl = &tiresias::texto::analizar(palabra, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+        let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+        let fin = *plan.inicios.last().unwrap();
+        let tonos: Vec<f32> = (0..=fin as usize).map(|t| plan.cuadro(t as f32).f0).collect();
+        let pico = tonos.iter().copied().fold(0.0, f32::max);
+        for (v, r) in [tonos[0], pico, *tonos.last().unwrap()].into_iter().zip(hz) {
+            assert!((v - r).abs() < 2.0, "{idioma} {palabra}: {v} Hz y no {r}");
+        }
+    }
+}
+
+/// «Alcántar», «Héctor», «túnel»: la última vocal, átona y ante «r» o «l», dura
+/// lo que en la voz de referencia, con la frase cerrada y en el aire.
+#[test]
+fn la_ultima_vocal_ante_erre_o_ele() {
+    let casos: [(&str, &[(&str, f32)]); 2] = [
+        ("es-ES", &[("Alcántar", 61.0), ("Alcántar,", 90.0), ("el señor Alcántar.", 61.0), ("Héctor", 40.0), ("almíbar", 70.0), ("almíbar,", 121.0), ("Óscar", 56.0), ("Júpiter,", 36.0), ("túnel", 79.0), ("túnel,", 110.0)]),
+        ("es-MX", &[("Alcántar", 65.0), ("Alcántar,", 95.0), ("dólar", 65.0), ("Óscar", 60.0), ("túnel", 62.0), ("túnel,", 88.0)]),
+    ];
+    for (idioma, lista) in casos {
+        for (texto, ms) in lista {
+            let mut m = Motor::nuevo();
+            assert!(m.config.fijar_idioma(idioma));
+            let c = &m.config;
+            let cl = &tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+            let plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+            let i = cl.segs.iter().rposition(|s| s.fon.es_vocal()).unwrap();
+            let v = plan.inicios[i + 1] - plan.inicios[i];
+            assert!((v - ms).abs() <= 1.0, "{idioma} {texto}: {v} ms y no {ms}");
+        }
+    }
+}
