@@ -6,6 +6,22 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.5 - 2026-12-30
+
+El tono de las palabras sueltas en español.
+
+### Español
+
+- Las palabras que se dicen solas suben de tono en la sílaba acentuada, como en Reloq-C. En algunas, como «azúcar», «fácil», «montañas» o «trabajé», faltaba esa subida o el tono bajaba demasiado pronto.
+- Los adverbios en «-mente» dichos solos, como «realmente» o «lentamente», suben de tono dos veces, la primera más alto, como en Reloq-C. Sonaban planos.
+
+### English
+
+The pitch of single words in Spanish.
+
+- Words said on their own rise in pitch on the stressed syllable, as in Reloq-C. In some, such as "azúcar", "fácil", "montañas" or "trabajé", that rise was missing or the pitch fell too soon.
+- Adverbs ending in "-mente" said on their own, such as "realmente" or "lentamente", rise in pitch twice, the first time higher, as in Reloq-C. They sounded flat.
+
 ## 1.3.4 - 2026-12-30
 
 Correcciones de la voz en español, casi todas pedidas por quienes usan Tiresias.

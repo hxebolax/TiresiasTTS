@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiresias TTS 1.3.4\n"
+"Project-Id-Version: Tiresias TTS 1.3.5\n"
 "Last-Translator: Héctor J. Benítez Corredera\n"
 "Language-Team: Español\n"
 "Language: es\n"

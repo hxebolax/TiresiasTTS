@@ -56,18 +56,18 @@ compilar.bat nucleo
 
 ## Tags
 
-Each published version has a Git tag with the letter v and the version number, for example `v1.3.4`. The tag points to the exact commit from which the published files were built.
+Each published version has a Git tag with the letter v and the version number, for example `v1.3.5`. The tag points to the exact commit from which the published files were built.
 
-Create the tag for version 1.3.4:
+Create the tag for version 1.3.5:
 
 ```
-git tag -a v1.3.4 -m "Tiresias TTS 1.3.4"
+git tag -a v1.3.5 -m "Tiresias TTS 1.3.5"
 ```
 
 Push it:
 
 ```
-git push origin v1.3.4
+git push origin v1.3.5
 ```
 
 A published tag is not changed. If something has to be fixed, a new version is published.
@@ -156,13 +156,13 @@ gh run download --dir dist\ci
 Sign the manifest of the add-on updater. Without it, users do not receive the update:
 
 ```
-python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.4.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.5.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 And the one of the SAPI 5 voices, with the same installer that is going to be published:
 
 ```
-python nvda\firmar.py sapi dist\TiresiasTTS-1.3.4-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py sapi dist\TiresiasTTS-1.3.5-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 The Android updater needs no manifest: it compares the APK with the digest given by GitHub and with the signature of the installed app. It takes the news from the release notes, so they must have the sections `## Qué cambia` and `## What changes`.
@@ -170,7 +170,7 @@ The Android updater needs no manifest: it compares the APK with the digest given
 Attach all the files to a "release" of the tag, with the section of the changelog for the version in `notas.txt`:
 
 ```
-gh release create v1.3.4 --title "Tiresias TTS 1.3.4" --notes-file notas.txt FILES
+gh release create v1.3.5 --title "Tiresias TTS 1.3.5" --notes-file notas.txt FILES
 ```
 
 The files are: the add-on, `tiresiasTTS-actualizacion.json`, `TiresiasTTS-SAPI5-actualizacion.txt`, the APK, the SAPI 5 installer, the two .deb, the two .tar.gz and the Mac .zip. The names are not changed: the updaters and the README files depend on them.

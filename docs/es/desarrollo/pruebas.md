@@ -1,6 +1,6 @@
 # Pruebas
 
-Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.4 y qué no se ha probado todavía.
+Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.5 y qué no se ha probado todavía.
 
 English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md).
 
@@ -83,11 +83,11 @@ Ejecución del 30 de diciembre de 2026, en Windows 11, con Rust 1.92.0, con esta
 cargo test --release -p tiresias --no-fail-fast
 ```
 
-Resultado: 289 pruebas en total: 287 superadas, ninguna fallida y 2 omitidas a propósito.
+Resultado: 290 pruebas en total: 288 superadas, ninguna fallida y 2 omitidas a propósito.
 
 - Pruebas unitarias de la biblioteca: 168 superadas y 2 omitidas.
 - `tests/abreviaturas.rs`: 10 superadas.
-- `tests/acustica.rs`: 10 superadas.
+- `tests/acustica.rs`: 11 superadas.
 - `tests/ajustes.rs`: 4 superadas.
 - `tests/dialogos.rs`: 11 superadas.
 - `tests/duraciones.rs`: 1 superada. Comprueba lo que dura cada sonido en miles de frases de once idiomas.

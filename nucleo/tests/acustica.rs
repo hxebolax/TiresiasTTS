@@ -268,3 +268,31 @@ fn la_ultima_vocal_ante_erre_o_ele() {
         }
     }
 }
+
+/// «fácil», «azúcar», «realmente»: el tono de una palabra suelta sube en la
+/// vocal tónica, y en los adverbios en «-mente», dos veces, como en la voz de
+/// referencia.
+#[test]
+fn la_melodia_de_una_palabra_suelta() {
+    // Milisegundos y hercios de algunos puntos de la curva.
+    let casos: [(&str, &str, &[(f32, f32)]); 7] = [
+        ("es-ES", "fácil", &[(0.0, 104.6), (160.0, 111.6), (300.0, 94.0)]),
+        ("es-ES", "azúcar", &[(0.0, 104.6), (200.0, 111.3), (300.0, 98.0)]),
+        ("es-ES", "corriente", &[(0.0, 104.6), (205.0, 111.3), (360.0, 86.3)]),
+        ("es-ES", "realmente", &[(0.0, 111.7), (215.0, 150.0), (360.0, 111.2), (525.0, 86.0)]),
+        ("es-ES", "perfectamente", &[(0.0, 111.7), (265.0, 150.0), (392.0, 104.4), (540.0, 111.2)]),
+        ("es-MX", "mandó", &[(0.0, 104.6), (250.0, 125.7), (295.0, 86.0)]),
+        ("es-MX", "realmente", &[(0.0, 111.7), (187.0, 142.5), (250.0, 115.5), (400.0, 125.3)]),
+    ];
+    for (idioma, palabra, puntos) in casos {
+        let mut m = Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        let c = &m.config;
+        let cl = &tiresias::texto::analizar(palabra, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)[0];
+        let mut plan = Plan::nuevo(cl, &c.voz, &c.ajustes);
+        for &(t, hz) in puntos {
+            let v = plan.cuadro(t).f0;
+            assert!((v - hz).abs() < 4.0, "{idioma} {palabra} a los {t} ms: {v} Hz y no {hz}");
+        }
+    }
+}

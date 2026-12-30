@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.4.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.5.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,11 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.5
+
+- Las palabras que se dicen solas suben de tono en la sílaba acentuada, como en Reloq-C. En algunas, como «fácil», «azúcar», «señor» o «había», faltaba esa subida o el tono bajaba demasiado pronto.
+- Los adverbios en «-mente» dichos solos, como «realmente» o «lentamente», suben de tono dos veces, como en Reloq-C. Sonaban planos.
 
 ### Versión 1.3.4
 

@@ -139,7 +139,7 @@ def test_cada_pestana_tiene_etiquetas_y_letras_de_acceso_sin_choques(entorno):
 		assert nota.GetParent() is panel.paginas[clave] and nota.GetWindowStyle() & wx.TE_READONLY and "Tiresias" in nota.GetValue()
 	assert panel.acercaDe.GetWindowStyle() & wx.TE_READONLY
 	texto = panel.acercaDe.GetValue()
-	assert "1.3.4" in texto and texto.count("1.3.4") == 2, "versión del complemento y del motor"
+	assert "1.3.5" in texto and texto.count("1.3.5") == 2, "versión del complemento y del motor"
 	assert "GNU" in texto and "tiresias.dll" in texto and "Unicode" in texto
 	assert "Héctor J. Benítez Corredera" in texto and "Tiresias TTS" in texto
 	assert not re.search(r"propiet|proprietary|All rights reserved|derechos reservados", texto, re.I)

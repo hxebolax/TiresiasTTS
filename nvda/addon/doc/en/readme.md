@@ -23,7 +23,7 @@ Tiresias TTS is a formant speech synthesizer designed for blind people who use a
 
 ## Installation
 
-1. Open the file `tiresiasTTS-1.3.4.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
+1. Open the file `tiresiasTTS-1.3.5.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
 2. NVDA asks whether you want to install the add-on. Answer yes.
 3. Restart NVDA when asked.
 
@@ -301,6 +301,11 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Emoji names come from Unicode CLDR, under the Unicode License v3 (Unicode-3.0).
 
 ## History
+
+### Version 1.3.5
+
+- Spanish: words said on their own rise in pitch on the stressed syllable, as in Reloq-C. In some, such as "fácil", "azúcar", "señor" or "había", that rise was missing or the pitch fell too soon.
+- Spanish: adverbs ending in "-mente" said on their own, such as "realmente" or "lentamente", rise in pitch twice, as in Reloq-C. They sounded flat.
 
 ### Version 1.3.4
 

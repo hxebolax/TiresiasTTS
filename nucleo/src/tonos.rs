@@ -627,8 +627,31 @@ impl Tonos {
         if let Some(u) = pts.last_mut().filter(|_| cl.matiz.sube) {
             u.1 = u.1.max(SUBE);
         }
-        if pts.is_empty() { None } else { Some(pts) }
+        if pts.is_empty() {
+            return None;
+        }
+        // En una palabra suelta los árboles aciertan casi siempre, pero a veces
+        // se saltan un punto. Si se apartan de la figura, vale la figura.
+        match palabra_suelta(cl, ini_seg, tempo) {
+            Some(figura) if distancia(&pts, &figura, fin) > APARTE => Some(figura),
+            _ => Some(pts),
+        }
     }
+}
+
+/// Distancia media de niveles desde la que una palabra suelta se aparta de su
+/// figura: unos dos hercios.
+const APARTE: f32 = 6.0;
+
+/// Diferencia media de nivel entre dos melodías, de 0 a `fin`.
+fn distancia(a: &[(f32, f32)], b: &[(f32, f32)], fin: f32) -> f32 {
+    let nivel = |p: &[(f32, f32)], t: f32| match p.iter().position(|q| q.0 > t) {
+        Some(0) => p[0].1,
+        Some(k) => p[k - 1].1 + (p[k].1 - p[k - 1].1) * (t - p[k - 1].0) / (p[k].0 - p[k - 1].0),
+        None => p.last().map_or(0.0, |q| q.1),
+    };
+    const PASOS: usize = 40;
+    (0..PASOS).map(|k| fin * (k as f32 + 0.5) / PASOS as f32).map(|t| (nivel(a, t) - nivel(b, t)).abs()).sum::<f32>() / PASOS as f32
 }
 
 /// Melodía de una palabra de una sílaba acabada en vocal o en semivocal que se
@@ -660,6 +683,145 @@ fn silaba_suelta(cl: &Clausula, ini_seg: &[f32]) -> Option<Vec<(f32, f32)>> {
     let de = if v > 0 || exclama { ARRANQUE } else { pico };
     Some(vec![(0.0, de), (sube, de), (ini + 0.35 * largo, pico), (ini + 0.7 * largo, codo), (ini + 0.99 * largo, suelo)])
 }
+
+/// Melodía de una palabra de varias sílabas que se dice sola («azúcar»,
+/// «fácil»), para los idiomas con `pico_suelto`. La figura es siempre la misma:
+/// sube hasta la vocal tónica, baja hasta la última y se apaga. Con dos
+/// sílabas o más delante de la tónica, empieza arriba y hace antes un valle.
+fn palabra_suelta(cl: &Clausula, ini_seg: &[f32], tempo: f32) -> Option<Vec<(f32, f32)>> {
+    let m = &cl.matiz;
+    let con_matiz = m.sigue || m.punto_y_coma || m.inciso || m.sube || m.suben || m.coletilla || m.ante_coletilla || m.interior;
+    let segs = &cl.segs;
+    let n = segs.len();
+    if cl.rasgos.pico_suelto <= 0.0 || con_matiz || segs.iter().any(|s| s.fon.es_silencio()) || segs.iter().skip(1).any(|s| s.ini_palabra) || !matches!(cl.tonema, Tonema::Punto | Tonema::DosPuntos) {
+        return None;
+    }
+    let (pico, codo, suelo) = (cl.rasgos.pico_suelto, -0.3, -40.6);
+    let nucleos: Vec<usize> = (0..n).filter(|&i| segs[i].fon.es_nucleo()).collect();
+    let tonicas: Vec<usize> = nucleos.iter().copied().filter(|&i| segs[i].acento == 1).collect();
+    let (&t, &ultima) = (tonicas.last()?, nucleos.last()?);
+    let antes = nucleos.iter().filter(|&&i| i < t).count();
+    if nucleos.len() < 2 {
+        return None;
+    }
+    // Momento a una fracción del sonido `i`.
+    let en = |i: usize, x: f32| ini_seg[i] + x * (ini_seg[i + 1] - ini_seg[i]);
+    let deslizada = |i: usize| i < n && cl.dato(segs[i].fon).clase == Clase::Deslizada;
+    // Dónde acaba la vocal, con la semivocal que la siga en su sílaba («baile»,
+    // «estoy», pero no «oye»).
+    let fin_de = |i: usize| if deslizada(i + 1) && !(i + 2 < n && segs[i + 2].fon.es_nucleo()) { i + 2 } else { i + 1 };
+    let (fin_t, fin_u) = (fin_de(t), fin_de(ultima));
+    let cerrada = fin_u < n;
+    let ante_erre = fin_t < n && cl.dato(segs[fin_t].fon).clase == Clase::Percusiva;
+    let ante_ele = fin_t < n && cl.dato(segs[fin_t].fon).clase == Clase::Liquida;
+    // Ante «r» final cuentan los milisegundos y no la parte de la vocal: «amor»
+    // y «cantar» suben y bajan igual de deprisa.
+    let ante_r = |ms: f32| ms / tempo / (ini_seg[fin_t] - ini_seg[t]).max(1.0);
+    // A qué altura de la vocal cae el pico: antes si acaba la palabra, y
+    // después si va pegada a otra vocal («ahí»).
+    let arriba = if t == ultima && !cerrada {
+        0.35
+    } else if t == ultima && ante_erre {
+        ante_r(49.0)
+    } else if t == 0 {
+        0.55
+    } else if fin_t > t + 1 {
+        0.42
+    } else {
+        0.46
+    } + if t > 0 && segs[t - 1].fon.es_nucleo() { 0.1 } else { 0.0 };
+    let cima = ini_seg[t] + arriba * (ini_seg[fin_t] - ini_seg[t]);
+    let baja = match (t == ultima, cerrada) {
+        (true, false) => 0.71,
+        (true, true) if ante_erre => ante_r(101.0),
+        (true, true) if ante_ele => 0.8,
+        (true, true) => 0.97,
+        (false, false) => 0.29,
+        (false, true) => 0.55,
+    };
+    let codo_t = ini_seg[ultima] + baja * (ini_seg[fin_u] - ini_seg[ultima]);
+    let mut pts: Vec<(f32, f32)> = Vec::new();
+    let previa = nucleos[..antes].last().copied();
+    match (tonicas.len(), previa) {
+        (1, None) => {
+            // «casa», «ojos»: sin consonante delante, empieza ya arriba.
+            if t > 0 {
+                pts.extend([(0.0, BAJO), (ini_seg[1], BAJO)]);
+            } else {
+                pts.push((0.0, pico));
+            }
+        }
+        (1, Some(p)) if antes == 1 => pts.extend([(0.0, BAJO), (if p > 0 { ini_seg[p] + 5.0 / tempo } else { ini_seg[1] + 25.0 / tempo }, BAJO)]),
+        (1, Some(p)) => pts.extend([(0.0, MEDIO), (ini_seg[nucleos[0]], MEDIO), (ini_seg[p] + 5.0 / tempo, BAJO)]),
+        (2, Some(p)) if acaba_en_mente(segs, t) => {
+            let t1 = tonicas[0];
+            primer_acento(cl, ini_seg, t1, &nucleos, &mut pts);
+            if p > t1 {
+                pts.push((ini_seg[p] + 5.0 / tempo, BAJO));
+            }
+        }
+        _ => return None,
+    }
+    pts.push((cima, pico));
+    // «teléfono»: otro codo tras la sílaba de en medio, que en «vámonos» es el único.
+    let media = nucleos.iter().copied().find(|&i| i > t && i != ultima);
+    if let Some(i) = media {
+        pts.push((en(i + 1, 0.13), codo + 4.0));
+    }
+    if media.is_none() || !cerrada {
+        pts.push((codo_t, codo));
+    }
+    pts.push((ini_seg[ultima] + 0.99 * (ini_seg[n] - ini_seg[ultima]), suelo));
+    // Ningún punto cae antes que el anterior.
+    for i in 1..pts.len() {
+        pts[i].0 = pts[i].0.max(pts[i - 1].0 + 1.0);
+    }
+    Some(pts)
+}
+
+/// Niveles de arranque de una palabra suelta: con una sílaba o ninguna delante
+/// de la tónica, y con más.
+const BAJO: f32 = 49.4;
+const MEDIO: f32 = 69.7;
+
+/// ¿Es un adverbio en «-mente», con su segundo acento en `t`?
+fn acaba_en_mente(segs: &[crate::fonemas::Seg], t: usize) -> bool {
+    use crate::fonemas::Fon;
+    let fon = |i: usize| segs.get(i).map(|s| s.fon);
+    t > 0 && fon(t - 1) == Some(Fon::M) && fon(t) == Some(Fon::E) && fon(t + 1) == Some(Fon::N) && fon(t + 2) == Some(Fon::T) && fon(t + 3) == Some(Fon::E) && segs.len() == t + 4
+}
+
+/// El primer acento de un adverbio en «-mente» dicho solo («realmente»), el más
+/// alto de los dos. En España el pico cae al acabar la sílaba; en América, al
+/// empezarla, y al acabar ya ha bajado.
+fn primer_acento(cl: &Clausula, ini_seg: &[f32], t1: usize, nucleos: &[usize], pts: &mut Vec<(f32, f32)>) {
+    let segs = &cl.segs;
+    let en = |i: usize, x: f32| ini_seg[i] + x * (ini_seg[i + 1] - ini_seg[i]);
+    let vocalica = |i: usize| matches!(cl.dato(segs[i].fon).clase, Clase::Vocal | Clase::Deslizada);
+    let trabada = !vocalica(t1 + 1) && !segs[t1 + 2].fon.es_nucleo() && cl.dato(segs[t1 + 2].fon).clase != Clase::Percusiva;
+    let final_silaba = if trabada { en(t1 + 1, 0.3) } else { en(t1, 0.78) };
+    let previa = nucleos.iter().copied().rfind(|&i| i < t1);
+    // La consonante con que empieza la sílaba; en un hiato, la propia vocal.
+    let ataque = previa.map_or(t1, |p| (p + 1..t1).rfind(|&i| !vocalica(i)).unwrap_or(t1));
+    let americano = cl.rasgos.pico_suelto > 100.0;
+    pts.push((0.0, MEDIO));
+    pts.push((ini_seg[nucleos[0]], MEDIO));
+    if !americano {
+        if previa.is_some() {
+            pts.push((en(ataque, 0.2), CASI_MEDIO));
+        }
+        pts.push((final_silaba, 177.0));
+    } else if t1 > 0 {
+        if let Some(p) = previa {
+            pts.push((en(p, 0.5), CASI_MEDIO));
+        }
+        pts.push((en(ataque, if previa.is_some() { 0.45 } else { 0.3 }), 156.5));
+        pts.push((final_silaba, CASI_MEDIO));
+    }
+}
+
+/// Nivel desde el que arranca el primer acento de un adverbio en «-mente».
+const CASI_MEDIO: f32 = 79.0;
 
 /// Nivel en que acaba como poco una pregunta que tiene que subir.
 const SUBE: f32 = 130.0;
