@@ -1,6 +1,6 @@
 # Architecture
 
-This document explains how the Tiresias TTS engine, version 1.3.6, works inside: its layers, the path a text follows until it becomes sound, the acoustic model, the intonation, the durations, the latency and the cancellation. Everything stated here comes from reading the code in the `nucleo/src` folder.
+This document explains how the Tiresias TTS engine, version 1.3.7, works inside: its layers, the path a text follows until it becomes sound, the acoustic model, the intonation, the durations, the latency and the cancellation. Everything stated here comes from reading the code in the `nucleo/src` folder.
 
 Versión en español: [docs/es/arquitectura.md](../es/arquitectura.md).
 

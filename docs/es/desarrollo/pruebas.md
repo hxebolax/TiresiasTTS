@@ -1,6 +1,6 @@
 # Pruebas
 
-Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.6 y qué no se ha probado todavía.
+Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.7 y qué no se ha probado todavía.
 
 English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md).
 

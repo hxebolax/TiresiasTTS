@@ -17,7 +17,7 @@ The `.gitignore` file in the root already excludes what must not be uploaded. Be
 ### What is never uploaded
 
 - `entorno/`: the portable build environment, with the JDK, the Android SDK, Gradle and the Python environments. It takes up several gigabytes, it can be regenerated and it contains third-party programs with their own licenses. Inside it there is also `entorno/referencia`, the optional reference voice, which is not part of the project.
-- `firma/`: the signing key of the Android app, with its password. It is private. If it is published, anyone could sign an app that impersonated yours.
+- `firma/`: the signing key of the Android app, with its password, and `clave_firma.json`, the key that signs the NVDA and SAPI 5 updates. They are private. If they are published, anyone could sign an app or an update that impersonated yours.
 - `adjuntos/`: third-party and research material, which is not part of the project. It contains code and documents by other authors, with other licenses.
 - `target/`: the Rust build output.
 - `dist/`: the files for distribution. They are published as attached files of each release, not inside the repository.
@@ -56,18 +56,18 @@ compilar.bat nucleo
 
 ## Tags
 
-Each published version has a Git tag with the letter v and the version number, for example `v1.3.6`. The tag points to the exact commit from which the published files were built.
+Each published version has a Git tag with the letter v and the version number, for example `v1.3.7`. The tag points to the exact commit from which the published files were built.
 
-Create the tag for version 1.3.6:
+Create the tag for version 1.3.7:
 
 ```
-git tag -a v1.3.6 -m "Tiresias TTS 1.3.6"
+git tag -a v1.3.7 -m "Tiresias TTS 1.3.7"
 ```
 
 Push it:
 
 ```
-git push origin v1.3.6
+git push origin v1.3.7
 ```
 
 A published tag is not changed. If something has to be fixed, a new version is published.
@@ -156,13 +156,13 @@ gh run download --dir dist\ci
 Sign the manifest of the add-on updater. Without it, users do not receive the update:
 
 ```
-python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.6.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.7.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 And the one of the SAPI 5 voices, with the same installer that is going to be published:
 
 ```
-python nvda\firmar.py sapi dist\TiresiasTTS-1.3.6-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py sapi dist\TiresiasTTS-1.3.7-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 The Android updater needs no manifest: it compares the APK with the digest given by GitHub and with the signature of the installed app. It takes the news from the release notes, so they must have the sections `## Qué cambia` and `## What changes`.
@@ -170,7 +170,7 @@ The Android updater needs no manifest: it compares the APK with the digest given
 Attach all the files to a "release" of the tag, with the section of the changelog for the version in `notas.txt`:
 
 ```
-gh release create v1.3.6 --title "Tiresias TTS 1.3.6" --notes-file notas.txt FILES
+gh release create v1.3.7 --title "Tiresias TTS 1.3.7" --notes-file notas.txt FILES
 ```
 
 The files are: the add-on, `tiresiasTTS-actualizacion.json`, `TiresiasTTS-SAPI5-actualizacion.txt`, the APK, the SAPI 5 installer, the two .deb, the two .tar.gz and the Mac .zip. The names are not changed: the updaters and the README files depend on them.
@@ -186,6 +186,10 @@ Tiresias is distributed under the GPL, version 2 or later. When publishing binar
 ## Android signing and releases
 
 All versions of the app must be signed with the same key, the one in the `firma` folder. Keep it outside the repository, with a backup. If you lose it, users will not be able to update without uninstalling. See [Building](../compilacion.md#android-signing).
+
+## The key for the NVDA and SAPI 5 updates
+
+It is in `firma/clave_firma.json`. Keep backups of it too, on another disk and outside the computer. If it is lost, you have to create another one with `python nvda\firmar.py generar`, change the public part in `firma.py` and in `sapi/src/actualizador.rs`, and ask users to install the next version by hand. It happened in 1.3.7.
 
 ## Continuous integration
 

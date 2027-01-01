@@ -6,6 +6,26 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.7 - 2027-01-01
+
+En NVDA y en SAPI 5 hay que instalarla a mano, una sola vez. Además, palabras inglesas en español.
+
+### Español
+
+- Complemento de NVDA y voces SAPI 5: esta versión hay que descargarla e instalarla a mano, encima de la anterior, una sola vez. Cambia la clave con la que se firman las actualizaciones, y las versiones anteriores no la reconocen: dirán que la firma no es válida. Las siguientes volverán a llegar desde el actualizador. En Android no cambia nada.
+- Español de España: la «sh» de «share», «show», «flash» o «sushi» se dice como una «s», igual que en Reloq-C. En las demás variantes sigue con el sonido inglés.
+- «Camping», «parking», «marketing» y las demás palabras acabadas en «-ng» ya no llevan el acento al final ni se les oye la «g»: «cámpin», «párkin», «márketin».
+- «Samurai», «Dubai», «Shanghai» y las demás acabadas en «ai», «ei» u «oi» sin tilde llevan el acento al final.
+
+### English
+
+On NVDA and SAPI 5 it must be installed by hand, just once. Besides, English words in Spanish.
+
+- NVDA add-on and SAPI 5 voices: this version must be downloaded and installed by hand, over the previous one, just once. The key that signs the updates changes, and earlier versions do not recognise it: they will say that the signature is not valid. The following ones will come from the updater again. Nothing changes on Android.
+- Spanish of Spain: the "sh" of "share", "show", "flash" or "sushi" is said as an "s", as in Reloq-C. The other Spanish variants keep the English sound.
+- Spanish: "camping", "parking", "marketing" and other words ending in "-ng" are no longer stressed at the end, and their "g" is silent.
+- Spanish: "samurai", "Dubai", "Shanghai" and other words ending in "ai", "ei" or "oi" without an accent mark are stressed at the end.
+
 ## 1.3.6 - 2026-12-30
 
 Letras y palabras pequeñas sueltas, y el tono de las frases que acaban en ellas.

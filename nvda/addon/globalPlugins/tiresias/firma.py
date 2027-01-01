@@ -26,12 +26,12 @@ import json
 
 #: Módulo de la clave pública del autor (RSA de 3072 bits), en base64.
 CLAVE_PUBLICA = (
-	"sJjlDKGhB8XHU8epFQUekl9LC++P1pJeWa8zDvEghqFdI+yxN1xz3E4my+MluWDVawevz5i4GdCftZ2FZz4ZndCWWrbZaydv"
-	"jr7MQTuZlMqroc8Om6LLdQzC9gh5j9WMPCOPd+/AmAQmSYdBo7ggm1q+4laklp2oSPLHM55H5jv3PTGbTfTDjnfE2ow2NVf2"
-	"dtb3HbNt0B8Ih5SxC8lFEZ8Urhm5UHKiXmLBSIxfy5s6/qlWGUpUYC1lHKHCoE+Kswpr+UypakEqwHz1qX28UfZepLnZXFbL"
-	"bNzQmU6FF6vUqd1YyoRBAZ+RkXUjnMiVY73ODSIrasEDal00IinXfimMBzOHz1M2tYZ3XOwIcEE+G3Zi2XA6LyL4VzMdpuib"
-	"yF07JhMnNXMQBE9uxkr91f9XKF30kFOtmn8eBBEbyWWxLioXdTLQE7jm+tklTUiOF2CmHSYcKC8nO7Iy7cIc1Fr4E8F9liBz"
-	"x/m6p6DW10W/2CdaS0Z5FU6Xz8UMdYg7"
+	"lqEdMeiuiEvQCpsF+SQWt+ms2OxPWacJx8zWGdlg1xyvpOaQNhCHjDv3XdCc3QBqWLk5SQutSHbDj1MItRMwIDI6Hwmo5AzA"
+	"N91biEJKdA3jBDyqCJTo2BZHRDmC3v/nlsDjAiUfyrflhIhysTCOJEauH4kBsg/Ess6uuRg5DKv0WB5yykD8dvbFOm+usLPa"
+	"XqrqCtknXk5pizITm1SK9Ipf4FJd9lvu7hAqAJzk/rT8JX7jEtlnjDfNbghKjaONpu2oVFei9EbfNWlG5qBThNQAAXIoJQNp"
+	"m2AneS0lMTGOywDbCMpOcYiBAoADTm+AHT3FtSbkm9tLK+J/j3qXBk+5B/pnr5emZBH+JB6BEORbbMMTHEbxM/y07a5sj5os"
+	"UwwzS8zjZZDoLRaC/ccEZ3+/2iW6YPEul2WLnArdXj+SIoV6zBEUIXKzKQwWpfKk4h3mB6k9jmHXJVgMyV/EwAUuWmsiwp7F"
+	"4cpGPP7GQtayj5ppLJqJqW2FLL6MGs5r"
 )
 EXPONENTE = 65537
 #: Prefijo DigestInfo de SHA-256 que manda PKCS#1 v1.5.

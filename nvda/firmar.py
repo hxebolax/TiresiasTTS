@@ -17,7 +17,7 @@ Qué se sube a GitHub en cada caso:
   ``tiresiasTTS-X.Y.Z.nvda-addon`` y su manifiesto
   ``tiresiasTTS-actualizacion.json``::
 
-      python firmar.py manifiesto dist/tiresiasTTS-1.3.6.nvda-addon \
+      python firmar.py manifiesto dist/tiresiasTTS-1.3.7.nvda-addon \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 - Traducciones o manuales nuevos sin publicar otra versión (etiqueta
@@ -25,18 +25,18 @@ Qué se sube a GitHub en cada caso:
   paquete ``tiresiasTTS_recursos.zip`` (lo genera ``construir.py --recursos N``)
   y su manifiesto ``tiresiasTTS-recursos.json``::
 
-      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.6
+      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.7
 
 - Voces de SAPI 5 (la misma etiqueta ``vX.Y.Z``): el instalador y su manifiesto
   ``TiresiasTTS-SAPI5-actualizacion.txt``::
 
-      python firmar.py sapi dist/TiresiasTTS-1.3.6-SAPI5.exe \
+      python firmar.py sapi dist/TiresiasTTS-1.3.7-SAPI5.exe \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 La clave privada NO está en el repositorio ni debe estarlo. Por defecto se lee
-de ``~/.limpianvda/clave_firma.json``, la misma del complemento Limpia NVDA del
-mismo autor (su parte pública es la que lleva ``addon/globalPlugins/tiresias/
-firma.py``). Para usar otra clave: ``python firmar.py generar --clave RUTA``,
+de ``firma/clave_firma.json``, en la raíz del proyecto, una carpeta que Git no
+sube nunca (su parte pública es la que llevan ``addon/globalPlugins/tiresias/
+firma.py`` y ``sapi/src/actualizador.rs``). Para usar otra clave: ``python firmar.py generar --clave RUTA``,
 copiar la clave pública que imprime en ``CLAVE_PUBLICA`` de ``firma.py`` y
 firmar con ``--clave RUTA``. Quien pierda la clave privada no podrá publicar
 actualizaciones que las instalaciones existentes acepten.
@@ -60,7 +60,7 @@ AQUI = Path(__file__).resolve().parent
 MODULO_FIRMA = AQUI / "addon" / "globalPlugins" / "tiresias" / "firma.py"
 #: Donde está escrita, una sola vez, la dirección del proyecto en GitHub.
 FUENTE_DEL_REPOSITORIO = AQUI / "addon" / "globalPlugins" / "tiresias" / "actualizador.py"
-CLAVE_POR_DEFECTO = Path.home() / ".limpianvda" / "clave_firma.json"
+CLAVE_POR_DEFECTO = AQUI.parent / "firma" / "clave_firma.json"
 NOMBRE_COMPLEMENTO = "tiresiasTTS"
 MANIFIESTO_VERSION = f"{NOMBRE_COMPLEMENTO}-actualizacion.json"
 MANIFIESTO_RECURSOS = f"{NOMBRE_COMPLEMENTO}-recursos.json"
@@ -315,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
 	recursos = ordenes.add_parser("recursos", help="Firma un paquete de traducciones y manuales.")
 	recursos.add_argument("paquete", type=Path)
 	recursos.add_argument("salida", type=Path, nargs="?", help=f"Por defecto, {MANIFIESTO_RECURSOS} junto al paquete.")
-	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.6 → serie 1.3).")
+	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.7 → serie 1.3).")
 	recursos.add_argument("--clave", type=Path, default=CLAVE_POR_DEFECTO)
 
 	sapi = ordenes.add_parser("sapi", help="Firma el instalador de las voces de SAPI 5.")

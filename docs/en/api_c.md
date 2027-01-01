@@ -1,6 +1,6 @@
 # C interface
 
-Reference for the C interface of the Tiresias TTS engine, version 1.3.6. With it you can use the engine from C, C++, Python, C#, Kotlin or any language that can call a dynamic library. It is the interface used by the NVDA add-on.
+Reference for the C interface of the Tiresias TTS engine, version 1.3.7. With it you can use the engine from C, C++, Python, C#, Kotlin or any language that can call a dynamic library. It is the interface used by the NVDA add-on.
 
 Versión en español: [docs/es/api_c.md](../es/api_c.md).
 
@@ -118,7 +118,7 @@ Destroys an engine. There must be no synthesis in progress, and the pointer must
 const char *trs_version(void);
 ```
 
-Returns the version of the engine, for example "1.3.6".
+Returns the version of the engine, for example "1.3.7".
 
 ### Parameters
 
@@ -144,7 +144,7 @@ Returns the current value of a parameter, or −1 if it does not exist.
 int trs_num_parametros(void);
 ```
 
-Returns the number of configurable parameters. In version 1.3.6 there are 35.
+Returns the number of configurable parameters. In version 1.3.7 there are 35.
 
 #### trs_info_parametro
 
@@ -164,7 +164,7 @@ It is useful for building a settings screen without writing the list by hand. No
 int trs_num_voces(void);
 ```
 
-Returns the number of voices. In version 1.3.6 there are 10.
+Returns the number of voices. In version 1.3.7 there are 10.
 
 #### trs_voz_id, trs_voz_nombre, trs_voz_descripcion
 

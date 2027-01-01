@@ -1,6 +1,6 @@
 # Tests
 
-This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.6 and what has not been tested yet.
+This document explains how Tiresias TTS is tested, what each kind of test covers, what the real state of the tests is in version 1.3.7 and what has not been tested yet.
 
 Versión en español: [docs/es/desarrollo/pruebas.md](../../es/desarrollo/pruebas.md).
 

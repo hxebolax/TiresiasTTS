@@ -17,7 +17,7 @@ El fichero `.gitignore` de la raíz ya excluye lo que no debe subirse. Antes de 
 ### Lo que no se sube nunca
 
 - `entorno/`: el entorno de compilación portátil, con el JDK, el Android SDK, Gradle y los entornos de Python. Ocupa varios gigabytes, se puede regenerar y contiene programas de terceros con sus propias licencias. Dentro está también `entorno/referencia`, la voz de referencia opcional, que no forma parte del proyecto.
-- `firma/`: la firma de la aplicación de Android, con su contraseña. Es privada. Si se publica, cualquiera podría firmar una aplicación que suplantara a la suya.
+- `firma/`: la firma de la aplicación de Android, con su contraseña, y `clave_firma.json`, la clave que firma las actualizaciones de NVDA y SAPI 5. Son privadas. Si se publican, cualquiera podría firmar una aplicación o una actualización que suplantara a la suya.
 - `adjuntos/`: material de terceros y de investigación, que no forma parte del proyecto. Contiene código y documentos de otros autores, con otras licencias.
 - `target/`: los resultados de compilación de Rust.
 - `dist/`: los ficheros para distribuir. Se publican como ficheros adjuntos de cada versión, no dentro del repositorio.
@@ -56,18 +56,18 @@ compilar.bat nucleo
 
 ## Etiquetas
 
-Cada versión publicada lleva una etiqueta de Git con la letra uve y el número de versión, por ejemplo `v1.3.6`. La etiqueta señala la confirmación exacta de la que salieron los ficheros publicados.
+Cada versión publicada lleva una etiqueta de Git con la letra uve y el número de versión, por ejemplo `v1.3.7`. La etiqueta señala la confirmación exacta de la que salieron los ficheros publicados.
 
-Crear la etiqueta de la versión 1.3.6:
+Crear la etiqueta de la versión 1.3.7:
 
 ```
-git tag -a v1.3.6 -m "Tiresias TTS 1.3.6"
+git tag -a v1.3.7 -m "Tiresias TTS 1.3.7"
 ```
 
 Subirla:
 
 ```
-git push origin v1.3.6
+git push origin v1.3.7
 ```
 
 Una etiqueta publicada no se cambia. Si hay que corregir algo, se publica una versión nueva.
@@ -156,13 +156,13 @@ gh run download --dir dist\ci
 Firme el manifiesto del actualizador del complemento. Sin él, los usuarios no reciben la actualización:
 
 ```
-python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.6.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py manifiesto dist\tiresiasTTS-1.3.7.nvda-addon --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 Y el de las voces SAPI 5, con el mismo instalador que se va a publicar:
 
 ```
-python nvda\firmar.py sapi dist\TiresiasTTS-1.3.6-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
+python nvda\firmar.py sapi dist\TiresiasTTS-1.3.7-SAPI5.exe --novedades-es "Qué cambia." --novedades-en "What changes."
 ```
 
 El actualizador de Android no necesita manifiesto: compara el APK con la huella que da GitHub y con la firma de la aplicación instalada. Las novedades las saca de las notas de la versión, así que deben tener los apartados `## Qué cambia` y `## What changes`.
@@ -170,7 +170,7 @@ El actualizador de Android no necesita manifiesto: compara el APK con la huella 
 Adjunte todos los ficheros a una «release» de la etiqueta, con el apartado de la versión del registro de cambios en `notas.txt`:
 
 ```
-gh release create v1.3.6 --title "Tiresias TTS 1.3.6" --notes-file notas.txt FICHEROS
+gh release create v1.3.7 --title "Tiresias TTS 1.3.7" --notes-file notas.txt FICHEROS
 ```
 
 Los ficheros son: el complemento, `tiresiasTTS-actualizacion.json`, `TiresiasTTS-SAPI5-actualizacion.txt`, la APK, el instalador de SAPI 5, los dos .deb, los dos .tar.gz y el .zip de Mac. Los nombres no se cambian: los actualizadores y los README dependen de ellos.
@@ -186,6 +186,10 @@ Tiresias se distribuye bajo la GPL, versión 2 o posterior. Al publicar binarios
 ## La firma de Android y las versiones
 
 Todas las versiones de la aplicación deben firmarse con la misma clave, la de la carpeta `firma`. Guárdela fuera del repositorio, con copia de seguridad. Si la pierde, los usuarios no podrán actualizar sin desinstalar. Véase [Compilación](../compilacion.md#la-firma-de-android).
+
+## La clave de las actualizaciones de NVDA y SAPI 5
+
+Está en `firma/clave_firma.json`. Guarde también copias de seguridad, en otro disco y fuera del equipo. Si se pierde, hay que crear otra con `python nvda\firmar.py generar`, cambiar la parte pública en `firma.py` y en `sapi/src/actualizador.rs`, y pedir a los usuarios que instalen a mano la versión siguiente. Ocurrió en la 1.3.7.
 
 ## La integración continua
 

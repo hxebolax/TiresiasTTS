@@ -26,6 +26,8 @@ pub struct Dialecto {
     /// conserva ante vocal de la palabra siguiente (chileno, canario);
     /// 3 en toda coda (andaluz, caribeño).
     pub aspirar_s: u8,
+    /// La «sh» de otras lenguas suena como una «s» («share» = «sare»).
+    pub sh_como_s: bool,
     /// La jota es una aspiración suave [h] y no la velar [x].
     pub j_aspirada: bool,
     /// Yeísmo rehilado: «ll» e «y» consonante suenan [ʒ].
@@ -54,6 +56,7 @@ pub struct Dialecto {
 const CASTELLANO: Dialecto = Dialecto {
     seseo: false,
     aspirar_s: 0,
+    sh_como_s: false,
     j_aspirada: false,
     rehilado: false,
     n_velar: false,
@@ -90,7 +93,7 @@ pub struct Espanol {
     d: Dialecto,
 }
 
-pub static ES_ES: Espanol = Espanol { codigo: "es-ES", nombre: ["Español (España)", "Spanish (Spain)"], d: CASTELLANO };
+pub static ES_ES: Espanol = Espanol { codigo: "es-ES", nombre: ["Español (España)", "Spanish (Spain)"], d: Dialecto { sh_como_s: true, ..CASTELLANO } };
 pub static ES_AN: Espanol = Espanol {
     codigo: "es-ES-andaluz",
     nombre: ["Español (Andalucía)", "Spanish (Andalusia)"],
@@ -227,7 +230,8 @@ struct Uni {
     /// 0 consonante, 1 vocal fuerte, 2 vocal débil.
     voc: u8,
     tilde: bool,
-    /// Consonante reforzada («ll» en el español peninsular).
+    /// Consonante reforzada («ll» en el español peninsular) o «s» que viene
+    /// de «sh», que no se sonoriza («flashback»).
     fuerte: bool,
 }
 
@@ -375,7 +379,9 @@ impl Espanol {
                         u.push(cons(Fon::S));
                         i += 1;
                     } else if sig == Some('h') {
-                        u.push(cons(Fon::Sh));
+                        // «share», «show»: en España, con la ese de siempre;
+                        // en las demás variantes, con el sonido inglés.
+                        u.push(if d.sh_como_s { Uni { fuerte: true, ..cons(Fon::S) } } else { cons(Fon::Sh) });
                         i += 1;
                     } else if sig == Some('s') {
                         // «ss» de préstamos: una sola ese.
@@ -413,6 +419,11 @@ impl Espanol {
                 'ñ' => u.push(cons(Fon::Ny)),
                 'n' => {
                     let f = match sig {
+                        // «camping», «ranking»: la ge del final no suena.
+                        Some('g') if sig2.is_none() => {
+                            i += 1;
+                            if d.n_velar { Fon::Ng } else { Fon::N }
+                        }
                         Some('b' | 'v' | 'p' | 'm') => Fon::M,
                         Some('g' | 'k' | 'q' | 'j') => Fon::Ng,
                         Some('c') if !es_e_i(sig2) && sig2 != Some('h') => Fon::Ng,
@@ -507,7 +518,7 @@ impl Espanol {
                             u.remove(k - 1);
                             continue;
                         }
-                    } else if sig.map(|s| s.voc == 0 && es_cons_sonora(s.fon)).unwrap_or(false) {
+                    } else if !u[k].fuerte && sig.map(|s| s.voc == 0 && es_cons_sonora(s.fon)).unwrap_or(false) {
                         // «mismo», «desde», «isla».
                         u[k].fon = Fon::Z;
                     }
@@ -553,6 +564,8 @@ fn silabear(mut u: Vec<Uni>, letras: &[char], acento: u8, out: &mut Vec<Seg>) {
     // «Sarah», «Noah», «Deborah»: la hache muda del final no cuenta para el acento.
     let letras = match letras {
         [antes @ .., 'h'] if antes.last().is_some_and(|&c| es_vocal_letra(c)) => antes,
+        // «Camping», «marketing»: la ge que no suena tampoco.
+        [antes @ .., 'g'] if antes.last() == Some(&'n') => antes,
         _ => letras,
     };
     let ultima_letra = letras.last().copied();
@@ -600,11 +613,15 @@ fn silabear(mut u: Vec<Uni>, letras: &[char], acento: u8, out: &mut Vec<Seg>) {
                 llana = false;
             }
         }
+        // «Samurai», «Dubai», «Tolstoi»: agudas, como si acabaran en «y».
+        if ultima_letra == Some('i') && letras.len() >= 2 && matches!(letras[letras.len() - 2], 'a' | 'e' | 'o') {
+            llana = false;
+        }
         tonica = Some(if llana && idx.len() >= 2 { idx[idx.len() - 2] } else { idx[idx.len() - 1] });
     }
     for (i, x) in u.iter().enumerate() {
         let mut s = Seg::nuevo(x.fon);
-        s.largo = x.fuerte;
+        s.largo = x.fuerte && x.fon != Fon::S;
         if Some(i) == tonica {
             s.acento = acento;
         }
@@ -1210,7 +1227,9 @@ impl Idioma for Espanol {
             }
             return;
         }
-        silabear(u, &w, 1, out);
+        // «English», «British»: donde la «sh» es una «s», cuenta como tal para el acento.
+        let letras = if self.d.sh_como_s && w.ends_with(&['s', 'h']) { &w[..w.len() - 1] } else { &w[..] };
+        silabear(u, letras, 1, out);
     }
 
     /// Alófonos entre palabras del mismo grupo fónico: «b, d, g» aproximantes
@@ -1255,7 +1274,7 @@ impl Idioma for Espanol {
             Fon::N | Fon::Ng if matches!(pri, Fon::P | Fon::B | Fon::M) => segs[inicio - 1].fon = Fon::M,
             Fon::N if matches!(pri, Fon::K | Fon::G | Fon::X) => segs[inicio - 1].fon = Fon::Ng,
             Fon::S if !pri_vocal && d.aspirar_s >= 1 => segs[inicio - 1].fon = Fon::H,
-            Fon::S if es_cons_sonora(pri) => segs[inicio - 1].fon = Fon::Z,
+            Fon::S if es_cons_sonora(pri) && !anterior.ends_with("sh") => segs[inicio - 1].fon = Fon::Z,
             // «los amigos»: la ese aspirada ante pausa se conserva ante vocal.
             Fon::H if d.aspirar_s == 2 && final_s && pri_vocal => segs[inicio - 1].fon = Fon::S,
             _ => {}
@@ -1724,7 +1743,16 @@ mod pruebas {
         assert_eq!(tr(l, "hielo"), "jˈelo");
         assert_eq!(tr(l, "deshielo"), "desjˈelo");
         assert_eq!(tr(l, "deshacer"), "desaθˈeɾ");
-        assert_eq!(tr(l, "sushi"), "sˈuʃi");
+        // En España, la «sh» es una ese, también para el acento, y no se sonoriza.
+        assert_eq!(tr(l, "sushi"), "sˈusi");
+        assert_eq!(tr(l, "share"), "sˈaɾe");
+        assert_eq!(tr(l, "english"), "ˈeŋglis");
+        assert_eq!(tr(l, "flashback"), "flasβˈak");
+        assert_eq!(tr(&ES_MX, "share"), "ʃˈaɾe");
+        // La ge del final de «-ng» no suena ni cuenta para el acento.
+        assert_eq!(tr(l, "camping"), "kˈampin");
+        assert_eq!(tr(l, "marketing"), "maɾkˈetin");
+        assert_eq!(tr(l, "samurai"), "samuɾˈaj");
         // Dobles y grupos de otras lenguas.
         assert_eq!(tr(l, "rock"), "rˈok");
         assert_eq!(tr(l, "match"), "mˈatʃ");

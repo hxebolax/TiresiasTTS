@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.6.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.7.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,13 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.7
+
+- Complemento de NVDA y voces SAPI 5: esta versión hay que descargarla e instalarla a mano, encima de la anterior, una sola vez. Cambia la clave con la que se firman las actualizaciones, y las versiones anteriores no la reconocen: dirán que la firma no es válida. Las siguientes volverán a llegar desde el actualizador. En Android no cambia nada.
+- Español de España: la «sh» de «share», «show», «flash» o «sushi» se dice como una «s», igual que en Reloq-C. En las demás variantes sigue con el sonido inglés.
+- «Camping», «parking», «marketing» y las demás palabras acabadas en «-ng» ya no llevan el acento al final ni se les oye la «g»: «cámpin», «párkin», «márketin».
+- «Samurai», «Dubai», «Shanghai» y las demás acabadas en «ai», «ei» u «oi» sin tilde llevan el acento al final.
 
 ### Versión 1.3.6
 
