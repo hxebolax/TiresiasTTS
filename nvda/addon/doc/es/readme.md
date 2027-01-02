@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.7.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.8.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -301,6 +301,12 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.8
+
+- Español de España: la «sh» de «share», «show» o «sushi» vuelve a decirse con el sonido inglés, como antes de la 1.3.7. Quien la prefiera como una «s», igual que en Reloq-C, tiene que quitar la marca de «Leer las palabras inglesas y las marcas como se dicen». En las demás variantes se dice siempre con el sonido inglés.
+- «Audible» se lee como la palabra española, y no «ódibol» como la marca.
+- Quien tenga la 1.3.6 o una anterior en NVDA o en SAPI 5 tiene que instalar esta a mano, por el cambio de clave de la 1.3.7. Desde la 1.3.7 llega con el actualizador.
 
 ### Versión 1.3.7
 

@@ -1,5 +1,5 @@
 ﻿; Instalador de las voces de Tiresias para SAPI 5 (Windows de 64 bits).
-; Se compila con Inno Setup 6: ISCC.exe /DVersion=1.3.7 sapi\instalador\tiresias.iss
+; Se compila con Inno Setup 6: ISCC.exe /DVersion=1.3.8 sapi\instalador\tiresias.iss
 ; Espera en dist\sapi lo que deja «compilar.bat sapi».
 #ifndef Version
   #error Falta la versión: use /DVersion=X.Y.Z

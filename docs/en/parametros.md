@@ -1,6 +1,6 @@
 # Parameters and voices
 
-Reference for all the numeric parameters of the Tiresias TTS engine, version 1.3.7, and for its voices. The data come from `nucleo/src/voces.rs` and from the output of `tiresias-cli --parametros` and `tiresias-cli --voces`. The effects described come from reading the code of `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` and `nucleo/src/sintetizador.rs`.
+Reference for all the numeric parameters of the Tiresias TTS engine, version 1.3.8, and for its voices. The data come from `nucleo/src/voces.rs` and from the output of `tiresias-cli --parametros` and `tiresias-cli --voces`. The effects described come from reading the code of `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` and `nucleo/src/sintetizador.rs`.
 
 Versión en español: [docs/es/parametros.md](../es/parametros.md).
 
@@ -225,7 +225,7 @@ The base durations are at the normal pace. The actual pause is the base one, mul
 
 - C constant: `TRS_EXTRANJERISMOS`.
 - Range: 0 or 1. Initial value: 1.
-- Effect: it reads about 650 common English words and brands ("YouTube", "software", "online") as people say them in each language. With 0 they are read with the spelling rules of the language. It does not affect English.
+- Effect: it reads about 650 common English words and brands ("YouTube", "software", "online") as people say them in each language. With 0 they are read with the spelling rules of the language. It does not affect English. In the Spanish of Spain it also decides the "sh" of "share" or "sushi": with the setting on it has the English sound, and with it off it sounds like an "s".
 
 ## Spelling parameters
 

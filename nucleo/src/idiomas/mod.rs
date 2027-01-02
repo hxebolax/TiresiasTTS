@@ -166,6 +166,12 @@ pub trait Idioma: Send + Sync {
         self.fonemas(palabra, out)
     }
 
+    /// El mismo idioma para cuando se apaga el ajuste «extranjerismos», si
+    /// entonces lee de otra manera alguna letra.
+    fn sin_extranjerismos(&self) -> Option<&'static dyn Idioma> {
+        None
+    }
+
     /// Acaba de llegar `actual` y con ella se sabe mejor cómo se lee la palabra
     /// de antes («record the screen»). `previa` es la que iba delante de
     /// `anterior`. Devuelve dónde empieza ahora la palabra actual.

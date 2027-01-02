@@ -13,7 +13,7 @@ It is the newest version and the least tested: on a server with macOS 15 the sys
 
 ## Installing
 
-1. Open `tiresias-tts-1.3.7-macos.zip`. It creates a folder with the app.
+1. Open `tiresias-tts-1.3.8-macos.zip`. It creates a folder with the app.
 2. Copy "Tiresias TTS" to the Applications folder.
 3. Open the app. macOS will warn that it does not know the developer and will not open it.
 4. Go to System Settings, Privacy & Security, and press "Open Anyway". Confirm with your password.

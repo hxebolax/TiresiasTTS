@@ -1,6 +1,6 @@
 # Languages and variants
 
-This document describes the languages and variants of Tiresias TTS, version 1.3.7: their codes, their pronunciation traits, how they read numbers, dates, money and abbreviations, and their known limitations.
+This document describes the languages and variants of Tiresias TTS, version 1.3.8: their codes, their pronunciation traits, how they read numbers, dates, money and abbreviations, and their known limitations.
 
 Versión en español: [docs/es/idiomas.md](../es/idiomas.md).
 
@@ -114,7 +114,7 @@ How much is said in full is decided by the `abreviaturas` parameter, called "Tex
 
 ### Foreign words
 
-An in-house list of some 650 words frequent in technology, almost all English, says how they are pronounced in each language: "Bluetooth", "streaming" or "Facebook" in Spanish sound [blˈutuθ], [estɾˈimin] and [fˈejzβuk]. It can be turned off with the "Read English words and brands as people say them" setting; they are then read with the rules of the language.
+An in-house list of some 650 words frequent in technology, almost all English, says how they are pronounced in each language: "Bluetooth", "streaming" or "Facebook" in Spanish sound [blˈutuθ], [estɾˈimin] and [fˈejzβuk]. It can be turned off with the "Read English words and brands as people say them" setting; they are then read with the rules of the language. In the Spanish of Spain it also decides the "sh" of "share" or "sushi": with the setting on it has the English sound, and with it off it sounds like an "s".
 
 ## How the voice of each language was made
 

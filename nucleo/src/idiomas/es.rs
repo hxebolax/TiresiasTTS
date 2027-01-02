@@ -26,7 +26,8 @@ pub struct Dialecto {
     /// conserva ante vocal de la palabra siguiente (chileno, canario);
     /// 3 en toda coda (andaluz, caribeño).
     pub aspirar_s: u8,
-    /// La «sh» de otras lenguas suena como una «s» («share» = «sare»).
+    /// La «sh» de otras lenguas suena como una «s» («share» = «sare»). Solo en
+    /// España y con el ajuste «extranjerismos» apagado.
     pub sh_como_s: bool,
     /// La jota es una aspiración suave [h] y no la velar [x].
     pub j_aspirada: bool,
@@ -93,7 +94,9 @@ pub struct Espanol {
     d: Dialecto,
 }
 
-pub static ES_ES: Espanol = Espanol { codigo: "es-ES", nombre: ["Español (España)", "Spanish (Spain)"], d: Dialecto { sh_como_s: true, ..CASTELLANO } };
+pub static ES_ES: Espanol = Espanol { codigo: "es-ES", nombre: ["Español (España)", "Spanish (Spain)"], d: CASTELLANO };
+/// El de España cuando no se quieren las palabras extranjeras a la inglesa.
+static ES_ES_LITERAL: Espanol = Espanol { codigo: "es-ES", nombre: ES_ES.nombre, d: Dialecto { sh_como_s: true, ..CASTELLANO } };
 pub static ES_AN: Espanol = Espanol {
     codigo: "es-ES-andaluz",
     nombre: ["Español (Andalucía)", "Spanish (Andalusia)"],
@@ -379,8 +382,8 @@ impl Espanol {
                         u.push(cons(Fon::S));
                         i += 1;
                     } else if sig == Some('h') {
-                        // «share», «show»: en España, con la ese de siempre;
-                        // en las demás variantes, con el sonido inglés.
+                        // «share», «show»: con el sonido inglés, o con la ese
+                        // de siempre si en España se apagan los extranjerismos.
                         u.push(if d.sh_como_s { Uni { fuerte: true, ..cons(Fon::S) } } else { cons(Fon::Sh) });
                         i += 1;
                     } else if sig == Some('s') {
@@ -1282,6 +1285,10 @@ impl Idioma for Espanol {
         inicio
     }
 
+    fn sin_extranjerismos(&self) -> Option<&'static dyn Idioma> {
+        (self.codigo == "es-ES").then_some(&ES_ES_LITERAL as &dyn Idioma)
+    }
+
     fn atona(&self, palabra: &str) -> bool {
         ATONAS.contains(&palabra)
     }
@@ -1743,11 +1750,15 @@ mod pruebas {
         assert_eq!(tr(l, "hielo"), "jˈelo");
         assert_eq!(tr(l, "deshielo"), "desjˈelo");
         assert_eq!(tr(l, "deshacer"), "desaθˈeɾ");
-        // En España, la «sh» es una ese, también para el acento, y no se sonoriza.
-        assert_eq!(tr(l, "sushi"), "sˈusi");
-        assert_eq!(tr(l, "share"), "sˈaɾe");
-        assert_eq!(tr(l, "english"), "ˈeŋglis");
-        assert_eq!(tr(l, "flashback"), "flasβˈak");
+        // La «sh» suena como en inglés.
+        assert_eq!(tr(l, "sushi"), "sˈuʃi");
+        assert_eq!(tr(l, "share"), "ʃˈaɾe");
+        // Sin extranjerismos, en España es una ese, también para el acento, y no se sonoriza.
+        let literal = &ES_ES_LITERAL;
+        assert_eq!(tr(literal, "sushi"), "sˈusi");
+        assert_eq!(tr(literal, "share"), "sˈaɾe");
+        assert_eq!(tr(literal, "english"), "ˈeŋglis");
+        assert_eq!(tr(literal, "flashback"), "flasβˈak");
         assert_eq!(tr(&ES_MX, "share"), "ʃˈaɾe");
         // La ge del final de «-ng» no suena ni cuenta para el acento.
         assert_eq!(tr(l, "camping"), "kˈampin");

@@ -295,3 +295,25 @@ fn palabras_de_programar_y_hache_final() {
         }
     }
 }
+
+#[test]
+fn la_sh_sigue_el_ajuste_de_extranjerismos() {
+    let fonemas = |idioma: &str, texto: &str, extranjerismos: i32| -> String {
+        let mut m = tiresias::motor::Motor::nuevo();
+        assert!(m.config.fijar_idioma(idioma));
+        m.config.ajustes.fijar(tiresias::voces::param::EXTRANJERISMOS, extranjerismos);
+        let c = &m.config;
+        tiresias::texto::analizar(texto, &c.ajustes, c.idioma, &c.diccionario, c.modo_caracter)
+            .iter()
+            .map(|cl| cl.rasgos.transcripcion(&cl.segs))
+            .collect()
+    };
+    for palabra in ["share", "show", "flash", "sushi", "shopping"] {
+        // Con el ajuste de fábrica, sonido inglés; apagado, la ese de siempre en España.
+        assert!(fonemas("es-ES", palabra, 1).contains('ʃ'), "{palabra}");
+        assert!(!fonemas("es-ES", palabra, 0).contains('ʃ'), "{palabra}");
+        assert!(fonemas("es-MX", palabra, 0).contains('ʃ'), "{palabra}");
+    }
+    // «Audible» también es una palabra española.
+    assert_eq!(fonemas("es-ES", "audible", 1), fonemas("es-ES", "audible", 0));
+}

@@ -1,6 +1,6 @@
 # Idiomas y variantes
 
-Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.7: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
+Este documento describe los idiomas y variantes de Tiresias TTS, versión 1.3.8: sus códigos, sus rasgos de pronunciación, cómo leen los números, las fechas, el dinero y las abreviaturas, y sus limitaciones conocidas.
 
 English version: [docs/en/idiomas.md](../en/idiomas.md).
 
@@ -114,7 +114,7 @@ Cuánto se desarrolla lo decide el parámetro `abreviaturas`, que en NVDA se lla
 
 ### Palabras extranjeras
 
-Una lista propia de unas 650 palabras frecuentes en la tecnología, casi todas inglesas, dice cómo se pronuncian en cada idioma: «Bluetooth», «streaming» o «Facebook» en español suenan [blˈutuθ], [estɾˈimin] y [fˈejzβuk]. Se puede desactivar con el ajuste «Leer las palabras inglesas y las marcas como se dicen»; entonces se leen con las reglas del idioma.
+Una lista propia de unas 650 palabras frecuentes en la tecnología, casi todas inglesas, dice cómo se pronuncian en cada idioma: «Bluetooth», «streaming» o «Facebook» en español suenan [blˈutuθ], [estɾˈimin] y [fˈejzβuk]. Se puede desactivar con el ajuste «Leer las palabras inglesas y las marcas como se dicen»; entonces se leen con las reglas del idioma. En español de España, además, decide la «sh» de «share» o «sushi»: con el ajuste activado tiene el sonido inglés, y desactivado suena como una «s».
 
 ## Cómo se ha hecho la voz de cada idioma
 

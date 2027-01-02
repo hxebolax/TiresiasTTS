@@ -6,6 +6,24 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.8 - 2027-01-02
+
+La «sh» inglesa vuelve al español de España, y se puede quitar.
+
+### Español
+
+- Español de España: la «sh» de «share», «show» o «sushi» vuelve a decirse con el sonido inglés, como antes de la 1.3.7. Quien la prefiera como una «s», igual que en Reloq-C, tiene que quitar la marca de «Leer las palabras inglesas y las marcas como se dicen». En las demás variantes se dice siempre con el sonido inglés.
+- «Audible» se lee como la palabra española, y no «ódibol» como la marca.
+- Quien tenga la 1.3.6 o una anterior en NVDA o en SAPI 5 tiene que instalar esta a mano, por el cambio de clave de la 1.3.7. Desde la 1.3.7 llega con el actualizador.
+
+### English
+
+The English "sh" is back in the Spanish of Spain, and it can be turned off.
+
+- Spanish of Spain: the "sh" of "share", "show" or "sushi" has the English sound again, as before 1.3.7. Anyone who prefers it as an "s", as in Reloq-C, has to clear "Read English words and brands as people say them". The other Spanish variants always keep the English sound.
+- Spanish: "audible" is read as the Spanish word, and no longer as the brand name.
+- Anyone on 1.3.6 or earlier on NVDA or SAPI 5 has to install this one by hand, because of the key change in 1.3.7. From 1.3.7 it comes from the updater.
+
 ## 1.3.7 - 2027-01-01
 
 En NVDA y en SAPI 5 hay que instalarla a mano, una sola vez. Además, palabras inglesas en español.

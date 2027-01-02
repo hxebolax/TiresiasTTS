@@ -1139,7 +1139,8 @@ impl<'a> Analizador<'a> {
             && extranjerismos::leer(self.idioma, w, &mut self.cl.segs);
         if !extranjera {
             let propia = tipografia::africada(self.idioma.codigo(), w);
-            self.idioma.fonemas_en(propia.as_deref().unwrap_or(w), if seguida { &self.previa } else { "" }, self.mayuscula, &mut self.cl.segs);
+            let literal = if self.aj.si(param::EXTRANJERISMOS) { None } else { self.idioma.sin_extranjerismos() };
+            literal.unwrap_or(self.idioma).fonemas_en(propia.as_deref().unwrap_or(w), if seguida { &self.previa } else { "" }, self.mayuscula, &mut self.cl.segs);
         }
         if self.cl.segs.len() == antes {
             return;

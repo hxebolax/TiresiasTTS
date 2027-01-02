@@ -1,6 +1,6 @@
 # Parámetros y voces
 
-Referencia de todos los parámetros numéricos del motor de Tiresias TTS, versión 1.3.7, y de sus voces. Los datos proceden de `nucleo/src/voces.rs` y de la salida de `tiresias-cli --parametros` y `tiresias-cli --voces`. Los efectos descritos proceden de la lectura del código de `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` y `nucleo/src/sintetizador.rs`.
+Referencia de todos los parámetros numéricos del motor de Tiresias TTS, versión 1.3.8, y de sus voces. Los datos proceden de `nucleo/src/voces.rs` y de la salida de `tiresias-cli --parametros` y `tiresias-cli --voces`. Los efectos descritos proceden de la lectura del código de `nucleo/src/acustica.rs`, `nucleo/src/texto.rs`, `nucleo/src/motor.rs` y `nucleo/src/sintetizador.rs`.
 
 English version: [docs/en/parametros.md](../en/parametros.md).
 
@@ -225,7 +225,7 @@ Las duraciones de base son a ritmo normal. La pausa real es la de base, multipli
 
 - Constante en C: `TRS_EXTRANJERISMOS`.
 - Rango: 0 o 1. Valor inicial: 1.
-- Efecto: lee unas 650 palabras inglesas y marcas corrientes («YouTube», «software», «online») como se dicen en cada idioma. Con 0 se leen con las reglas de ortografía del idioma. No afecta al inglés.
+- Efecto: lee unas 650 palabras inglesas y marcas corrientes («YouTube», «software», «online») como se dicen en cada idioma. Con 0 se leen con las reglas de ortografía del idioma. No afecta al inglés. En español de España, además, decide la «sh» de «share» o «sushi»: con el ajuste activado tiene el sonido inglés, y desactivado suena como una «s».
 
 ## Parámetros de deletreo
 
