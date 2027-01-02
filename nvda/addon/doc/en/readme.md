@@ -23,7 +23,7 @@ Tiresias TTS is a formant speech synthesizer designed for blind people who use a
 
 ## Installation
 
-1. Open the file `tiresiasTTS-1.3.8.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
+1. Open the file `tiresiasTTS-1.3.9.nvda-addon` (the number changes with each version) by pressing Enter on it in File Explorer. You can also install it from the NVDA menu, Tools, Add-on Store, "Install from external source" button.
 2. NVDA asks whether you want to install the add-on. Answer yes.
 3. Restart NVDA when asked.
 
@@ -266,6 +266,8 @@ When there is a new version, the "New version of Tiresias TTS" dialog opens, wit
 
 Only what carries the signature of the author is installed. If there is no connection or something fails, an automatic check says nothing and writes it to the NVDA log; a check asked for with the button tells you what happened.
 
+After a failure, the automatic check waits one hour, and twice as long with each failure in a row, up to one day. If the published version is not valid, it waits one day; if GitHub has limited the requests, as long as GitHub asks, between one hour and one day. Restarting NVDA does not shorten that wait. The buttons always check right away.
+
 ### Full removal on uninstall
 
 If the "Remove every trace of Tiresias TTS when the add-on is uninstalled" checkbox is checked when the add-on is uninstalled, restarting NVDA also deletes everything it has left: the voice settings of Tiresias in the normal configuration and in every configuration profile, the NVDA voice dictionaries of its voices, the `tiresias` folder of the configuration (with `diccionario.txt`, `perfiles.json` and these options) and the gestures assigned to its commands. If Tiresias was the chosen synthesizer, NVDA goes back to its default synthesizer.
@@ -283,7 +285,7 @@ The "About" box (Alt+B), in the tab of the same name, is a read-only text with t
 - **There are too many pauses or full stops are too marked.** Set "Pauses" to "Shorten all pauses", in the Speech category.
 - **I want the standard values of the voice.** Use the "Reset voice to factory defaults" button of the "Profiles" tab.
 - **After changing the synthesizer, the Voice settings do nothing.** It is a bug of NVDA 2026.3: if the synthesizer is changed with the settings open, the Speech category may keep showing the controls of the previous synthesizer. Tiresias corrects it at once when the add-on is installed and enabled. If it still happens, close the NVDA settings and open them again.
-- **It does not find new versions.** The check needs an Internet connection and access to GitHub. The exact reason is in the NVDA log, in a line that starts with "Tiresias".
+- **It does not find new versions.** The check needs an Internet connection and access to GitHub. GitHub limits the requests per hour of each connection, adding up all the computers that share it; if the message mentions that limit, wait one hour. The exact reason is in the NVDA log, in a line that starts with "Tiresias".
 - **I want to hear exactly what is written.** Set "Text reading" to "Exactly as written", in the Speech category.
 - **Symbols are not spoken, or too many are.** The punctuation level of NVDA (NVDA+P) decides it.
 - **Emojis sound different from what you expected.** NVDA turns many emojis into text before they reach the engine. To keep them from being read, set "Emojis" to "Do not read", in the "Reading" tab, and uncheck the Unicode Consortium data option in the Speech category of NVDA.
@@ -301,6 +303,12 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Emoji names come from Unicode CLDR, under the Unicode License v3 (Unicode-3.0).
 
 ## History
+
+### Version 1.3.9
+
+- NVDA add-on: if an automatic check for versions or languages fails, the wait until the next attempt is saved, and is no longer lost when NVDA restarts or when the option is cleared and checked again. It doubles with each failure in a row, from one hour up to one day. If what is published is not valid, it waits one day.
+- NVDA add-on: if GitHub limits the requests, the automatic checks wait as long as it asks, between one hour and one day. A check made with the button never waits, and now says that the reason is that limit and not the connection.
+- NVDA add-on: a damaged date or a change of the computer's clock can no longer stop or repeat the automatic checks.
 
 ### Version 1.3.8
 

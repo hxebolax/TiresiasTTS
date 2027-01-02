@@ -23,7 +23,7 @@ Tiresias TTS es un sintetizador de voz por formantes pensado para las personas c
 
 ## Instalación
 
-1. Abra el archivo `tiresiasTTS-1.3.8.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
+1. Abra el archivo `tiresiasTTS-1.3.9.nvda-addon` (el número cambia con cada versión) pulsando Intro sobre él en el Explorador de archivos. También puede instalarlo desde el menú de NVDA, Herramientas, Tienda de complementos, botón «Instalar desde una fuente externa».
 2. NVDA pregunta si quiere instalar el complemento. Responda que sí.
 3. Reinicie NVDA cuando lo pida.
 
@@ -266,6 +266,8 @@ Cuando hay una versión nueva se abre el diálogo «Versión nueva de Tiresias T
 
 Solo se instala lo que lleva la firma del autor. Si no hay conexión o algo falla, una búsqueda automática no dice nada y lo apunta en el registro de NVDA; una búsqueda pedida con el botón dice qué ha pasado.
 
+Tras un fallo, la búsqueda automática espera una hora, y el doble con cada fallo seguido, hasta un día. Si la versión publicada no es válida, espera un día; si GitHub ha limitado las consultas, lo que GitHub pida, entre una hora y un día. Reiniciar NVDA no acorta esa espera. Los botones buscan siempre en el momento.
+
 ### Borrado completo al desinstalar
 
 Si la casilla «Eliminar todo rastro de Tiresias TTS al desinstalar el complemento» está marcada cuando se desinstala el complemento, al reiniciar NVDA se borra también todo lo que ha dejado: los ajustes de voz de Tiresias en la configuración normal y en todos los perfiles de configuración, los diccionarios de voz de NVDA de sus voces, la carpeta `tiresias` de la configuración (con `diccionario.txt`, `perfiles.json` y estas opciones) y los gestos asignados a sus órdenes. Si Tiresias era el sintetizador elegido, NVDA vuelve a su sintetizador por defecto.
@@ -283,7 +285,7 @@ El cuadro «Acerca de» (Alt+D), en la pestaña del mismo nombre, es un texto de
 - **Hay demasiadas pausas o los puntos se marcan demasiado.** Ponga «Pausas» en «Acortar todas las pausas», en la categoría Voz.
 - **Quiero los valores estándar de la voz.** Use el botón «Restablecer la voz a los valores de fábrica» de la pestaña «Perfiles».
 - **Tras cambiar de sintetizador, las opciones de Voz no hacen nada.** Es un fallo de NVDA 2026.3: si se cambia de sintetizador con las opciones abiertas, la categoría Voz puede seguir mostrando los controles del sintetizador anterior. Tiresias lo corrige al momento cuando el complemento está instalado y habilitado. Si aun así le ocurre, cierre las opciones de NVDA y vuelva a abrirlas.
-- **No encuentra versiones nuevas.** La búsqueda necesita conexión a Internet y acceso a GitHub. El motivo exacto queda en el registro de NVDA, en una línea que empieza por «Tiresias».
+- **No encuentra versiones nuevas.** La búsqueda necesita conexión a Internet y acceso a GitHub. GitHub limita las consultas por hora de cada conexión, sumando todos los equipos que la comparten; si el mensaje habla de ese límite, espere una hora. El motivo exacto queda en el registro de NVDA, en una línea que empieza por «Tiresias».
 - **Quiero oír justo lo que está escrito.** Ponga «Lectura del texto» en «Tal como está escrito», en la categoría Voz.
 - **No se dicen los símbolos o se dicen demasiados.** Lo decide el nivel de puntuación de NVDA (NVDA+P).
 - **Los emojis se oyen de forma distinta a la esperada.** NVDA convierte muchos emojis en texto antes de que lleguen al motor. Para que no se lean, ponga «Emojis» en «No leer», en la pestaña «Lectura», y desmarque en la categoría Voz de NVDA la opción de datos del Consorcio Unicode.
@@ -301,6 +303,12 @@ Copyright (C) 2026 Héctor J. Benítez Corredera.
 - Los nombres de los emojis proceden de Unicode CLDR, bajo la licencia Unicode License v3 (Unicode-3.0).
 
 ## Historial
+
+### Versión 1.3.9
+
+- Complemento de NVDA: si falla una búsqueda automática de versiones o de idiomas, la espera hasta el intento siguiente se guarda y ya no se pierde al reiniciar NVDA ni al quitar y volver a poner la opción. Con cada fallo seguido se dobla, de una hora hasta un día. Si lo publicado no es válido, se espera un día.
+- Complemento de NVDA: si GitHub limita las consultas, las búsquedas automáticas esperan lo que pida, entre una hora y un día. La búsqueda hecha con el botón no espera nunca, y ahora dice que el motivo es ese límite y no la conexión.
+- Complemento de NVDA: una fecha dañada o un cambio de la hora del equipo ya no pueden parar ni repetir las búsquedas automáticas.
 
 ### Versión 1.3.8
 

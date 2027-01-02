@@ -146,14 +146,14 @@ dependencies = [
 
 [[package]]
 name = "tiresias"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "jni",
 ]
 
 [[package]]
 name = "tiresias-apple"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "tiresias",
  "tiresias-comun",
@@ -161,21 +161,21 @@ dependencies = [
 
 [[package]]
 name = "tiresias-cli"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "tiresias",
 ]
 
 [[package]]
 name = "tiresias-comun"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "tiresias",
 ]
 
 [[package]]
 name = "tiresias-linux"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "tiresias",
  "tiresias-comun",
@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "tiresias-sapi"
-version = "1.3.8"
+version = "1.3.9"
 dependencies = [
  "tiresias",
  "tiresias-comun",

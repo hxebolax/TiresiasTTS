@@ -1,6 +1,6 @@
 # Pruebas
 
-Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.8 y qué no se ha probado todavía.
+Este documento explica cómo se prueba Tiresias TTS, qué cubre cada tipo de prueba, cuál es el estado real de las pruebas en la versión 1.3.9 y qué no se ha probado todavía.
 
 English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md).
 
@@ -9,7 +9,7 @@ English version: [docs/en/desarrollo/pruebas.md](../../en/desarrollo/pruebas.md)
 - Motor: tiene pruebas unitarias y de robustez automáticas. El resultado de la última ejecución está en [Resultado de la última ejecución](#resultado-de-la-última-ejecución).
 - Inteligibilidad: se mide con un reconocedor de voz. Es una medida de ingeniería que no sustituye a la escucha de personas. Las cifras disponibles están en [Reconocedor de voz y desviación respecto a la referencia](#reconocedor-de-voz-y-desviación-respecto-a-la-referencia).
 - Parecido con la voz de referencia: se mide con las herramientas de `pruebas/referencia`, que comparan lectura, duraciones, pausas y melodía frase a frase. Las cifras están en el mismo apartado.
-- Complemento de NVDA: tiene 235 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
+- Complemento de NVDA: tiene 296 pruebas automáticas que se ejecutan fuera de NVDA, contra un NVDA simulado y la DLL real. Quienes han preparado esta documentación no lo han probado dentro de un NVDA real. El autor sí lo ha instalado en su NVDA y dice que le gusta cómo suena.
 - Aplicación de Android: tiene 51 pruebas unitarias de la lógica. No tiene pruebas instrumentadas, y las comprobaciones en un dispositivo con TalkBack están pendientes.
 - Voces para Windows, Linux y macOS: tienen 32 pruebas unitarias, y guiones que hablan con SAPI 5 y con Speech Dispatcher de verdad. Véase [Pruebas de las voces para Windows, Linux y macOS](#pruebas-de-las-voces-para-windows-linux-y-macos).
 - No se han hecho pruebas con usuarios.

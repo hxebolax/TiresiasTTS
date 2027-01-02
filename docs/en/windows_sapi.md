@@ -15,7 +15,7 @@ The voices work in 64-bit and 32-bit programs. On Windows for ARM they are only 
 
 ## Installing
 
-1. Open `TiresiasTTS-1.3.8-SAPI5.exe`.
+1. Open `TiresiasTTS-1.3.9-SAPI5.exe`.
 2. If a SmartScreen warning appears, press "More info" and then "Run anyway". It appears because the program has no commercial signature.
 3. Accept the administrator permission.
 4. At the end, leave the box to open the settings checked if you want to choose languages and voices.
@@ -25,7 +25,7 @@ The installer never closes other programs. If you update while a program is spea
 Installation without windows, for administrators:
 
 ```
-TiresiasTTS-1.3.8-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
+TiresiasTTS-1.3.9-SAPI5.exe /VERYSILENT /SUPPRESSMSGBOXES
 ```
 
 ## Using the voices

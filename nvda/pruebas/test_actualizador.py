@@ -9,6 +9,8 @@ usar y tirar y le dice al complemento que, solo aquí, se fíe de él.
 from __future__ import annotations
 
 import base64
+import email.message
+import email.utils
 import hashlib
 import importlib.util
 import io
@@ -185,6 +187,12 @@ def _busqueda_automatica(entorno, buscador) -> None:
 	entorno.estado.temporizadores[-1].disparar()
 	assert esperar(lambda: not buscador._ocupado)
 	nvda_falso.procesar_eventos()
+
+
+def _ya_toca(entorno, buscador) -> None:
+	"""Como si ya hubiera pasado la espera: la búsqueda automática siguiente toca ahora."""
+	entorno.opciones.guardar_estado(**{buscador.clave_estado: 0, buscador.clave_proxima: 0})
+	buscador._proxima = None
 
 
 def _busqueda_manual(buscador) -> None:
@@ -431,7 +439,7 @@ def test_busqueda_manual_sin_nada_nuevo_lo_dice(entorno):
 	assert esperar(lambda: not buscador._ocupado)
 	assert len(entorno.estado.mensajes) == 1 and entorno.github.pedidas == [ULTIMA]
 	texto, titulo, _estilo = entorno.estado.mensajes[0]
-	assert texto == "You have the latest version of Tiresias TTS (1.3.8)." and titulo == "Tiresias TTS updates"
+	assert texto == "You have the latest version of Tiresias TTS (1.3.9)." and titulo == "Tiresias TTS updates"
 	assert entorno.github.hilos == {"tiresias.actualizador"}, "la red no se toca nunca desde el hilo principal"
 	assert entorno.opciones.estado()["ultimaComprobacion"] == pytest.approx(time.time(), abs=30)
 	assert entorno.mostrados == [] and entorno.estado.temporizadores == []
@@ -441,9 +449,9 @@ def test_busqueda_manual_con_version_nueva_la_ofrece(entorno, clave):
 	firmado = publicar_version(entorno.github, clave, "9.9.9", paquete_falso("9.9.9"))
 	buscador = entorno.actualizador.obtener()
 	_busqueda_manual(buscador)
-	assert entorno.mostrados == [(firmado, "1.3.8")] and entorno.estado.mensajes == []
+	assert entorno.mostrados == [(firmado, "1.3.9")] and entorno.estado.mensajes == []
 	# La misma versión, o una anterior, no se ofrece.
-	for publicada in ("1.3.8", "1.0.9", "1.3"):
+	for publicada in ("1.3.9", "1.0.9", "1.3"):
 		entorno.mostrados.clear()
 		entorno.estado.mensajes.clear()
 		publicar_version(entorno.github, clave, publicada, paquete_falso(publicada))
@@ -473,7 +481,7 @@ def test_busqueda_automatica_calla_los_fallos_y_reintenta_a_la_hora(entorno, cla
 	assert any("no se pudo buscar actualizaciones" in linea for linea in estado.registro.de_nivel("info"))
 	assert estado.registro.de_nivel("error") == []
 	assert "ultimaComprobacion" not in entorno.opciones.estado(), "una búsqueda fallida no cuenta como hecha"
-	assert estado.temporizadores[-1].retraso == act.REINTENTO_S * 1000 == 3600000, "y no se insiste cada minuto"
+	assert estado.temporizadores[-1].retraso == pytest.approx(3600000, abs=5000), "y no se insiste cada minuto"
 	# La misma avería, pedida a mano, sí se explica.
 	_busqueda_manual(buscador)
 	assert estado.mensajes[-1][0] == "Could not connect to GitHub. Check your connection and try again later."
@@ -489,7 +497,7 @@ def test_busqueda_automatica_ofrece_la_version_nueva_salvo_la_omitida(entorno, c
 	buscador = act.obtener()
 	firmado = publicar_version(entorno.github, clave, "9.9.9", paquete_falso("9.9.9"))
 	_busqueda_automatica(entorno, buscador)
-	assert entorno.mostrados == [(firmado, "1.3.8")] and estado.dichos == [] and estado.mensajes == []
+	assert entorno.mostrados == [(firmado, "1.3.9")] and estado.dichos == [] and estado.mensajes == []
 	assert estado.temporizadores[-1].retraso == pytest.approx(act.INTERVALO_S * 1000, abs=5000), "la siguiente, al día siguiente"
 	# Si el temporizador salta antes de tiempo (el equipo estuvo suspendido), no se vuelve a preguntar a GitHub.
 	pedidas = len(entorno.github.pedidas)
@@ -498,8 +506,7 @@ def test_busqueda_automatica_ofrece_la_version_nueva_salvo_la_omitida(entorno, c
 	# «Omitir esta versión»: no se vuelve a ofrecer sola, pero sí a mano; y las posteriores, siempre.
 	buscador.omitir("9.9.9")
 	entorno.mostrados.clear()
-	entorno.opciones.guardar_estado(ultimaComprobacion=0)
-	buscador._ultima_en_memoria = 0.0
+	_ya_toca(entorno, buscador)
 	estado.temporizadores[-1].disparar()
 	assert esperar(lambda: not buscador._ocupado)
 	assert entorno.mostrados == [] and estado.mensajes == []
@@ -507,11 +514,198 @@ def test_busqueda_automatica_ofrece_la_version_nueva_salvo_la_omitida(entorno, c
 	assert [info["version"] for info, _instalada in entorno.mostrados] == ["9.9.9"]
 	publicar_version(entorno.github, clave, "9.9.10", paquete_falso("9.9.10"))
 	entorno.mostrados.clear()
-	entorno.opciones.guardar_estado(ultimaComprobacion=0)
-	buscador._ultima_en_memoria = 0.0
+	_ya_toca(entorno, buscador)
 	estado.temporizadores[-1].disparar()
 	assert esperar(lambda: entorno.mostrados)
 	assert entorno.mostrados[0][0]["version"] == "9.9.10"
+
+
+# ── Las esperas entre búsquedas automáticas ─────────────────────────────────
+
+HORA, DIA = 3600, 86400
+
+
+def _error_http(codigo: int, **cabeceras) -> urllib.error.HTTPError:
+	mensaje = email.message.Message()
+	for nombre, valor in cabeceras.items():
+		mensaje[nombre.replace("_", "-")] = valor
+	return urllib.error.HTTPError(ULTIMA, codigo, "error", mensaje, None)
+
+
+class Simulacion:
+	"""Un buscador con el reloj y la red simulados: apunta a qué hora se consulta."""
+
+	def __init__(self, entorno, monkeypatch, cual: str):
+		self.entorno, self.monkeypatch = entorno, monkeypatch
+		self.modulo = getattr(entorno, cual)
+		self.ahora = 1_800_000_000.0
+		self.consultas: list[float] = []
+		self.respuesta: Exception | None = None
+		monkeypatch.setattr(entorno.actualizador, "time", types.SimpleNamespace(time=lambda: self.ahora))
+		monkeypatch.setattr(self.modulo, "buscar", self._buscar)
+		programar = sys.modules["core"].callLater
+
+		def call_later(retraso, *argumentos):
+			temporizador = programar(retraso, *argumentos)
+			temporizador.vence = self.ahora + retraso / 1000
+			return temporizador
+
+		monkeypatch.setattr(sys.modules["core"], "callLater", call_later)
+		self.reiniciar()
+
+	def _buscar(self, *_version):
+		self.consultas.append(self.ahora)
+		if self.respuesta is not None:
+			raise self.respuesta
+
+	def reiniciar(self) -> None:
+		"""Como reiniciar NVDA: un buscador nuevo, sin nada en memoria."""
+		if self.modulo._actualizador is not None:
+			self.modulo._actualizador.detener()
+		self.monkeypatch.setattr(self.modulo, "_actualizador", None)
+		self.buscador = self.modulo.obtener()
+		self.buscador.iniciar()
+
+	def pasar(self, segundos: float) -> list[float]:
+		"""Deja correr el reloj y devuelve cuántos segundos después se ha hecho cada consulta."""
+		empieza, antes = self.ahora, len(self.consultas)
+		for _vez in range(200):
+			temporizador = self.buscador._temporizador
+			if temporizador is None or temporizador.vence > empieza + segundos:
+				break
+			self.ahora = max(self.ahora, temporizador.vence)
+			temporizador.disparar()
+			assert esperar(lambda: not self.buscador._ocupado)
+		else:
+			pytest.fail("el temporizador se repite sin fin")
+		self.ahora = empieza + segundos
+		return [hora - empieza for hora in self.consultas[antes:]]
+
+	def estado(self) -> dict:
+		return self.entorno.opciones.estado()
+
+
+@pytest.fixture(params=["actualizador", "recursos"])
+def simulacion(entorno, monkeypatch, request):
+	return Simulacion(entorno, monkeypatch, request.param)
+
+
+def _separaciones(horas: list[float]) -> list[int]:
+	return [round(b - a) for a, b in zip(horas, horas[1:])]
+
+
+def test_la_espera_se_dobla_con_cada_fallo_hasta_un_dia_y_un_acierto_la_reinicia(simulacion):
+	for error in (OSError("sin conexión"), _error_http(500), _error_http(403)):
+		simulacion.respuesta = error
+		horas = simulacion.pasar(4 * DIA)
+		assert _separaciones(horas)[:6] == [HORA, 2 * HORA, 4 * HORA, 8 * HORA, 16 * HORA, DIA], error
+		simulacion.respuesta = None
+		simulacion.pasar(DIA)
+		assert simulacion.estado()[simulacion.buscador.clave_fallos] == 0
+	assert simulacion.entorno.estado.mensajes == [] and simulacion.entorno.estado.dichos == []
+
+
+def test_lo_no_valido_espera_un_dia(simulacion):
+	for error in (simulacion.entorno.actualizador.ErrorActualizacion("firma"), ValueError("no es JSON")):
+		simulacion.respuesta = error
+		assert set(_separaciones(simulacion.pasar(4 * DIA))) == {DIA}, error
+
+
+@pytest.mark.parametrize(
+	("codigo", "cabeceras", "espera"),
+	[
+		(403, {"Retry_After": "7200"}, 7260),
+		(429, {"Retry_After": "7200"}, 7260),
+		(429, {}, HORA),
+		(429, {"Retry_After": "30"}, HORA),
+		(403, {"Retry_After": "9999999"}, DIA),
+		(403, {"Retry_After": "9" * 400}, DIA),
+		(429, {"Retry_After": "fecha"}, 3 * HORA + 60),
+		(429, {"Retry_After": "mañana"}, HORA),
+		(403, {"X_RateLimit_Remaining": "0", "X_RateLimit_Reset": "+10800"}, 3 * HORA + 60),
+		(403, {"X_RateLimit_Remaining": "0", "X_RateLimit_Reset": "-50"}, HORA),
+		(403, {"X_RateLimit_Remaining": "0", "X_RateLimit_Reset": "nada"}, HORA),
+		(403, {"X_RateLimit_Remaining": "0"}, HORA),
+		(403, {"X_RateLimit_Remaining": "12", "X_RateLimit_Reset": "+10800"}, HORA),
+	],
+)
+def test_se_respeta_el_limite_de_github(entorno, monkeypatch, codigo, cabeceras, espera):
+	simulacion = Simulacion(entorno, monkeypatch, "actualizador")
+	consulta = simulacion.ahora + 20
+	cabeceras = dict(cabeceras)
+	if cabeceras.get("Retry_After") == "fecha":
+		cabeceras["Retry_After"] = email.utils.formatdate(consulta + 3 * HORA, usegmt=True)
+	reinicio = cabeceras.get("X_RateLimit_Reset", "")
+	if reinicio[:1] in ("+", "-"):
+		cabeceras["X_RateLimit_Reset"] = str(int(consulta) + int(reinicio))
+	simulacion.respuesta = _error_http(codigo, **cabeceras)
+	assert simulacion.pasar(60) == [20]
+	assert simulacion.estado()["proximaComprobacion"] == pytest.approx(consulta + espera, abs=1)
+
+
+def test_la_espera_sigue_tras_reiniciar_y_tras_quitar_y_poner_la_opcion(simulacion):
+	opciones = simulacion.entorno.opciones
+	simulacion.respuesta = OSError("sin conexión")
+	assert len(simulacion.pasar(60)) == 1
+	for _vez in range(5):
+		simulacion.reiniciar()
+		assert simulacion.pasar(120) == []
+	for _vez in range(5):
+		for valor in (False, True):
+			opciones.guardar_opciones({simulacion.buscador.opcion: valor})
+			simulacion.buscador.al_cambiar_opciones()
+		assert simulacion.pasar(120) == []
+	assert len(simulacion.pasar(HORA)) == 1
+	# Los fallos seguidos también se recuerdan: el siguiente intento es a las dos horas.
+	simulacion.reiniciar()
+	assert simulacion.estado()[simulacion.buscador.clave_fallos] == 2
+	assert simulacion.pasar(HORA) == [] and len(simulacion.pasar(HORA)) == 1
+
+
+@pytest.mark.parametrize("fecha", [None, "ayer", [1], True, -5, 10**400, float("nan"), float("inf"), 1_800_000_000 + 10 * 365 * DIA], ids=lambda fecha: str(fecha)[:12])
+@pytest.mark.parametrize("se_escribe", [True, False])
+def test_una_fecha_danada_o_un_disco_sin_escritura_ni_bloquean_ni_repiten(simulacion, monkeypatch, fecha, se_escribe):
+	opciones, buscador = simulacion.entorno.opciones, simulacion.buscador
+	guardado = {clave: fecha for clave in (buscador.clave_estado, buscador.clave_proxima, buscador.clave_fallos)}
+	assert opciones.escribir_json(opciones.FICHERO_ESTADO, guardado)
+	if not se_escribe:
+		monkeypatch.setattr(opciones, "escribir_json", lambda *_datos: False)
+	horas = simulacion.pasar(3 * DIA)
+	assert len(horas) == 3 and set(_separaciones(horas)) == {DIA}
+	simulacion.respuesta = OSError("sin conexión")
+	assert _separaciones(simulacion.pasar(DIA))[:3] == [HORA, 2 * HORA, 4 * HORA]
+
+
+def test_corregir_un_reloj_adelantado_no_deja_de_buscar(simulacion):
+	bien = simulacion.ahora
+	simulacion.ahora += 365 * DIA
+	assert len(simulacion.pasar(60)) == 1
+	simulacion.ahora = bien
+	simulacion.buscador._temporizador.disparar()
+	assert esperar(lambda: not simulacion.buscador._ocupado)
+	assert len(simulacion.consultas) == 2
+	assert _separaciones(simulacion.pasar(3 * DIA)) == [DIA, DIA]
+
+
+def test_lo_guardado_por_versiones_anteriores_sigue_valiendo(simulacion):
+	opciones, buscador = simulacion.entorno.opciones, simulacion.buscador
+	viejo = {buscador.clave_estado: simulacion.ahora - 20 * HORA, "omitida": "9.9.9"}
+	assert opciones.escribir_json(opciones.FICHERO_ESTADO, viejo)
+	assert simulacion.pasar(5 * HORA) == [pytest.approx(4 * HORA, abs=1)]
+	assert simulacion.estado()["omitida"] == "9.9.9"
+
+
+def test_la_busqueda_manual_no_espera_y_explica_el_limite_de_github(simulacion):
+	estado = simulacion.entorno.estado
+	simulacion.respuesta = _error_http(403, Retry_After="7200")
+	assert len(simulacion.pasar(60)) == 1 and estado.mensajes == []
+	for veces in (2, 3):
+		_busqueda_manual(simulacion.buscador)
+		assert len(simulacion.consultas) == veces, "lo pedido a mano consulta siempre"
+		assert estado.mensajes[-1][0] == "GitHub has temporarily limited the requests that come from your connection. Try again later."
+	simulacion.respuesta = _error_http(403)
+	_busqueda_manual(simulacion.buscador)
+	assert estado.mensajes[-1][0] == "Could not connect to GitHub. Check your connection and try again later."
 
 
 def test_cuando_arrancan_y_cuando_no_las_busquedas_automaticas(entorno):
@@ -531,7 +725,7 @@ def test_cuando_arrancan_y_cuando_no_las_busquedas_automaticas(entorno):
 		assert len(estado.temporizadores) == 3 and not estado.temporizadores[-1].parado
 		# Con la hora de la última búsqueda en el futuro (reloj cambiado) no se queda esperando para siempre.
 		entorno.opciones.guardar_estado(ultimaComprobacion=time.time() + 10 * 365 * 86400)
-		assert act.obtener()._ultima() == 0.0
+		assert act.obtener()._faltan() == 0.0
 	finally:
 		extension.terminate()
 	assert all(t.parado for t in estado.temporizadores), "al descargar el complemento no queda nada programado"
@@ -578,7 +772,7 @@ def _control_h(ventana):
 def _dialogo(entorno, info):
 	clase = entorno.actualizador.DialogoNuevaVersion
 	clase._abierto = None
-	dialogo = clase(entorno.marco, entorno.actualizador.obtener(), info, "1.3.8")
+	dialogo = clase(entorno.marco, entorno.actualizador.obtener(), info, "1.3.9")
 	entorno.estado.ventanas.append(dialogo)
 	return dialogo
 
@@ -597,7 +791,7 @@ def test_dialogo_de_version_nueva_etiquetas_teclas_y_ayuda(entorno, clave, monke
 	letras = [_letra(h.GetLabel()) for h in hijos if isinstance(h, (wx.StaticText, wx.Button)) and h is not dialogo.etiquetaBarra]
 	assert None not in letras and len(set(letras)) == len(letras) == 6
 	assert not dialogo.barra.AcceptsFocusFromKeyboard(), "el avance se lee en el campo Estado, no en la barra"
-	assert dialogo.campoVersion.GetValue() == f"Tiresias TTS 9.9.9 is available. You have 1.3.8. Download size: {info['tamano'] / 1048576:.1f} MB."
+	assert dialogo.campoVersion.GetValue() == f"Tiresias TTS 9.9.9 is available. You have 1.3.9. Download size: {info['tamano'] / 1048576:.1f} MB."
 	assert dialogo.campoNovedades.GetValue() == "Voz más clara." and dialogo.campoEstado.GetValue() == "Ready to download."
 	for campo in (dialogo.campoVersion, dialogo.campoNovedades, dialogo.campoEstado):
 		assert campo.GetWindowStyle() & wx.TE_READONLY
@@ -755,8 +949,8 @@ def _arbol(carpeta) -> dict[str, bytes]:
 
 def test_recursos_solo_admite_traducciones_y_manuales(entorno):
 	rec = entorno.recursos
-	assert (rec.serie("1.3.8"), rec.etiqueta("1.3.8"), rec.etiqueta("2.0")) == ("1.3", "recursos_1.3", "recursos_2.0")
-	assert rec.direccion_del_paquete("1.3.8") == f"{WEB}/releases/download/recursos_1.3/{NOMBRE}_recursos.zip"
+	assert (rec.serie("1.3.9"), rec.etiqueta("1.3.9"), rec.etiqueta("2.0")) == ("1.3", "recursos_1.3", "recursos_2.0")
+	assert rec.direccion_del_paquete("1.3.9") == f"{WEB}/releases/download/recursos_1.3/{NOMBRE}_recursos.zip"
 	for nombre, idioma in (
 		("locale/es/LC_MESSAGES/nvda.mo", "es"), ("locale/pt_BR/LC_MESSAGES/nvda.mo", "pt_BR"), ("locale/fr/manifest.ini", "fr"),
 		("doc/de/readme.html", "de"), ("doc/zh_CN/readme.html", "zh_CN"), ("doc/style.css", ""),
@@ -862,8 +1056,7 @@ def test_recursos_busqueda_automatica_no_interrumpe(entorno, clave):
 	assert estado.temporizadores[0].retraso == 35000
 	# Con recursos nuevos: se instalan y se dice, sin ventana.
 	publicar_recursos(entorno.github, clave, paquete_de_recursos())
-	entorno.opciones.guardar_estado(ultimaComprobacionRecursos=0)
-	buscador._ultima_en_memoria = 0.0
+	_ya_toca(entorno, buscador)
 	estado.temporizadores[-1].disparar()
 	assert esperar(lambda: estado.dichos)
 	assert estado.dichos == ["The translations or the user guide of Tiresias TTS have been updated. Restart NVDA to see them."]
@@ -871,14 +1064,13 @@ def test_recursos_busqueda_automatica_no_interrumpe(entorno, clave):
 	# Sin conexión: silencio, una línea en el registro y reintento a la hora.
 	entorno.github.contenidos[f"{API}/releases/tags/recursos_1.3"] = OSError("sin conexión")
 	estado.dichos.clear()
-	entorno.opciones.guardar_estado(ultimaComprobacionRecursos=0)
-	buscador._ultima_en_memoria = 0.0
+	_ya_toca(entorno, buscador)
 	estado.temporizadores[-1].disparar()
 	assert esperar(lambda: not buscador._ocupado)
 	nvda_falso.procesar_eventos()
 	assert estado.dichos == [] and estado.mensajes == []
 	assert any("no se pudieron buscar idiomas nuevos" in linea for linea in estado.registro.de_nivel("info"))
-	assert estado.temporizadores[-1].retraso == 3600000 and estado.registro.de_nivel("error") == []
+	assert estado.temporizadores[-1].retraso == pytest.approx(3600000, abs=5000) and estado.registro.de_nivel("error") == []
 
 
 @pytest.mark.parametrize(
@@ -945,13 +1137,13 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	estado, act = entorno.estado, entorno.actualizador
 	salida = tmp_path / "dist"
 	paquete = construir.construir(destino=salida).ruta
-	assert paquete.name == f"{NOMBRE}-1.3.8.nvda-addon"
+	assert paquete.name == f"{NOMBRE}-1.3.9.nvda-addon"
 	ruta_clave = _fichero_de_clave(tmp_path, clave)
 	assert firmar.main(["manifiesto", str(paquete), "--novedades-es", "Pestañas y actualizador.", "--novedades-en", "Tabs and updater.", "--clave", str(ruta_clave)]) == 0
 	manifiesto = salida / f"{NOMBRE}-actualizacion.json"
 	info = json.loads(manifiesto.read_text(encoding="utf-8"))
 	assert sorted(info) == ["addon", "firma", "novedades", "nvdaMinimo", "sha256", "tamano", "url", "version"]
-	assert info["url"] == f"{WEB}/releases/download/v1.3.8/{NOMBRE}-1.3.8.nvda-addon" and info["nvdaMinimo"] == "2026.1"
+	assert info["url"] == f"{WEB}/releases/download/v1.3.9/{NOMBRE}-1.3.9.nvda-addon" and info["nvdaMinimo"] == "2026.1"
 	assert "AVISO" in capsys.readouterr().out, "avisa de que esa clave no es la que lleva el complemento"
 	assert firmar.main(["verificar", str(manifiesto)]) == 1, "con la clave de pruebas, el complemento de verdad no lo aceptaría"
 	assert firmar.main(["manifiesto", str(paquete), "--clave", str(tmp_path / "no_hay_clave.json")]) == 1
@@ -962,10 +1154,10 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	# Publicado tal cual en GitHub, una instalación con la versión anterior lo encuentra.
 	entorno.github.contenidos.update({
 		ULTIMA: json.dumps({
-			"tag_name": "v1.3.8",
-			"assets": [{"name": manifiesto.name, "browser_download_url": f"{WEB}/releases/download/v1.3.8/{manifiesto.name}"}],
+			"tag_name": "v1.3.9",
+			"assets": [{"name": manifiesto.name, "browser_download_url": f"{WEB}/releases/download/v1.3.9/{manifiesto.name}"}],
 		}).encode("utf-8"),
-		f"{WEB}/releases/download/v1.3.8/{manifiesto.name}": manifiesto.read_bytes(),
+		f"{WEB}/releases/download/v1.3.9/{manifiesto.name}": manifiesto.read_bytes(),
 		info["url"]: paquete.read_bytes(),
 	})
 	estado.version_complemento = "1.0.0"
@@ -975,7 +1167,7 @@ def test_de_construir_y_firmar_a_instalar_una_version(entorno, clave, tmp_path, 
 	dialogo = _dialogo(entorno, info)
 	dialogo._alInstalar(None)
 	assert esperar(lambda: estado.reinicios_pedidos == 1, 30)
-	assert [(i.name, i.manifest["version"]) for i in estado.instalaciones] == [(NOMBRE, "1.3.8")]
+	assert [(i.name, i.manifest["version"]) for i in estado.instalaciones] == [(NOMBRE, "1.3.9")]
 	assert estado.registro.de_nivel("error") == []
 
 
@@ -996,11 +1188,11 @@ def test_de_construir_y_firmar_a_instalar_traducciones_nuevas(entorno, clave, tm
 	], "solo traducciones y manuales: ni código ni el motor"
 	assert all(rec.idioma_de(nombre) is not None for nombre in nombres if nombre != "recursos_info.json")
 	ruta_clave = _fichero_de_clave(tmp_path, clave)
-	assert firmar.main(["recursos", str(paquete), "--version", "1.3.8", "--clave", str(ruta_clave)]) == 0
+	assert firmar.main(["recursos", str(paquete), "--version", "1.3.9", "--clave", str(ruta_clave)]) == 0
 	manifiesto = salida / f"{NOMBRE}-recursos.json"
 	info = json.loads(manifiesto.read_text(encoding="utf-8"))
 	assert sorted(info) == ["addon", "firma", "revision", "serie", "sha256", "tamano", "tipo", "url"]
-	assert (info["serie"], info["revision"], info["url"]) == ("1.3", REVISION, rec.direccion_del_paquete("1.3.8"))
+	assert (info["serie"], info["revision"], info["url"]) == ("1.3", REVISION, rec.direccion_del_paquete("1.3.9"))
 	capsys.readouterr()
 	entorno.github.contenidos.update({
 		f"{API}/releases/tags/recursos_1.3": json.dumps({
@@ -1234,7 +1426,7 @@ def test_la_pestana_actualizaciones_guarda_y_actua_al_momento(entorno):
 		panel._alBuscarVersion(None)
 		assert estado.dichos == ["Checking for updates..."]
 		assert esperar(lambda: estado.mensajes)
-		assert estado.mensajes[0][0] == "You have the latest version of Tiresias TTS (1.3.8)."
+		assert estado.mensajes[0][0] == "You have the latest version of Tiresias TTS (1.3.9)."
 		panel._alBuscarRecursos(None)
 		assert estado.dichos[-1] == "Checking for new languages and documentation..."
 		assert esperar(lambda: len(estado.mensajes) == 2)

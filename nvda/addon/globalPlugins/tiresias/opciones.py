@@ -13,8 +13,8 @@ fuera de ``nvda.ini``, para no dejar nada en la configuración de NVDA.
 
 - ``opciones.json``: lo que la persona elige en la pestaña «Actualizaciones».
   Lo lee también ``installTasks.py`` al desinstalar (clave ``borrarAlDesinstalar``).
-- ``actualizacion.json``: cuándo se buscó por última vez, la versión que se pidió
-  omitir y la revisión de los idiomas instalados.
+- ``actualizacion.json``: cuándo se buscó por última vez, cuándo toca la búsqueda
+  siguiente, los fallos seguidos y la versión que se pidió omitir.
 
 Las lecturas nunca fallan: un fichero dañado se aparta con la extensión
 ``.danado`` y se usan los valores iniciales. Las escrituras son atómicas.

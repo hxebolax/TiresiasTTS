@@ -165,7 +165,7 @@ def test_el_complemento_solo_importa_nvda_y_biblioteca_estandar():
 	}
 	estandar = {
 		"__future__", "ctypes", "functools", "queue", "re", "threading", "collections", "os", "tempfile", "typing",
-		"json", "math", "base64", "builtins", "hashlib", "hmac", "io", "shutil", "stat", "time", "urllib", "weakref", "zipfile",
+		"json", "math", "base64", "builtins", "email", "hashlib", "hmac", "io", "shutil", "stat", "time", "urllib", "weakref", "zipfile",
 	}
 	for ruta in COMPLEMENTO.rglob("*.py"):
 		extra = _modulos_importados(ruta) - de_nvda - estandar

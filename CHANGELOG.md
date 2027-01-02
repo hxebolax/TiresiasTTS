@@ -6,6 +6,26 @@ English: every version below has an English section after the Spanish one.
 
 Los números de versión tienen tres partes: mayor, menor y revisión. Los cambios de pronunciación se anotan siempre, aunque sean correcciones, porque quien usa un lector de pantalla aprende cómo suena cada palabra y nota cualquier cambio.
 
+## 1.3.9 - 2027-01-02
+
+Complemento de NVDA: esperas más prudentes al buscar actualizaciones.
+
+### Español
+
+- Complemento de NVDA: si falla una búsqueda automática de versiones o de idiomas, la espera hasta el intento siguiente se guarda y ya no se pierde al reiniciar NVDA ni al quitar y volver a poner la opción. Con cada fallo seguido se dobla, de una hora hasta un día. Si lo publicado no es válido, se espera un día.
+- Complemento de NVDA: si GitHub limita las consultas, las búsquedas automáticas esperan lo que pida, entre una hora y un día. La búsqueda hecha con el botón no espera nunca, y ahora dice que el motivo es ese límite y no la conexión.
+- Complemento de NVDA: una fecha dañada o un cambio de la hora del equipo ya no pueden parar ni repetir las búsquedas automáticas.
+- En Android, SAPI 5, Linux y Mac no cambia nada respecto a la 1.3.8.
+
+### English
+
+NVDA add-on: more careful waits when checking for updates.
+
+- NVDA add-on: if an automatic check for versions or languages fails, the wait until the next attempt is saved, and is no longer lost when NVDA restarts or when the option is cleared and checked again. It doubles with each failure in a row, from one hour up to one day. If what is published is not valid, it waits one day.
+- NVDA add-on: if GitHub limits the requests, the automatic checks wait as long as it asks, between one hour and one day. A check made with the button never waits, and now says that the reason is that limit and not the connection.
+- NVDA add-on: a damaged date or a change of the computer's clock can no longer stop or repeat the automatic checks.
+- Nothing changes on Android, SAPI 5, Linux and Mac since 1.3.8.
+
 ## 1.3.8 - 2027-01-02
 
 La «sh» inglesa vuelve al español de España, y se puede quitar.

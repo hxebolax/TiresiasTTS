@@ -17,7 +17,7 @@ Qué se sube a GitHub en cada caso:
   ``tiresiasTTS-X.Y.Z.nvda-addon`` y su manifiesto
   ``tiresiasTTS-actualizacion.json``::
 
-      python firmar.py manifiesto dist/tiresiasTTS-1.3.8.nvda-addon \
+      python firmar.py manifiesto dist/tiresiasTTS-1.3.9.nvda-addon \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 - Traducciones o manuales nuevos sin publicar otra versión (etiqueta
@@ -25,12 +25,12 @@ Qué se sube a GitHub en cada caso:
   paquete ``tiresiasTTS_recursos.zip`` (lo genera ``construir.py --recursos N``)
   y su manifiesto ``tiresiasTTS-recursos.json``::
 
-      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.8
+      python firmar.py recursos dist/tiresiasTTS_recursos.zip --version 1.3.9
 
 - Voces de SAPI 5 (la misma etiqueta ``vX.Y.Z``): el instalador y su manifiesto
   ``TiresiasTTS-SAPI5-actualizacion.txt``::
 
-      python firmar.py sapi dist/TiresiasTTS-1.3.8-SAPI5.exe \
+      python firmar.py sapi dist/TiresiasTTS-1.3.9-SAPI5.exe \
           --novedades-es "Qué cambia." --novedades-en "What changes."
 
 La clave privada NO está en el repositorio ni debe estarlo. Por defecto se lee
@@ -315,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
 	recursos = ordenes.add_parser("recursos", help="Firma un paquete de traducciones y manuales.")
 	recursos.add_argument("paquete", type=Path)
 	recursos.add_argument("salida", type=Path, nargs="?", help=f"Por defecto, {MANIFIESTO_RECURSOS} junto al paquete.")
-	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.8 → serie 1.3).")
+	recursos.add_argument("--version", required=True, help="Versión del complemento a cuya serie pertenecen (1.3.9 → serie 1.3).")
 	recursos.add_argument("--clave", type=Path, default=CLAVE_POR_DEFECTO)
 
 	sapi = ordenes.add_parser("sapi", help="Firma el instalador de las voces de SAPI 5.")

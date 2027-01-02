@@ -21,10 +21,16 @@ Nada de red ocurre en el hilo principal: las peticiones van en un hilo aparte,
 con tiempo máximo, y el resultado vuelve con ``wx.CallAfter``. Si no hay
 conexión, la búsqueda automática solo deja una línea en el registro. En las
 pantallas seguras y en la versión de la Tienda de Windows no se busca nada.
+
+Salga bien o mal, se guarda cuándo toca la búsqueda automática siguiente, así
+que reiniciar NVDA no la adelanta: un día si salió bien o si lo publicado no es
+válido, lo que pida GitHub si limita las consultas y, con cualquier otro error,
+una hora que se dobla con cada fallo seguido. Lo pedido a mano no espera nunca.
 """
 
 from __future__ import annotations
 
+import email.utils
 import hashlib
 import hmac
 import json
@@ -66,7 +72,7 @@ BLOQUE = 64 * 1024
 #: Una búsqueda automática al día como mucho, y la primera un rato después de arrancar.
 INTERVALO_S = 24 * 3600
 RETRASO_INICIO_MS = 20000
-#: Tras una búsqueda fallida (sin conexión, GitHub saturado) se reintenta al cabo de una hora.
+#: Espera tras una búsqueda fallida. Se dobla con cada fallo seguido, hasta INTERVALO_S.
 REINTENTO_S = 3600
 ESPERA_METADATOS_S = 20
 ESPERA_DESCARGA_S = 60
@@ -117,6 +123,43 @@ def leer(url: str, maximo: int, espera: float = ESPERA_METADATOS_S) -> bytes:
 		# Translators: Error of the Tiresias updater.
 		raise ErrorActualizacion(_("The answer of the server is too large."))
 	return datos
+
+
+def limite_de_github(error) -> float | None:
+	"""Segundos que pide esperar GitHub si ha limitado las consultas (0 si no dice cuántos), o None si el error es otro."""
+	if not isinstance(error, urllib.error.HTTPError) or error.code not in (403, 429):
+		return None
+	cabeceras = error.headers or {}
+	pedida = str(cabeceras.get("Retry-After") or "").strip()
+	agotadas = str(cabeceras.get("X-RateLimit-Remaining") or "").strip() == "0"
+	if error.code == 403 and not pedida and not agotadas:
+		# Un 403 corriente: acceso denegado, no exceso de consultas.
+		return None
+	try:
+		if re.fullmatch(r"[0-9]+", pedida):
+			return float(pedida)
+		if pedida:
+			return max(0.0, email.utils.parsedate_to_datetime(pedida).timestamp() - time.time())
+	except (ValueError, OverflowError, OSError):
+		log.debugWarning(f"Tiresias: Retry-After no se entiende: {pedida!r}")
+	if agotadas:
+		reinicio = str(cabeceras.get("X-RateLimit-Reset") or "").strip()
+		if re.fullmatch(r"[0-9]+", reinicio):
+			return max(0.0, float(reinicio) - time.time())
+	return 0.0
+
+
+def espera_tras_error(error, fallos: int) -> float:
+	"""Segundos hasta la búsqueda automática siguiente, entre REINTENTO_S e INTERVALO_S.
+
+	``fallos``: los que van seguidos, contando este.
+	"""
+	if isinstance(error, (ErrorActualizacion, ValueError)):
+		# Firma o datos no válidos: seguirán igual hasta que se publique otra cosa.
+		return INTERVALO_S
+	espera = REINTENTO_S * 2 ** min(max(fallos, 1) - 1, 10)
+	# Un minuto de más, por si el reloj del equipo no va igual que el de GitHub.
+	return min(INTERVALO_S, max(espera, (limite_de_github(error) or 0) + 60))
 
 
 def direccion_del_paquete(version: str) -> str:
@@ -284,8 +327,11 @@ class BusquedaDiaria:
 
 	#: Clave de ``opciones.json`` que activa la búsqueda automática.
 	opcion = ""
-	#: Clave de ``actualizacion.json`` con la hora de la última búsqueda terminada.
+	#: Claves de ``actualizacion.json``: la hora de la última búsqueda que salió
+	#: bien, la hora en que toca la siguiente y los fallos seguidos.
 	clave_estado = ""
+	clave_proxima = ""
+	clave_fallos = ""
 	retraso_inicio_ms = RETRASO_INICIO_MS
 	nombre_hilo = "tiresias.busqueda"
 
@@ -293,8 +339,9 @@ class BusquedaDiaria:
 		self._ocupado = False
 		self._parado = True
 		self._temporizador = None
-		#: Hora de la última búsqueda terminada en esta sesión, por si no se pudo guardar.
-		self._ultima_en_memoria = 0.0
+		#: Lo mismo que se guarda en el disco, por si no se puede escribir en él.
+		self._proxima: float | None = None
+		self._fallos: int | None = None
 
 	# ── Programación ──────────────────────────────────────────────────────
 
@@ -323,21 +370,42 @@ class BusquedaDiaria:
 			except Exception:
 				log.debugWarning("Tiresias: no se pudo parar el temporizador de un actualizador", exc_info=True)
 
-	def _ultima(self) -> float:
+	def _numero(self, clave: str) -> float:
+		"""Un número del estado guardado; 0 si falta o no es un número (fichero retocado)."""
+		valor = opciones.estado().get(clave)
 		try:
-			guardada = float(opciones.estado().get(self.clave_estado, 0) or 0)
-		except (TypeError, ValueError):
-			guardada = 0.0
-		if guardada > time.time():
-			# Una hora del futuro (reloj cambiado, fichero retocado) no puede aplazar las búsquedas.
-			guardada = 0.0
-		return max(guardada, self._ultima_en_memoria)
+			return float(valor) if type(valor) in (int, float) else 0.0
+		except OverflowError:
+			return 0.0
+
+	def _faltan(self) -> float:
+		"""Segundos hasta la búsqueda automática siguiente; 0 si ya toca."""
+		proxima = self._proxima
+		if proxima is None:
+			# Las versiones anteriores solo guardaban la hora de la última búsqueda.
+			proxima = self._numero(self.clave_proxima) or self._numero(self.clave_estado) + INTERVALO_S
+		faltan = proxima - time.time()
+		# Nunca se espera más de un día (con un minuto de margen): si falta más, se ha
+		# cambiado el reloj o el fichero. Un NaN tampoco pasa esta comparación.
+		return faltan if 0 < faltan <= INTERVALO_S + 60 else 0.0
+
+	def _aplazar(self, segundos: float, fallos: int, **cambios) -> None:
+		"""Apunta cuándo toca la búsqueda automática siguiente, en memoria y en el disco."""
+		self._proxima = time.time() + segundos
+		self._fallos = fallos
+		opciones.guardar_estado(**{self.clave_proxima: self._proxima, self.clave_fallos: fallos}, **cambios)
+
+	def _fallos_seguidos(self) -> int:
+		if self._fallos is None:
+			guardados = self._numero(self.clave_fallos)
+			self._fallos = int(guardados) if 0 < guardados < 1000 else 0
+		return self._fallos
 
 	def _programar(self, retraso_ms: int | None = None) -> None:
 		if self._parado or not opciones.opciones()[self.opcion]:
 			return
 		if retraso_ms is None:
-			retraso_ms = int(max(60, INTERVALO_S - (time.time() - self._ultima())) * 1000)
+			retraso_ms = int(max(60, self._faltan()) * 1000)
 		from core import callLater
 
 		self._parar_temporizador()
@@ -356,7 +424,7 @@ class BusquedaDiaria:
 
 	def _automatica(self) -> None:
 		self._temporizador = None
-		if time.time() - self._ultima() < INTERVALO_S - 60:
+		if self._faltan() > 60:
 			self._programar()
 			return
 		self.comprobar(manual=False)
@@ -389,19 +457,25 @@ class BusquedaDiaria:
 		if self._parado and not manual:
 			return
 		if error is None:
-			self._ultima_en_memoria = time.time()
-			opciones.guardar_estado(**{self.clave_estado: self._ultima_en_memoria})
+			self._aplazar(INTERVALO_S, 0, **{self.clave_estado: time.time()})
+		else:
+			fallos = self._fallos_seguidos() + 1
+			espera = espera_tras_error(error, fallos)
+			self._aplazar(espera, fallos)
+			log.info(f"Tiresias: búsqueda fallida ({fallos} seguidas); la automática siguiente, dentro de {round(espera / 60)} minutos")
 		try:
 			self._resultado(manual, hallado, error)
 		except Exception:
 			log.error("Tiresias: fallo al mostrar el resultado de una búsqueda de actualizaciones", exc_info=True)
-		# Tras un fallo no se insiste cada minuto: se espera una hora.
-		self._programar(None if error is None else REINTENTO_S * 1000)
+		self._programar()
 
 	@staticmethod
 	def _texto_de_error(error) -> str:
 		if isinstance(error, ErrorActualizacion):
 			return str(error)
+		if limite_de_github(error) is not None:
+			# Translators: Error shown when GitHub refuses a check of the Tiresias updater because too many requests came from the connection of the user.
+			return _("GitHub has temporarily limited the requests that come from your connection. Try again later.")
 		# Translators: Error shown when the Tiresias updater cannot reach GitHub.
 		return _("Could not connect to GitHub. Check your connection and try again later.")
 
@@ -425,6 +499,8 @@ class Actualizador(BusquedaDiaria):
 
 	opcion = "buscarActualizaciones"
 	clave_estado = "ultimaComprobacion"
+	clave_proxima = "proximaComprobacion"
+	clave_fallos = "fallosSeguidos"
 	nombre_hilo = "tiresias.actualizador"
 
 	def _texto_ocupado(self) -> str:

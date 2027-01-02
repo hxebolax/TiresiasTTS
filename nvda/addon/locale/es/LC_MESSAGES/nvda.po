@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiresias TTS 1.3.8\n"
+"Project-Id-Version: Tiresias TTS 1.3.9\n"
 "Last-Translator: Héctor J. Benítez Corredera\n"
 "Language-Team: Español\n"
 "Language: es\n"
@@ -92,6 +92,10 @@ msgstr "Reinicie antes NVDA para terminar una instalación pendiente de Tiresias
 #. Translators: Error of the Tiresias updater.
 msgid "NVDA could not install the package."
 msgstr "NVDA no ha podido instalar el paquete."
+
+#. Translators: Error shown when GitHub refuses a check of the Tiresias updater because too many requests came from the connection of the user.
+msgid "GitHub has temporarily limited the requests that come from your connection. Try again later."
+msgstr "GitHub ha limitado por un tiempo las consultas que llegan desde su conexión. Inténtelo más tarde."
 
 #. Translators: Error shown when the Tiresias updater cannot reach GitHub.
 msgid "Could not connect to GitHub. Check your connection and try again later."

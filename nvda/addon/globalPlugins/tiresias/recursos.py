@@ -253,6 +253,8 @@ class ActualizadorRecursos(BusquedaDiaria):
 
 	opcion = "actualizarRecursos"
 	clave_estado = "ultimaComprobacionRecursos"
+	clave_proxima = "proximaComprobacionRecursos"
+	clave_fallos = "fallosSeguidosRecursos"
 	#: Un poco después de la búsqueda de versiones, para no coincidir con ella.
 	retraso_inicio_ms = actualizador.RETRASO_INICIO_MS + 15000
 	nombre_hilo = "tiresias.recursos"
